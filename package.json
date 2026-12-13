@@ -56,7 +56,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "bun run lint && bun run typecheck && bun run format:check && bun run test",
-    "deploy:web": "expo export --platform web && eas-cli deploy --prod",
+    "deploy:web": "expo export --platform web && bunx eas-cli deploy --prod",
     "build:apk": "eas-cli build -p android --profile preview",
     "icons": "node scripts/generate-icons.mjs",
     "prepare": "husky"
