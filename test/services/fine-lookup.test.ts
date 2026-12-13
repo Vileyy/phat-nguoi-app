@@ -108,13 +108,32 @@ describe('lookupFines', () => {
     expect(error.message).toContain('kiểm tra mạng');
   });
 
+  it('thử lại một lần khi lỗi mạng chớp nhoáng', async () => {
+    fetchMock
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce(jsonResponse(result));
+
+    await expect(lookupFines('49A89074', 'car')).resolves.toMatchObject({ status: 'found' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('không thử lại khi máy chủ phản hồi lỗi nghiệp vụ', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: 'upstream_unavailable', message: 'Nguồn đang bận' }, false, 502),
+    );
+
+    await expect(lookupFines('29A12345', 'car')).rejects.toMatchObject({
+      code: 'upstream_unavailable',
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('không cache kết quả lỗi để lần thử lại được gọi mạng', async () => {
-    fetchMock.mockRejectedValueOnce(new TypeError('offline'));
+    fetchMock.mockRejectedValue(new TypeError('offline'));
     await expect(lookupFines('29A12345', 'car')).rejects.toThrow();
 
     fetchMock.mockResolvedValue(jsonResponse({ ...result, status: 'not_found', violations: [] }));
     await expect(lookupFines('29A12345', 'car')).resolves.toMatchObject({ status: 'not_found' });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('bỏ cuộc sau 20 giây khi mạng treo, để màn hình kết quả không quay mãi', async () => {
@@ -147,7 +166,7 @@ describe('lookupFines', () => {
     await lookupFines('49A89074', 'car');
     clearLookupCache();
 
-    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
     const offline = await lookupFines('49A89074', 'car');
 
     expect(offline).toMatchObject({ plate: '49A89074', stale: true, staleReason: 'offline' });
@@ -159,7 +178,7 @@ describe('lookupFines', () => {
     await lookupFines('49A89074', 'car');
     clearLookupCache();
 
-    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
     await expect(lookupFines('29A12345', 'car')).rejects.toMatchObject({ code: 'network' });
   });
 });

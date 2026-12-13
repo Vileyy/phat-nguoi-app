@@ -24,14 +24,12 @@ export function clearLookupCache(): void {
   cache.clear();
 }
 
-async function requestLookup(plate: string, vehicleType: VehicleType): Promise<LookupResult> {
-  const url = `${apiBaseUrl()}/api/lookup?plate=${encodeURIComponent(plate)}&type=${vehicleType}`;
+async function requestOnce(url: string): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
 
-  let response: Response;
   try {
-    response = await fetch(url, {
+    return await fetch(url, {
       headers: { accept: 'application/json' },
       signal: controller.signal,
     });
@@ -49,6 +47,22 @@ async function requestLookup(plate: string, vehicleType: VehicleType): Promise<L
     );
   } finally {
     clearTimeout(timer);
+  }
+}
+
+async function requestLookup(plate: string, vehicleType: VehicleType): Promise<LookupResult> {
+  const url = `${apiBaseUrl()}/api/lookup?plate=${encodeURIComponent(plate)}&type=${vehicleType}`;
+
+  let response: Response;
+  try {
+    response = await requestOnce(url);
+  } catch (error) {
+    // Lỗi mạng thường chỉ chớp nhoáng (đổi Wi-Fi/4G, app vừa được đánh thức):
+    // thử lại ngay một lần trước khi bắt người dùng tự bấm "Thử lại".
+    if (!(error instanceof LookupRequestError) || error.code !== 'network') {
+      throw error;
+    }
+    response = await requestOnce(url);
   }
 
   const body = (await response.json().catch(() => null)) as
