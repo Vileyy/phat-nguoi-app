@@ -1,100 +1,135 @@
-# Phạt Nguội 24/7
+<p align="center">
+  <img src=".github/assets/icon.png" width="120" alt="Phạt Nguội 24/7 app icon" />
+</p>
 
-Ứng dụng Expo (React Native) tra cứu phạt nguội theo biển số xe ô tô, xe máy và xe máy điện.
+<h1 align="center">Phạt Nguội 24/7</h1>
 
-> **Nguồn dữ liệu:** app gọi API thật qua route nội bộ `src/app/api/lookup+api.ts`. Route này
-> tổng hợp các đợt công bố vi phạm của CSGT từ vnetraffic.org (có cache 10 phút, tự làm mới mã
-> truy cập khi hết hạn). Cổng chính thức của Cục CSGT yêu cầu xác thực VNeTraffic mức 2 và chưa
-> mở API công khai, nên dữ liệu có thể chậm hơn thực tế vài ngày.
+<p align="center">
+  <strong>Check your traffic fines in one tap.</strong><br />
+  An Expo app that looks up Vietnamese traffic fines by licence plate — cars, motorbikes and electric motorbikes. Free, no sign-in, and designed for users aged 50+.
+</p>
 
-## Màn hình
+<p align="center">
+  <a href="https://github.com/Vileyy/phat-nguoi-app/actions/workflows/ci.yml"><img src="https://github.com/Vileyy/phat-nguoi-app/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Expo-SDK%2058-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo SDK 58" />
+  <img src="https://img.shields.io/badge/React%20Native-0.88-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React Native 0.88" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/Bun-1.4-f472b6?style=flat-square&logo=bun&logoColor=white" alt="Bun 1.4" />
+  <img src="https://img.shields.io/badge/platform-web%20%2B%20Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Web and Android" />
+</p>
 
-| Route     | Nội dung                                                           |
-| --------- | ------------------------------------------------------------------ |
-| `/`       | Nhập biển số, chọn loại phương tiện (ô tô / xe máy / xe máy điện)  |
-| `/result` | Danh sách vi phạm của biển số vừa tra cứu                          |
-| `/detail` | Chi tiết một vi phạm: thời gian, hành vi, mức phạt, nơi giải quyết |
-| `/fines`  | Bảng mức phạt tham khảo theo loại phương tiện                      |
-| `/info`   | Giới thiệu ứng dụng, cách tra cứu, nguồn dữ liệu                   |
+---
 
-Kết quả tra cứu gần nhất được lưu trên máy 7 ngày, nên khi mất mạng app vẫn hiện lại kết quả đó
-kèm nhãn "đang hiển thị bản lưu gần nhất". Nếu màn hình nào lỗi khi render, app hiện màn hình dự
-phòng có nút "Thử lại" / "Về trang chủ" thay vì trắng màn hình.
+## Features
 
-Biển số có vi phạm để thử: `49A89074` (ô tô, 2 vi phạm). Biển số không có trong dữ liệu công bố sẽ
-hiển thị trạng thái "Không tìm thấy vi phạm".
+| Area              | What you get                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| **Lookup**        | Plate input that upper-cases as you type, accepts `29a-123.45` or `29A12345`, car / motorbike / e-bike |
+| **Results**       | Violation list with published date, per-plate server cache (10 min) and client cache (2 min)           |
+| **Detail**        | Time, behaviour, location, handling unit, hotline and a link to the original CSGT announcement         |
+| **Offline**       | Last lookup kept on device for 7 days, shown with a "saved copy" banner when the network is down       |
+| **Resilience**    | 20 s request timeout, route-level `ErrorBoundary`, invalid/missing plate screens — no blank screens    |
+| **Accessibility** | Body text ≥ 16 px, tap targets ≥ 44 px, 4.5:1 contrast, labels always visible, live regions            |
+| **Legal**         | "Reference only" note and the official CSGT portal link on every result screen                         |
 
-## Chạy dự án
+## Stack
+
+| Layer    | Technology                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| App      | Expo SDK 58, Expo Router, React Native 0.88, React 19.3, TypeScript strict                         |
+| API      | In-app server route `src/app/api/lookup+api.ts` (nonce refresh, 10 min cache, 24 h stale fallback) |
+| Storage  | In-memory client cache (2 min) + AsyncStorage snapshot (7 days)                                    |
+| Testing  | Jest + ts-jest (unit), Playwright (e2e, mobile viewport 390×844)                                   |
+| Tooling  | Bun 1.4, ESLint, Prettier, Husky, lint-staged, commitlint                                          |
+| Delivery | Expo Hosting (web + API) and EAS Build for Android                                                 |
+
+## Screens
+
+| Route     | Content                                            |
+| --------- | -------------------------------------------------- |
+| `/`       | Plate input and vehicle type picker                |
+| `/result` | Violations found for the plate                     |
+| `/detail` | One violation in full detail                       |
+| `/fines`  | Reference fine table (Decree 168/2024)             |
+| `/info`   | How to look up, data sources, official portal link |
+
+Try plate `49A89074` (car, 2 violations).
+
+## Repository layout
+
+```text
+src/
+├── app/            expo-router routes, incl. api/lookup+api.ts (server route)
+├── components/     Screen, BottomNav, TopBar, ViolationCard, AppIcon, AppCrash
+├── constants/      Palette, spacing, vehicle types
+├── data/           reference fine table
+├── lib/            plate/date formatting, apiBaseUrl, query param helper
+├── services/       API client, in-memory cache, offline snapshot
+└── types/          shared types
+test/               unit tests (mirror of src/)
+e2e/                Playwright flows + elderly-UX gate
+```
+
+## Getting started
+
+Requirements: Bun 1.4+, Node 22+ (runtime for Metro/Jest) and Expo Go or a development build on a device.
 
 ```bash
 bun install
-bunx expo start          # iOS / Android
-bunx expo start --web    # bản web dùng cho Playwright
+bunx expo start            # iOS / Android
+bunx expo start --web      # web at http://localhost:8081
 ```
 
-## Icon
+## Commands
 
-Toàn bộ icon (launcher, adaptive Android, monochrome, splash, favicon) được sinh từ một file SVG
-nguồn bằng `bun run icons` — sửa thiết kế trong `scripts/generate-icons.mjs` rồi chạy lại.
+| Command             | What it does                                      |
+| ------------------- | ------------------------------------------------- |
+| `bun run check`     | Lint + typecheck + format check + unit tests      |
+| `bun run test`      | Jest unit tests                                   |
+| `bun run test:e2e`  | Playwright flows and UX gate (starts Expo Web)    |
+| `bun run lint`      | ESLint                                            |
+| `bun run typecheck` | TypeScript, no emit                               |
+| `bun run format`    | Prettier across the repo                          |
+| `bunx expo-doctor`  | Dependency and config health (must be 20/20)      |
+| `bun run icons`     | Regenerate launcher/splash/favicon icons from SVG |
 
-## Deploy
+## Quality gates
 
-| Thành phần      | Địa chỉ                                  |
+- **Pre-commit** (Husky, installed by `bun install`) — unit tests, then ESLint, Prettier and TypeScript on staged files.
+- **CI** on pull requests and pushes to `main` — lint, typecheck, format check, unit tests and the Playwright suite.
+- **Commit messages** follow Conventional Commits and are checked by commitlint.
+- **UX gate** (`e2e/ux.spec.ts`) fails the build on text under 13 px, tap targets under 44 px or horizontal overflow at 320 px.
+
+## Request flow
+
+```text
+Expo  →  GET /api/lookup?plate=…&type=…   (same origin on web, EXPO_PUBLIC_API_URL on device)
+      →  server route: nonce (20 min) → upstream lookup
+      →  cache per plate+type (10 min); on failure serve the 24 h copy with stale: true
+      →  client: in-memory cache (2 min) + AsyncStorage snapshot (7 days) for offline
+```
+
+Invalid plate returns `400 invalid_plate`; an unreachable upstream returns `502 upstream_unavailable` with a Vietnamese message the UI shows as-is.
+
+## Deployment
+
+| Component       | Address                                  |
 | --------------- | ---------------------------------------- |
 | Web + API route | https://phatnguoi247.expo.app            |
-| API tra cứu     | https://phatnguoi247.expo.app/api/lookup |
-
-Bản web và API được deploy lên Expo Hosting (project `@viley/phat-nguoi-app`):
+| Lookup API      | https://phatnguoi247.expo.app/api/lookup |
 
 ```bash
-bunx expo export --platform web   # xuất bản web + API route vào dist/
-bunx eas-cli deploy --prod        # đẩy lên https://phatnguoi247.expo.app
+bun run deploy:web                                  # export web + deploy to Expo Hosting
+bunx eas-cli build -p android --profile preview     # APK for testers
+bunx eas-cli build -p android --profile production  # AAB for Google Play
 ```
 
-App Android/iOS gọi API qua biến `EXPO_PUBLIC_API_URL` (đã set trong `eas.json` cho profile
-`preview` và `production`; `src/lib/api.ts` cũng có sẵn địa chỉ mặc định). Build bản nội bộ để gửi
-tester:
+## Data and legal notes
 
-```bash
-bunx eas-cli build -p android --profile preview   # APK
-bunx eas-cli build -p android --profile production # AAB cho CH Play
-```
+- Data is aggregated from public CSGT announcements published on vnetraffic.org. The official Cục CSGT portal requires level-2 authentication and exposes no public API, so results can lag a few days.
+- Results are for reference only and do not replace the official fine notice. Every result screen keeps the disclaimer and the official portal link.
+- The app needs no account, stores no lookup history on the server, and only sends the plate to the lookup route.
 
-## Kiểm tra chất lượng
+## Documentation
 
-Quy ước và tiêu chuẩn chi tiết nằm trong [AGENTS.md](./AGENTS.md). Chạy toàn bộ cổng kiểm tra:
-
-```bash
-bun run check           # lint + typecheck + format:check + unit test (Jest)
-bun run test            # unit test
-bun run test:e2e        # Playwright (tự bật expo web ở cổng 8081)
-bun run test:e2e:ui     # Playwright UI mode
-bun run format          # prettier --write .
-bunx expo-doctor        # kiểm tra dependency/cấu hình (phải 20/20)
-```
-
-Lần đầu chạy test cần cài browser: `bunx playwright install chromium`.
-E2E có thêm `e2e/ux.spec.ts` chặn các lỗi dành cho người lớn tuổi: chữ nhỏ hơn 13px,
-nút nhỏ hơn 44px, tràn ngang trên màn 320px.
-
-## Cấu trúc
-
-```
-src/
-  app/            # route của expo-router (mỗi file là một màn hình)
-  app/(tabs)/     # 3 tab chính: trang chủ, mức phạt, thông tin (giữ trạng thái khi đổi tab)
-  app/api/        # route API phía server (proxy nguồn dữ liệu CSGT)
-  components/     # screen shell, bottom nav, thẻ vi phạm, icon (app-icon)
-  constants/      # màu sắc, spacing, danh sách loại phương tiện
-  data/           # bảng mức phạt tham khảo
-  lib/            # chuẩn hoá / định dạng biển số
-  services/       # lớp truy vấn dữ liệu (có cache trong bộ nhớ 2 phút)
-  types/          # kiểu dữ liệu dùng chung
-test/             # unit test Jest (mirror của src/)
-e2e/              # test Playwright (luồng chính + cổng UX cho người lớn tuổi)
-```
-
-## Ghi chú pháp lý
-
-Kết quả chỉ mang tính tham khảo, không thay thế thông báo xử phạt của cơ quan có thẩm quyền.
-Ứng dụng không thu thập thông tin cá nhân của người dùng.
+- [AGENTS.md](AGENTS.md) — stack, conventions, UX rules, commands and known pitfalls.
