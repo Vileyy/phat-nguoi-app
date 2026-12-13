@@ -15,7 +15,7 @@ export type VehicleOption = {
 export const VEHICLE_OPTIONS: VehicleOption[] = [
   { key: 'car', label: 'Xe ô tô', shortLabel: 'Ô tô', icon: 'car' },
   { key: 'motorbike', label: 'Xe máy', shortLabel: 'Xe máy', icon: 'motorbike' },
-  { key: 'electricbike', label: 'Xe máy điện', shortLabel: 'Xe máy điện', icon: 'moped' },
+  { key: 'electricbike', label: 'Xe máy điện', shortLabel: 'Xe điện', icon: 'moped' },
 ];
 
 export function vehicleLabel(type: VehicleType): string {

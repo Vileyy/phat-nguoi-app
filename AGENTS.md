@@ -168,21 +168,22 @@ API routes ship with the web deploy; there is no separate backend. After deploy,
 
 ## 11. Known pitfalls — do not repeat
 
-| Symptom                                           | Cause / fix                                                                                                                                                |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Hydration failed" on web, screen rebuilt on load | Icons rendered only after fonts load. Use `Ionicon`/`MaterialIcon` from `components/app-icon.tsx`, never import `@expo/vector-icons` directly in a screen. |
-| Blank gradient flash on first web load            | `asyncRoutes` on web delays the first screen; keep `extra.router.asyncRoutes.web = false`.                                                                 |
-| Spinner that never stops on `/result`             | Invalid `type` URL param; use `toVehicleType()` fallback.                                                                                                  |
-| Content slides twice when opening result/detail   | Navigator animation + `Screen` push animation at the same time. `Screen` only animates on web for push screens.                                            |
-| Detail screen fires a second lookup               | Bypassing `lookupFines` cache. Use `getViolation`/`lookupFines` only.                                                                                      |
-| Tabs lose typed plate / Android back exits app    | Using `router.replace` for tabs. Tabs live in `(tabs)`; use `router.navigate`.                                                                             |
-| Second request slower than the first              | Serverless cold cache — expected, not a bug.                                                                                                               |
-| `expo-doctor` red after adding a library          | Run `bunx expo install --check` then `--fix`; never hand-edit versions.                                                                                    |
-| e2e can't find `tab-home` twice                   | Hidden screens stay in the DOM; use `visible(page, 'tab-home')` from `e2e/fixtures.ts`.                                                                    |
-| `tsc` cannot find `jest`/`describe`               | `tsconfig.json` must keep `"types": ["jest", "node", "react"]`.                                                                                            |
-| Dependency's build step never ran                 | Bun skips dependency lifecycle scripts; add the package to `trustedDependencies` in `package.json` and reinstall.                                          |
-| White screen when render throws                   | Keep the `ErrorBoundary` export in `app/_layout.tsx`; it renders `components/app-crash.tsx`.                                                               |
-| Offline never shows the saved copy                | `lookupFines` must go through `loadLastLookup`; never call `requestLookup` directly or the fallback is lost.                                               |
+| Symptom                                           | Cause / fix                                                                                                                                                     |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Hydration failed" on web, screen rebuilt on load | Icons rendered only after fonts load. Use `Ionicon`/`MaterialIcon` from `components/app-icon.tsx`, never import `@expo/vector-icons` directly in a screen.      |
+| Blank gradient flash on first web load            | `asyncRoutes` on web delays the first screen; keep `extra.router.asyncRoutes.web = false`.                                                                      |
+| Spinner that never stops on `/result`             | Invalid `type` URL param; use `toVehicleType()` fallback.                                                                                                       |
+| Content slides twice when opening result/detail   | Navigator animation + `Screen` push animation at the same time. `Screen` only animates on web for push screens.                                                 |
+| Detail screen fires a second lookup               | Bypassing `lookupFines` cache. Use `getViolation`/`lookupFines` only.                                                                                           |
+| Tabs lose typed plate / Android back exits app    | Using `router.replace` for tabs. Tabs live in `(tabs)`; use `router.navigate`.                                                                                  |
+| Second request slower than the first              | Serverless cold cache — expected, not a bug.                                                                                                                    |
+| `expo-doctor` red after adding a library          | Run `bunx expo install --check` then `--fix`; never hand-edit versions.                                                                                         |
+| e2e can't find `tab-home` twice                   | Hidden screens stay in the DOM; use `visible(page, 'tab-home')` from `e2e/fixtures.ts`.                                                                         |
+| `tsc` cannot find `jest`/`describe`               | `tsconfig.json` must keep `"types": ["jest", "node", "react"]`.                                                                                                 |
+| Dependency's build step never ran                 | Bun skips dependency lifecycle scripts; add the package to `trustedDependencies` in `package.json` and reinstall.                                               |
+| White screen when render throws                   | Keep the `ErrorBoundary` export in `app/_layout.tsx`; it renders `components/app-crash.tsx`.                                                                    |
+| Offline never shows the saved copy                | `lookupFines` must go through `loadLastLookup`; never call `requestLookup` directly or the fallback is lost.                                                    |
+| Splash trắng + tên app khi mở bằng Expo Go        | Expo Go hiện màn hình chờ riêng, không dùng splash native. Splash thật chỉ thấy trên APK/preview; trong app đã có `components/app-splash.tsx` để giữ nhận diện. |
 
 ## 12. Next work (do not skip ahead)
 

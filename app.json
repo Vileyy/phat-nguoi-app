@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "phatnguoiapp",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#083C9E",
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.phatnguoi247.app"
@@ -35,6 +36,7 @@
           "imageWidth": 160
         }
       ],
+      "expo-system-ui",
       "expo-status-bar"
     ],
     "experiments": {

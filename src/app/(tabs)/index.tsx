@@ -4,17 +4,12 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Ionicon, MaterialIcon } from '@/components/app-icon';
+import { LocalClock } from '@/components/local-clock';
 import { Screen } from '@/components/screen';
 import { Palette, Spacing } from '@/constants/theme';
 import { VEHICLE_OPTIONS } from '@/constants/vehicles';
 import { isValidPlate, normalizePlate } from '@/lib/plate';
 import type { VehicleType } from '@/types/traffic';
-
-const FEATURES = [
-  { icon: 'flash-outline', label: 'Miễn phí', hint: 'Không phí ẩn' },
-  { icon: 'time-outline', label: 'Tức thì', hint: 'Kết quả nhanh' },
-  { icon: 'map-outline', label: 'Toàn quốc', hint: 'Mọi tỉnh thành' },
-] as const;
 
 export default function HomeScreen() {
   const [vehicleType, setVehicleType] = useState<VehicleType>('car');
@@ -36,26 +31,25 @@ export default function HomeScreen() {
   return (
     <Screen withNav={false} motion="tab">
       <View testID="screen-home" style={styles.heading}>
-        <Text style={styles.kicker}>Tra cứu phạt nguội toàn quốc</Text>
+        <Text style={styles.kicker}>Phạt nguội toàn quốc</Text>
         <Text style={styles.title} testID="home-title">
-          Ứng dụng tra cứu phạt nguội miễn phí
+          Tra cứu phạt nguội miễn phí
         </Text>
-        <Text style={styles.subtitle}>Thông tin tra cứu tức thì, chỉ cần 1 chạm</Text>
+        <LocalClock style={styles.clock} />
       </View>
 
       <View style={styles.sheet}>
         <View style={styles.illustration}>
           <View style={styles.logoBubble}>
-            <MaterialIcon name="car-side" size={64} color={Palette.primary} />
+            <MaterialIcon name="car-side" size={52} color={Palette.primary} />
           </View>
           <View style={styles.badgeDot}>
-            <Ionicon name="shield-checkmark" size={18} color={Palette.onPrimary} />
+            <Ionicon name="shield-checkmark" size={16} color={Palette.onPrimary} />
           </View>
         </View>
 
         <View style={styles.sheetHeading}>
           <Text style={styles.sheetTitle}>Tra Cứu Phạt Nguội 24/7</Text>
-          <Text style={styles.sheetSubtitle}>Nhập biển số xe để kiểm tra vi phạm</Text>
         </View>
 
         <View style={styles.segment} accessibilityRole="tablist">
@@ -153,19 +147,10 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
-      <View style={styles.features}>
-        {FEATURES.map((feature) => (
-          <View key={feature.label} style={styles.featureCard}>
-            <Ionicon name={feature.icon} size={18} color={Palette.onPrimary} />
-            <Text style={styles.featureLabel}>{feature.label}</Text>
-            <Text style={styles.featureHint}>{feature.hint}</Text>
-          </View>
-        ))}
-      </View>
+      <Text style={styles.features}>Miễn phí · Kết quả tức thì · Toàn quốc</Text>
 
       <Text style={styles.disclaimer}>
-        Dữ liệu tổng hợp từ công bố của CSGT, có thể chậm vài ngày. Kết quả chính thức luôn cần đối
-        chiếu với cơ quan CSGT.
+        Dữ liệu tổng hợp từ công bố của CSGT, có thể chậm vài ngày so với thực tế.
       </Text>
     </Screen>
   );
@@ -173,9 +158,9 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   heading: {
-    gap: 6,
+    gap: Spacing.one,
     paddingHorizontal: Spacing.two,
-    paddingTop: Spacing.two,
+    paddingTop: Spacing.one,
   },
   kicker: {
     color: 'rgba(255,255,255,0.9)',
@@ -186,41 +171,40 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Palette.onPrimary,
-    fontSize: 24,
-    lineHeight: 30,
+    fontSize: 22,
+    lineHeight: 28,
     fontWeight: '800',
   },
-  subtitle: {
-    color: 'rgba(255,255,255,0.85)',
-    fontSize: 14,
+  clock: {
+    marginTop: Spacing.half,
   },
   sheet: {
     backgroundColor: Palette.sheet,
     borderRadius: 28,
-    padding: Spacing.five,
-    gap: Spacing.four,
+    padding: Spacing.four,
+    gap: Spacing.three,
     alignItems: 'stretch',
   },
   illustration: {
     alignSelf: 'center',
   },
   logoBubble: {
-    width: 112,
-    height: 112,
-    borderRadius: 56,
+    width: 84,
+    height: 84,
+    borderRadius: 42,
     backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 4,
+    borderWidth: 3,
     borderColor: '#CFE0FF',
   },
   badgeDot: {
     position: 'absolute',
-    right: 2,
-    bottom: 6,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    right: 0,
+    bottom: 4,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: Palette.primary,
     alignItems: 'center',
     justifyContent: 'center',
@@ -229,16 +213,11 @@ const styles = StyleSheet.create({
   },
   sheetHeading: {
     alignItems: 'center',
-    gap: 2,
   },
   sheetTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '800',
     color: Palette.ink,
-  },
-  sheetSubtitle: {
-    fontSize: 13,
-    color: Palette.inkSoft,
   },
   segment: {
     flexDirection: 'row',
@@ -254,7 +233,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
+    paddingVertical: Spacing.two,
     borderRadius: 11,
   },
   segmentItemActive: {
@@ -287,7 +266,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Palette.line,
     paddingHorizontal: Spacing.three,
-    height: 56,
+    height: 52,
   },
   inputRowError: {
     borderColor: Palette.danger,
@@ -310,7 +289,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   button: {
-    height: 52,
+    height: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -339,26 +318,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   features: {
-    flexDirection: 'row',
-    gap: Spacing.two,
-  },
-  featureCard: {
-    flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 16,
-    paddingVertical: Spacing.three,
-    paddingHorizontal: Spacing.two,
-    alignItems: 'center',
-    gap: 2,
-  },
-  featureLabel: {
-    color: Palette.onPrimary,
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  featureHint: {
-    color: 'rgba(255,255,255,0.85)',
+    color: 'rgba(255,255,255,0.9)',
     fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   disclaimer: {
     color: Palette.onPrimary,

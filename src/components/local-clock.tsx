@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Ionicon } from '@/components/app-icon';
-import { Palette, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { formatDateTime } from '@/lib/datetime';
 
 function subscribe(onChange: () => void): () => void {
@@ -19,14 +19,14 @@ function currentMinute(): number {
  * Đồng hồ theo giờ máy. `useSyncExternalStore` cho web một snapshot rỗng lúc render
  * tĩnh rồi mới đọc giờ thật sau khi hydrate, nên không lệch hydration.
  */
-export function LocalClock() {
+export function LocalClock({ style }: { style?: StyleProp<ViewStyle> }) {
   const minute = useSyncExternalStore<number | null>(subscribe, currentMinute, () => null);
   const label =
     minute === null ? 'Bây giờ: --:--' : `Bây giờ: ${formatDateTime(new Date(minute * 60_000))}`;
 
   return (
-    <View style={styles.chip}>
-      <Ionicon name="time-outline" size={18} color={Palette.onPrimary} />
+    <View style={[styles.chip, style]}>
+      <Ionicon name="time-outline" size={14} color="rgba(255,255,255,0.9)" />
       <Text testID="local-clock" style={styles.text}>
         {label}
       </Text>
@@ -38,18 +38,13 @@ const styles = StyleSheet.create({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: Spacing.one,
     alignSelf: 'flex-start',
-    minHeight: 44,
-    paddingHorizontal: Spacing.four,
-    borderRadius: 14,
-    backgroundColor: 'rgba(4,24,64,0.32)',
   },
   text: {
     flexShrink: 1,
-    color: Palette.onPrimary,
-    fontSize: 16,
+    color: 'rgba(255,255,255,0.9)',
+    fontSize: 14,
     fontWeight: '600',
-    paddingVertical: Spacing.two,
   },
 });

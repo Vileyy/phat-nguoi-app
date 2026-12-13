@@ -1,9 +1,11 @@
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppCrash } from '@/components/app-crash';
+import { AppSplash } from '@/components/app-splash';
 import { Palette } from '@/constants/theme';
 
 /** Lưới an toàn: lỗi render ở bất kỳ màn hình nào cũng có nút thử lại thay vì màn hình trống. */
@@ -19,17 +21,27 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: Palette.deep },
-          animation: 'slide_from_right',
-        }}
-      >
-        {/* Ba tab chính: giữ nguyên trạng thái khi chuyển qua lại. */}
-        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-      </Stack>
+      <View style={styles.root}>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: Palette.deep },
+            animation: 'none',
+          }}
+        >
+          {/* Ba tab chính: giữ nguyên trạng thái khi chuyển qua lại. */}
+          <Stack.Screen name="(tabs)" options={{ animation: 'none' }} />
+        </Stack>
+        <AppSplash />
+      </View>
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: Palette.deep,
+  },
+});

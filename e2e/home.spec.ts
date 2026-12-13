@@ -10,9 +10,15 @@ test.describe('Trang chủ', () => {
 
   test('hiển thị tiêu đề và form tra cứu', async ({ page }) => {
     await expect(page.getByTestId('screen-home')).toBeVisible();
-    await expect(page.getByText('Ứng dụng tra cứu phạt nguội miễn phí')).toBeVisible();
+    await expect(page.getByText('Tra cứu phạt nguội miễn phí')).toBeVisible();
     await expect(page.getByTestId('plate-input')).toBeVisible();
     await expect(page.getByTestId('lookup-button')).toBeVisible();
+  });
+
+  test('hiển thị ngày giờ hiện tại', async ({ page }) => {
+    await expect(page.getByTestId('local-clock').filter({ visible: true }).first()).toHaveText(
+      /^Bây giờ: .*\d{2}\/\d{2}\/\d{4} · \d{2}:\d{2}$/,
+    );
   });
 
   test('báo lỗi khi biển số để trống', async ({ page }) => {

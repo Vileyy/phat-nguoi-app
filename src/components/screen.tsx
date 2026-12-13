@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { type ReactNode } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomNav } from '@/components/bottom-nav';
@@ -10,46 +10,11 @@ type ScreenProps = {
   children: ReactNode;
   withNav?: boolean;
   scroll?: boolean;
-  /** `push` cho màn hình mở từ stack, `tab` cho màn hình trong thanh tab. */
+  /** Giữ prop tương thích; chuyển cảnh tắt để tránh chớp màn hình cho người lớn tuổi. */
   motion?: 'push' | 'tab';
 };
 
-export function Screen({ children, withNav = true, scroll = true, motion = 'push' }: ScreenProps) {
-  const [progress] = useState(() => new Animated.Value(0));
-  const isPush = motion === 'push';
-  // Trên native, Stack đã tự chạy hiệu ứng trượt cho màn hình push; chạy thêm
-  // animation bên trong sẽ thành hai lớp chuyển động chồng nhau (cảm giác giật).
-  const animate = !isPush || Platform.OS === 'web';
-
-  useEffect(() => {
-    if (!animate) {
-      progress.setValue(1);
-      return;
-    }
-
-    const animation = Animated.timing(progress, {
-      toValue: 1,
-      duration: isPush ? 300 : 220,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: Platform.OS !== 'web',
-    });
-    animation.start();
-
-    return () => animation.stop();
-  }, [progress, isPush, animate]);
-
-  const animatedStyle = {
-    opacity: progress,
-    transform: [
-      {
-        translateX: isPush ? progress.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) : 0,
-      },
-      {
-        translateY: isPush ? 0 : progress.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }),
-      },
-    ],
-  };
-
+export function Screen({ children, withNav = true, scroll = true }: ScreenProps) {
   return (
     <LinearGradient
       colors={Gradient}
@@ -59,7 +24,7 @@ export function Screen({ children, withNav = true, scroll = true, motion = 'push
     >
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <View style={styles.shell}>
-          <Animated.View testID="screen-motion" style={[styles.motion, animatedStyle]}>
+          <View testID="screen-motion" style={styles.motion}>
             {scroll ? (
               <ScrollView
                 style={styles.scroll}
@@ -72,7 +37,7 @@ export function Screen({ children, withNav = true, scroll = true, motion = 'push
             ) : (
               <View style={styles.fixedContent}>{children}</View>
             )}
-          </Animated.View>
+          </View>
           {withNav ? <BottomNav /> : null}
         </View>
       </SafeAreaView>
