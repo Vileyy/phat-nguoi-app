@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.expo/
+bun.lock
+app.json
+eas.json
+expo-env.d.ts
+test-results/
+playwright-report/
+icon-preview/
+assets/
