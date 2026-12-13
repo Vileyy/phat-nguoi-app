@@ -96,7 +96,9 @@ export default function HomeScreen() {
               accessibilityLabel="Biển số xe"
               value={plate}
               onChangeText={(value) => {
-                setPlate(value);
+                // Biển số Việt Nam luôn in hoa; web không tự làm như bàn phím native.
+                const next = value.toUpperCase();
+                setPlate(next);
                 if (error) {
                   setError(null);
                 }

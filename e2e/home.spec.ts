@@ -39,6 +39,12 @@ test.describe('Trang chủ', () => {
     await expect(page.getByTestId('plate-input')).toHaveValue(FOUND_PLATE);
   });
 
+  test('gõ chữ thường tự chuyển thành in hoa như biển số thật', async ({ page }) => {
+    await page.getByTestId('plate-input').fill('61a-002.72');
+
+    await expect(page.getByTestId('plate-input')).toHaveValue('61A-002.72');
+  });
+
   test('gõ biển số hợp lệ sẽ chuyển sang trang kết quả', async ({ page }) => {
     await page.getByTestId('plate-input').fill('49a89074');
     await page.getByTestId('lookup-button').click();
