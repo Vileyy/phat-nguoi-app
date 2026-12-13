@@ -127,7 +127,10 @@ describe('lookupFines', () => {
     );
 
     const pending = lookupFines('29A12345', 'car');
-    const assertion = expect(pending).rejects.toMatchObject({ code: 'network' });
+    const assertion = expect(pending).rejects.toMatchObject({
+      code: 'timeout',
+      message: expect.stringContaining('quá lâu'),
+    });
 
     jest.advanceTimersByTime(19_000);
     await Promise.resolve();

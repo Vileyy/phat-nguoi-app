@@ -36,6 +36,13 @@ async function requestLookup(plate: string, vehicleType: VehicleType): Promise<L
       signal: controller.signal,
     });
   } catch {
+    // Hết thời gian chờ khác với mất mạng: câu báo lỗi phải nói đúng việc cần làm.
+    if (controller.signal.aborted) {
+      throw new LookupRequestError(
+        'timeout',
+        'Máy chủ tra cứu phản hồi quá lâu. Vui lòng thử lại.',
+      );
+    }
     throw new LookupRequestError(
       'network',
       'Không kết nối được máy chủ tra cứu. Vui lòng kiểm tra mạng và thử lại.',

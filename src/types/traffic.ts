@@ -35,7 +35,7 @@ export type LookupResult = {
   staleReason?: 'upstream' | 'offline';
 };
 
-export type LookupErrorCode = 'invalid_plate' | 'upstream_unavailable' | 'network';
+export type LookupErrorCode = 'invalid_plate' | 'upstream_unavailable' | 'network' | 'timeout';
 
 export type LookupError = {
   error: LookupErrorCode;
