@@ -23,7 +23,9 @@ test.describe('Điều hướng tab', () => {
     await visible(page, 'tab-info').click();
 
     await expect(page.getByTestId('screen-info')).toBeVisible();
-    await expect(page.getByTestId('screen-info').getByText('Phạt Nguội 24/7')).toBeVisible();
+    await expect(
+      page.getByTestId('screen-info').getByText('Phạt Nguội 24/7', { exact: true }),
+    ).toBeVisible();
 
     await visible(page, 'tab-home').click();
 

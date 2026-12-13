@@ -45,13 +45,14 @@
 
 ## Screens
 
-| Route     | Content                                            |
-| --------- | -------------------------------------------------- |
-| `/`       | Plate input and vehicle type picker                |
-| `/result` | Violations found for the plate                     |
-| `/detail` | One violation in full detail                       |
-| `/fines`  | Reference fine table (Decree 168/2024)             |
-| `/info`   | How to look up, data sources, official portal link |
+| Route      | Content                                            |
+| ---------- | -------------------------------------------------- |
+| `/`        | Plate input and vehicle type picker                |
+| `/result`  | Violations found for the plate                     |
+| `/detail`  | One violation in full detail                       |
+| `/fines`   | Reference fine table (Decree 168/2024)             |
+| `/info`    | How to look up, data sources, official portal link |
+| `/privacy` | Privacy policy, also public at `/privacy` on web   |
 
 Try plate `49A89074` (car, 2 violations).
 

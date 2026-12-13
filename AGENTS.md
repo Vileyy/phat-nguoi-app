@@ -11,7 +11,7 @@ electric motorbikes in Vietnam.
 **Primary audience: older Vietnamese users (50+).** Every design and copy decision is judged by
 "can my grandmother use this on her phone, in the sun, without glasses?".
 
-Ship-ready: 5 screens, real data through a server route, web deploy on Expo Hosting, Android/iOS
+Ship-ready: 6 screens, real data through a server route, web deploy on Expo Hosting, Android/iOS
 build configs. No login, no payments, no personal data collection.
 
 ## 2. Stack (what actually runs)
@@ -37,11 +37,12 @@ src/
     (tabs)/info.tsx        # Giới thiệu / nguồn dữ liệu
     result.tsx             # Kết quả tra cứu
     detail.tsx             # Chi tiết một vi phạm
+    privacy.tsx            # Chính sách quyền riêng tư (public tại /privacy)
     api/lookup+api.ts      # Server route: cache 10 phút, stale 24 giờ, nonce refresh
   components/              # Screen shell, BottomNav, TopBar, ViolationCard, AppIcon, AppCrash
   constants/               # Palette, Spacing, vehicles
   data/penalties.ts        # Bảng mức phạt tham khảo (Nghị định 168/2024)
-  lib/                     # plate formatting, apiBaseUrl, query param helper
+  lib/                     # plate formatting, apiBaseUrl, datetime, query param helper
   services/fine-lookup.ts  # Client fetch + in-memory cache 2 phút + bản lưu offline
   services/lookup-storage.ts # AsyncStorage: kết quả tra cứu gần nhất (7 ngày)
   types/traffic.ts

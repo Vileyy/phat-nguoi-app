@@ -1,6 +1,8 @@
+import { router } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ionicon, MaterialIcon } from '@/components/app-icon';
+import { LocalClock } from '@/components/local-clock';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
 import { Palette, Spacing } from '@/constants/theme';
@@ -26,6 +28,8 @@ export default function InfoScreen() {
             <Text style={styles.appMeta}>Phiên bản 1.0.0 · Miễn phí</Text>
           </View>
         </View>
+
+        <LocalClock />
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Cách tra cứu</Text>
@@ -63,14 +67,32 @@ export default function InfoScreen() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Lưu ý</Text>
           <Text style={styles.paragraph}>
-            Kết quả tra cứu chỉ mang tính tham khảo, không thay thế thông báo xử phạt của cơ quan có
-            thẩm quyền. Khi phát hiện vi phạm, chủ xe nên liên hệ đơn vị ghi nhận để được hướng dẫn
-            nộp phạt đúng quy định.
+            Phạt Nguội 24/7 là ứng dụng độc lập, không phải ứng dụng chính thức của Cục Cảnh sát
+            giao thông hay Bộ Công an. Kết quả tra cứu chỉ mang tính tham khảo, không thay thế thông
+            báo xử phạt của cơ quan có thẩm quyền. Khi phát hiện vi phạm, chủ xe nên liên hệ đơn vị
+            ghi nhận để được hướng dẫn nộp phạt đúng quy định.
           </Text>
         </View>
 
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Quyền riêng tư</Text>
+          <Text style={styles.paragraph}>
+            Ứng dụng chỉ gửi biển số bạn nhập tới máy chủ để tra cứu, không cần tài khoản và không
+            lưu lịch sử tra cứu trên máy chủ.
+          </Text>
+          <Pressable
+            testID="privacy-link"
+            accessibilityRole="link"
+            onPress={() => router.push('/privacy')}
+            style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+          >
+            <Ionicon name="shield-checkmark-outline" size={18} color={Palette.primary} />
+            <Text style={styles.linkText}>Đọc chính sách quyền riêng tư</Text>
+          </Pressable>
+        </View>
+
         <Text style={styles.footer}>
-          Dữ liệu công khai · Không thu thập thông tin cá nhân · Dùng được 24/7
+          Dữ liệu công khai · Không lưu lịch sử tra cứu trên máy chủ · Dùng được 24/7
         </Text>
       </View>
     </Screen>
