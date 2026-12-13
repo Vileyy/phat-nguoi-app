@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Cổng chặn trước khi commit: unit test + lint/format/typecheck cho file đã stage.
+echo "⏳ [1/2] Unit tests..."
+bunx jest --silent --passWithNoTests || {
+  echo "❌ Unit tests failed!"
+  exit 1
+}
+echo "✔ Unit tests passed"
+
+echo "⏳ [2/2] Lint, format và typecheck..."
+bunx lint-staged || {
+  echo "❌ Code quality checks failed!"
+  exit 1
+}
+echo "✔ Code quality passed"

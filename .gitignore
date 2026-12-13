@@ -25,6 +25,7 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+bun-debug.*
 
 # macOS
 .DS_Store
@@ -41,3 +42,9 @@ example
 # generated native folders
 /ios
 /android
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

@@ -1,56 +1,100 @@
-# Welcome to your Expo app 👋
+# Phạt Nguội 24/7
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng Expo (React Native) tra cứu phạt nguội theo biển số xe ô tô, xe máy và xe máy điện.
 
-## Get started
+> **Nguồn dữ liệu:** app gọi API thật qua route nội bộ `src/app/api/lookup+api.ts`. Route này
+> tổng hợp các đợt công bố vi phạm của CSGT từ vnetraffic.org (có cache 10 phút, tự làm mới mã
+> truy cập khi hết hạn). Cổng chính thức của Cục CSGT yêu cầu xác thực VNeTraffic mức 2 và chưa
+> mở API công khai, nên dữ liệu có thể chậm hơn thực tế vài ngày.
 
-1. Install dependencies
+## Màn hình
 
-   ```bash
-   npm install
-   ```
+| Route     | Nội dung                                                           |
+| --------- | ------------------------------------------------------------------ |
+| `/`       | Nhập biển số, chọn loại phương tiện (ô tô / xe máy / xe máy điện)  |
+| `/result` | Danh sách vi phạm của biển số vừa tra cứu                          |
+| `/detail` | Chi tiết một vi phạm: thời gian, hành vi, mức phạt, nơi giải quyết |
+| `/fines`  | Bảng mức phạt tham khảo theo loại phương tiện                      |
+| `/info`   | Giới thiệu ứng dụng, cách tra cứu, nguồn dữ liệu                   |
 
-2. Start the app
+Kết quả tra cứu gần nhất được lưu trên máy 7 ngày, nên khi mất mạng app vẫn hiện lại kết quả đó
+kèm nhãn "đang hiển thị bản lưu gần nhất". Nếu màn hình nào lỗi khi render, app hiện màn hình dự
+phòng có nút "Thử lại" / "Về trang chủ" thay vì trắng màn hình.
 
-   ```bash
-   npx expo start
-   ```
+Biển số có vi phạm để thử: `49A89074` (ô tô, 2 vi phạm). Biển số không có trong dữ liệu công bố sẽ
+hiển thị trạng thái "Không tìm thấy vi phạm".
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Chạy dự án
 
 ```bash
-npm run reset-project
+bun install
+bunx expo start          # iOS / Android
+bunx expo start --web    # bản web dùng cho Playwright
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Icon
 
-### Other setup steps
+Toàn bộ icon (launcher, adaptive Android, monochrome, splash, favicon) được sinh từ một file SVG
+nguồn bằng `bun run icons` — sửa thiết kế trong `scripts/generate-icons.mjs` rồi chạy lại.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Deploy
 
-## Learn more
+| Thành phần      | Địa chỉ                                  |
+| --------------- | ---------------------------------------- |
+| Web + API route | https://phatnguoi247.expo.app            |
+| API tra cứu     | https://phatnguoi247.expo.app/api/lookup |
 
-To learn more about developing your project with Expo, look at the following resources:
+Bản web và API được deploy lên Expo Hosting (project `@viley/phat-nguoi-app`):
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+bunx expo export --platform web   # xuất bản web + API route vào dist/
+bunx eas-cli deploy --prod        # đẩy lên https://phatnguoi247.expo.app
+```
 
-## Join the community
+App Android/iOS gọi API qua biến `EXPO_PUBLIC_API_URL` (đã set trong `eas.json` cho profile
+`preview` và `production`; `src/lib/api.ts` cũng có sẵn địa chỉ mặc định). Build bản nội bộ để gửi
+tester:
 
-Join our community of developers creating universal apps.
+```bash
+bunx eas-cli build -p android --profile preview   # APK
+bunx eas-cli build -p android --profile production # AAB cho CH Play
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Kiểm tra chất lượng
+
+Quy ước và tiêu chuẩn chi tiết nằm trong [AGENTS.md](./AGENTS.md). Chạy toàn bộ cổng kiểm tra:
+
+```bash
+bun run check           # lint + typecheck + format:check + unit test (Jest)
+bun run test            # unit test
+bun run test:e2e        # Playwright (tự bật expo web ở cổng 8081)
+bun run test:e2e:ui     # Playwright UI mode
+bun run format          # prettier --write .
+bunx expo-doctor        # kiểm tra dependency/cấu hình (phải 20/20)
+```
+
+Lần đầu chạy test cần cài browser: `bunx playwright install chromium`.
+E2E có thêm `e2e/ux.spec.ts` chặn các lỗi dành cho người lớn tuổi: chữ nhỏ hơn 13px,
+nút nhỏ hơn 44px, tràn ngang trên màn 320px.
+
+## Cấu trúc
+
+```
+src/
+  app/            # route của expo-router (mỗi file là một màn hình)
+  app/(tabs)/     # 3 tab chính: trang chủ, mức phạt, thông tin (giữ trạng thái khi đổi tab)
+  app/api/        # route API phía server (proxy nguồn dữ liệu CSGT)
+  components/     # screen shell, bottom nav, thẻ vi phạm, icon (app-icon)
+  constants/      # màu sắc, spacing, danh sách loại phương tiện
+  data/           # bảng mức phạt tham khảo
+  lib/            # chuẩn hoá / định dạng biển số
+  services/       # lớp truy vấn dữ liệu (có cache trong bộ nhớ 2 phút)
+  types/          # kiểu dữ liệu dùng chung
+test/             # unit test Jest (mirror của src/)
+e2e/              # test Playwright (luồng chính + cổng UX cho người lớn tuổi)
+```
+
+## Ghi chú pháp lý
+
+Kết quả chỉ mang tính tham khảo, không thay thế thông báo xử phạt của cơ quan có thẩm quyền.
+Ứng dụng không thu thập thông tin cá nhân của người dùng.

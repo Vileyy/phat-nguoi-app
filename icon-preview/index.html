@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chọn icon</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0b1220;
+        color: #e8eefc;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .card {
+        background: #141d31;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+      }
+      .card img.big {
+        width: 100%;
+        border-radius: 24%;
+        display: block;
+      }
+      .sizes {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 16px;
+      }
+      .sizes img {
+        border-radius: 22%;
+      }
+      .sizes img:nth-child(2) {
+        width: 56px;
+        height: 56px;
+      }
+      .sizes img:nth-child(3) {
+        width: 36px;
+        height: 36px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      p {
+        font-size: 13px;
+        opacity: 0.7;
+        line-height: 1.5;
+        margin: 12px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chọn icon cho app</h1>
+    <div class="grid">
+      <div class="card">
+        <h2>A — Biển số + PHẠT / NGUỘI</h2>
+        <img class="big" src="a.png" alt="Phương án A" />
+        <div class="sizes">
+          <img src="a-150.png" width="150" height="150" alt="A 150px" />
+          <img src="a-150.png" alt="A 56px" />
+          <img src="a-150.png" alt="A 36px" />
+        </div>
+        <p>Chữ to nhất, đọc rõ khi icon nhỏ. Nhưng hình biển số hơi giống icon ghi chú.</p>
+      </div>
+      <div class="card">
+        <h2>B — Biển số + kính lúp, PHẠT NGUỘI 24/7</h2>
+        <img class="big" src="b.png" alt="Phương án B" />
+        <div class="sizes">
+          <img src="b-150.png" width="150" height="150" alt="B 150px" />
+          <img src="b-150.png" alt="B 56px" />
+          <img src="b-150.png" alt="B 36px" />
+        </div>
+        <p>Đủ tên app + 24/7, nói rõ “tra cứu biển số”. Chữ nhỏ hơn A khi thu nhỏ.</p>
+      </div>
+      <div class="card">
+        <h2>C — Tên nằm trong biển số</h2>
+        <img class="big" src="c.png" alt="Phương án C" />
+        <div class="sizes">
+          <img src="c-150.png" width="150" height="150" alt="C 150px" />
+          <img src="c-150.png" alt="C 56px" />
+          <img src="c-150.png" alt="C 36px" />
+        </div>
+        <p>Rất dễ đọc, giống biển số thật, nhưng thiếu biểu tượng tra cứu.</p>
+      </div>
+    </div>
+  </body>
+</html>

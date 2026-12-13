@@ -1,0 +1,180 @@
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Ionicon, MaterialIcon } from '@/components/app-icon';
+import { Screen } from '@/components/screen';
+import { TopBar } from '@/components/top-bar';
+import { Palette, Spacing } from '@/constants/theme';
+
+const STEPS = [
+  'Chọn loại phương tiện: ô tô, xe máy hoặc xe máy điện.',
+  'Nhập chính xác biển số xe, không cần dấu gạch ngang.',
+  'Nhấn “Tra cứu ngay” và xem danh sách vi phạm được ghi nhận.',
+];
+
+export default function InfoScreen() {
+  return (
+    <Screen withNav={false} motion="tab">
+      <TopBar title="Thông tin ứng dụng" />
+
+      <View testID="screen-info" style={styles.content}>
+        <View style={styles.profile}>
+          <View style={styles.logo}>
+            <MaterialIcon name="car-side" size={40} color={Palette.primary} />
+          </View>
+          <View style={styles.profileText}>
+            <Text style={styles.appName}>Phạt Nguội 24/7</Text>
+            <Text style={styles.appMeta}>Phiên bản 1.0.0 · Miễn phí</Text>
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Cách tra cứu</Text>
+          {STEPS.map((step, index) => (
+            <View key={step} style={styles.step}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>{index + 1}</Text>
+              </View>
+              <Text style={styles.stepText}>{step}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Nguồn dữ liệu</Text>
+          <Text style={styles.paragraph}>
+            Kết quả được tổng hợp từ các đợt công bố vi phạm của Cảnh sát giao thông (CSGT) qua
+            trang vnetraffic.org. Cổng tra cứu chính thức của Cục Cảnh sát giao thông hiện yêu cầu
+            xác thực mức 2 và chưa mở dữ liệu công khai, nên thông tin có thể chậm hơn thực tế vài
+            ngày.
+          </Text>
+          <Pressable
+            testID="official-portal-link"
+            accessibilityRole="link"
+            onPress={() => {
+              Linking.openURL('https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi').catch(() => {});
+            }}
+            style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+          >
+            <Ionicon name="globe-outline" size={16} color={Palette.primary} />
+            <Text style={styles.linkText}>Mở cổng tra cứu của Cục CSGT</Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Lưu ý</Text>
+          <Text style={styles.paragraph}>
+            Kết quả tra cứu chỉ mang tính tham khảo, không thay thế thông báo xử phạt của cơ quan có
+            thẩm quyền. Khi phát hiện vi phạm, chủ xe nên liên hệ đơn vị ghi nhận để được hướng dẫn
+            nộp phạt đúng quy định.
+          </Text>
+        </View>
+
+        <Text style={styles.footer}>
+          Dữ liệu công khai · Không thu thập thông tin cá nhân · Dùng được 24/7
+        </Text>
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    gap: Spacing.four,
+  },
+  profile: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.four,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderRadius: 22,
+    padding: Spacing.five,
+  },
+  logo: {
+    width: 68,
+    height: 68,
+    borderRadius: 20,
+    backgroundColor: Palette.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profileText: {
+    flex: 1,
+    gap: 2,
+  },
+  appName: {
+    color: Palette.onPrimary,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  appMeta: {
+    color: 'rgba(255,255,255,0.9)',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  card: {
+    backgroundColor: Palette.surface,
+    borderRadius: 22,
+    padding: Spacing.five,
+    gap: Spacing.three,
+  },
+  cardTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: Palette.inkSoft,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+  },
+  step: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.three,
+  },
+  stepNumber: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#EAF1FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNumberText: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: Palette.primary,
+  },
+  stepText: {
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 23,
+    color: Palette.ink,
+    fontWeight: '500',
+  },
+  paragraph: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: Palette.inkSoft,
+    fontWeight: '500',
+  },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    minHeight: 48,
+  },
+  linkText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: Palette.primary,
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  footer: {
+    color: Palette.onPrimary,
+    fontSize: 14,
+    textAlign: 'center',
+    backgroundColor: 'rgba(4,24,64,0.32)',
+    borderRadius: 14,
+    padding: Spacing.three,
+  },
+});

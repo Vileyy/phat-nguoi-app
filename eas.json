@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "bun": "1.4.0",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "bun": "1.4.0",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://phatnguoi247.expo.app"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "bun": "1.4.0",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://phatnguoi247.expo.app"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -1,18 +1,35 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { AppCrash } from '@/components/app-crash';
+import { Palette } from '@/constants/theme';
 
-SplashScreen.preventAutoHideAsync();
+/** Lưới an toàn: lỗi render ở bất kỳ màn hình nào cũng có nút thử lại thay vì màn hình trống. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <AppCrash message={error.message} onRetry={retry} />;
+}
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  useEffect(() => {
+    // Báo cho e2e biết app đã hydrate xong (chỉ dùng trên web).
+    (globalThis as { __APP_READY__?: boolean }).__APP_READY__ = true;
+  }, []);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: Palette.deep },
+          animation: 'slide_from_right',
+        }}
+      >
+        {/* Ba tab chính: giữ nguyên trạng thái khi chuyển qua lại. */}
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+      </Stack>
+    </SafeAreaProvider>
   );
 }
