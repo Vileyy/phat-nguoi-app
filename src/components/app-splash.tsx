@@ -1,7 +1,6 @@
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Platform, StyleSheet, Text } from 'react-native';
+import { Animated, Easing, Image, Platform, StyleSheet, Text } from 'react-native';
 
 import { Gradient, Palette, Spacing } from '@/constants/theme';
 
@@ -55,7 +54,7 @@ export function AppSplash() {
         <Image
           source={require('../../assets/images/splash-icon.png')}
           style={styles.logo}
-          contentFit="contain"
+          resizeMode="contain"
         />
         <Text style={styles.name}>Phạt Nguội 24/7</Text>
         <Text style={styles.tagline}>Tra cứu phạt nguội theo biển số</Text>
