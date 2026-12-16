@@ -1,11 +1,12 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Ionicon, MaterialIcon } from '@/components/app-icon';
 import { LocalClock } from '@/components/local-clock';
 import { Screen } from '@/components/screen';
+import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 import { VEHICLE_OPTIONS } from '@/constants/vehicles';
 import { isValidPlate, normalizePlate } from '@/lib/plate';
@@ -149,9 +150,25 @@ export default function HomeScreen() {
 
       <Text style={styles.features}>Miễn phí · Kết quả tức thì · Toàn quốc</Text>
 
-      <Text style={styles.disclaimer}>
-        Dữ liệu tổng hợp từ công bố của CSGT, có thể chậm vài ngày so với thực tế.
-      </Text>
+      <View style={styles.disclaimer}>
+        <Text style={styles.disclaimerText}>
+          Ứng dụng tham khảo độc lập, không phải ứng dụng của Cục CSGT hay Bộ Công an. Dữ liệu tổng
+          hợp từ công bố của CSGT, có thể chậm vài ngày so với thực tế.
+        </Text>
+        <Pressable
+          testID="home-official-link"
+          accessibilityRole="link"
+          onPress={() => {
+            Linking.openURL(OFFICIAL_PORTAL_URL).catch(() => {});
+          }}
+          style={({ pressed }) => [styles.officialLink, pressed && styles.pressed]}
+        >
+          <Ionicon name="open-outline" size={16} color={Palette.onPrimary} />
+          <Text style={styles.officialLinkText}>
+            Cổng chính thức của Cục CSGT: {OFFICIAL_PORTAL_DOMAIN}
+          </Text>
+        </Pressable>
+      </View>
     </Screen>
   );
 }
@@ -324,12 +341,30 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   disclaimer: {
+    backgroundColor: 'rgba(4,24,64,0.32)',
+    borderRadius: 14,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  disclaimerText: {
     color: Palette.onPrimary,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
-    backgroundColor: 'rgba(4,24,64,0.32)',
-    borderRadius: 14,
-    padding: Spacing.three,
+  },
+  officialLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+  },
+  officialLinkText: {
+    color: Palette.onPrimary,
+    fontSize: 14,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
+    flexShrink: 1,
+    textAlign: 'center',
   },
 });

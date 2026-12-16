@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ionicon } from '@/components/app-icon';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
+import { PENALTY_DECREE_DOMAIN, PENALTY_DECREE_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 import { PENALTY_GROUPS, PENALTY_SOURCE } from '@/data/penalties';
 import type { VehicleType } from '@/types/traffic';
@@ -60,9 +61,24 @@ export default function FinesScreen() {
         ))}
       </View>
 
-      <Text style={styles.source}>
-        {PENALTY_SOURCE}. Mức phạt có thể thay đổi theo quy định mới.
-      </Text>
+      <View style={styles.source}>
+        <Text style={styles.sourceText}>
+          {PENALTY_SOURCE}. Mức phạt có thể thay đổi theo quy định mới.
+        </Text>
+        <Pressable
+          testID="fines-decree-link"
+          accessibilityRole="link"
+          onPress={() => {
+            Linking.openURL(PENALTY_DECREE_URL).catch(() => {});
+          }}
+          style={({ pressed }) => [styles.sourceLink, pressed && styles.pressed]}
+        >
+          <Ionicon name="open-outline" size={16} color={Palette.onPrimary} />
+          <Text style={styles.sourceLinkText}>
+            Toàn văn trên Cổng thông tin Chính phủ: {PENALTY_DECREE_DOMAIN}
+          </Text>
+        </Pressable>
+      </View>
     </Screen>
   );
 }
@@ -152,12 +168,30 @@ const styles = StyleSheet.create({
     color: Palette.inkSoft,
   },
   source: {
+    backgroundColor: 'rgba(4,24,64,0.32)',
+    borderRadius: 14,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  sourceText: {
     color: Palette.onPrimary,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
-    backgroundColor: 'rgba(4,24,64,0.32)',
-    borderRadius: 14,
-    padding: Spacing.three,
+  },
+  sourceLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+  },
+  sourceLinkText: {
+    color: Palette.onPrimary,
+    fontSize: 14,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
+    flexShrink: 1,
+    textAlign: 'center',
   },
 });

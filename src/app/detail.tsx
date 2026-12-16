@@ -5,6 +5,7 @@ import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'r
 import { Ionicon, type IoniconsName } from '@/components/app-icon';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
+import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 import { vehicleLabel } from '@/constants/vehicles';
 import { formatPlate, isValidPlate } from '@/lib/plate';
@@ -186,10 +187,25 @@ export default function DetailScreen() {
               style={({ pressed }) => [styles.sourceLink, pressed && styles.pressed]}
             >
               <Ionicon name="document-text-outline" size={16} color={Palette.onPrimary} />
-              <Text style={styles.sourceLinkText}>Xem công bố gốc của CSGT</Text>
+              <Text style={styles.sourceLinkText}>Xem công bố gốc (nguồn tham khảo)</Text>
               <Ionicon name="open-outline" size={14} color={Palette.onPrimary} />
             </Pressable>
           ) : null}
+
+          <Pressable
+            testID="detail-official-link"
+            accessibilityRole="link"
+            onPress={() => {
+              Linking.openURL(OFFICIAL_PORTAL_URL).catch(() => {});
+            }}
+            style={({ pressed }) => [styles.sourceLink, pressed && styles.pressed]}
+          >
+            <Ionicon name="globe-outline" size={16} color={Palette.onPrimary} />
+            <Text style={styles.sourceLinkText}>
+              Cổng chính thức của Cục CSGT: {OFFICIAL_PORTAL_DOMAIN}
+            </Text>
+            <Ionicon name="open-outline" size={14} color={Palette.onPrimary} />
+          </Pressable>
 
           <Pressable
             testID="detail-back-to-result"
@@ -332,6 +348,7 @@ const styles = StyleSheet.create({
     color: Palette.onPrimary,
     fontSize: 15,
     fontWeight: '700',
+    flexShrink: 1,
   },
   secondaryButton: {
     flexDirection: 'row',

@@ -11,7 +11,7 @@ test.describe('Chính sách quyền riêng tư', () => {
     await page.getByTestId('privacy-link').click();
 
     await expect(visible(page, 'screen-privacy')).toBeVisible();
-    await expect(page.getByText('Cập nhật lần cuối: 13/12/2026')).toBeVisible();
+    await expect(page.getByText('Cập nhật lần cuối: 16/12/2026')).toBeVisible();
     await expect(page.getByText('Dữ liệu chúng tôi xử lý')).toBeVisible();
 
     await visible(page, 'back-button').click();
@@ -23,6 +23,7 @@ test.describe('Chính sách quyền riêng tư', () => {
 
     await expect(visible(page, 'screen-privacy')).toBeVisible();
     await expect(page.getByText('Chính sách quyền riêng tư')).toBeVisible();
+    await expect(page.getByTestId('privacy-official-link')).toContainText('csgt.bocongan.gov.vn');
   });
 
   test('màn Thông tin hiển thị ngày giờ hiện tại', async ({ page }) => {

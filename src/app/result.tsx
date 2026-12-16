@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ionicon } from '@/components/app-icon';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
 import { ViolationCard } from '@/components/violation-card';
+import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 import { vehicleLabel } from '@/constants/vehicles';
 import { formatDate } from '@/lib/date';
@@ -218,10 +219,25 @@ export default function ResultScreen() {
         </View>
       )}
 
-      <Text style={styles.note}>
-        Kết quả tổng hợp từ nguồn công khai, chỉ mang tính tham khảo. Vui lòng đối chiếu với cổng
-        tra cứu chính thức của Cục CSGT.
-      </Text>
+      <View style={styles.note}>
+        <Text style={styles.noteText}>
+          Kết quả tổng hợp từ nguồn công khai, chỉ mang tính tham khảo và không phải ứng dụng chính
+          thức của Cục CSGT. Vui lòng đối chiếu với cổng thông tin chính thức:
+        </Text>
+        <Pressable
+          testID="result-official-link"
+          accessibilityRole="link"
+          onPress={() => {
+            Linking.openURL(OFFICIAL_PORTAL_URL).catch(() => {});
+          }}
+          style={({ pressed }) => [styles.officialLink, pressed && styles.pressed]}
+        >
+          <Ionicon name="open-outline" size={16} color={Palette.onPrimary} />
+          <Text style={styles.officialLinkText}>
+            Cổng chính thức của Cục CSGT: {OFFICIAL_PORTAL_DOMAIN}
+          </Text>
+        </Pressable>
+      </View>
     </Screen>
   );
 }
@@ -406,12 +422,29 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   note: {
+    backgroundColor: 'rgba(4,24,64,0.32)',
+    borderRadius: 14,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  noteText: {
     color: Palette.onPrimary,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
-    backgroundColor: 'rgba(4,24,64,0.32)',
-    borderRadius: 14,
-    padding: Spacing.three,
+  },
+  officialLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.two,
+    minHeight: 44,
+  },
+  officialLinkText: {
+    color: Palette.onPrimary,
+    fontSize: 15,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
+    flexShrink: 1,
   },
 });

@@ -5,6 +5,7 @@ import { Ionicon, MaterialIcon } from '@/components/app-icon';
 import { LocalClock } from '@/components/local-clock';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
+import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 
 const STEPS = [
@@ -55,12 +56,14 @@ export default function InfoScreen() {
             testID="official-portal-link"
             accessibilityRole="link"
             onPress={() => {
-              Linking.openURL('https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi').catch(() => {});
+              Linking.openURL(OFFICIAL_PORTAL_URL).catch(() => {});
             }}
             style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
           >
             <Ionicon name="globe-outline" size={16} color={Palette.primary} />
-            <Text style={styles.linkText}>Mở cổng tra cứu của Cục CSGT</Text>
+            <Text style={styles.linkText}>
+              Cổng chính thức của Cục CSGT: {OFFICIAL_PORTAL_DOMAIN}
+            </Text>
           </Pressable>
         </View>
 

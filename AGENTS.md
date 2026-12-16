@@ -89,7 +89,8 @@ These are enforced by `e2e/ux.spec.ts`; a change that breaks it is not shippable
    animation plus an inner screen animation. Motion must not be required to understand the screen.
 10. **Money and plates are formatted** (`18.000.000 đ`, `29A-123.45`), never raw numbers.
 11. **Legal honesty.** Data is a reference: every result screen keeps the "chỉ mang tính tham khảo"
-    note and the official CSGT link. Never invent fines or penalty amounts.
+    note and the official CSGT link. Home, fine table and privacy page also link to the official
+    government source (`.gov.vn`). Never invent fines or penalty amounts.
 
 Visual identity: deep blue gradient (`Palette`), white cards, 20–28 px radii. Reuse
 `Palette`/`Spacing` — no hard-coded hex values in screens.

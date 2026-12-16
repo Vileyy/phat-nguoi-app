@@ -30,7 +30,7 @@
 | **Offline**       | Last lookup kept on device for 7 days, shown with a "saved copy" banner when the network is down       |
 | **Resilience**    | 20 s request timeout, route-level `ErrorBoundary`, invalid/missing plate screens — no blank screens    |
 | **Accessibility** | Body text ≥ 16 px, tap targets ≥ 44 px, 4.5:1 contrast, labels always visible, live regions            |
-| **Legal**         | "Reference only" note and the official CSGT portal link on every result screen                         |
+| **Legal**         | "Reference only" note and the official CSGT portal link on home, result, detail, info and privacy      |
 
 ## Stack
 

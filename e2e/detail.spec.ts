@@ -19,6 +19,7 @@ test.describe('Chi tiết vi phạm', () => {
     await expect(page.getByTestId('detail-detector')).toContainText('Phòng CSGT');
     await expect(page.getByTestId('detail-hotline')).toContainText('0772 208 686');
     await expect(page.getByTestId('detail-source')).toBeVisible();
+    await expect(page.getByTestId('detail-official-link')).toContainText('csgt.bocongan.gov.vn');
   });
 
   test('nút quay lại trở về danh sách kết quả', async ({ page }) => {

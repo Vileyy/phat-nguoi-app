@@ -9,6 +9,7 @@ test.describe('Điều hướng tab', () => {
 
     await expect(page.getByTestId('screen-fines')).toBeVisible();
     await expect(page.getByText('Mức phạt phổ biến')).toBeVisible();
+    await expect(page.getByTestId('fines-decree-link')).toContainText('vanban.chinhphu.vn');
     await expect(
       page.getByText('Không chấp hành hiệu lệnh của đèn tín hiệu giao thông'),
     ).toBeVisible();
@@ -26,6 +27,7 @@ test.describe('Điều hướng tab', () => {
     await expect(
       page.getByTestId('screen-info').getByText('Phạt Nguội 24/7', { exact: true }),
     ).toBeVisible();
+    await expect(page.getByTestId('official-portal-link')).toContainText('csgt.bocongan.gov.vn');
 
     await visible(page, 'tab-home').click();
 

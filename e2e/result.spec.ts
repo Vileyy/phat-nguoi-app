@@ -24,6 +24,7 @@ test.describe('Trang kết quả tra cứu', () => {
     await expect(page.getByTestId('violation-card-vfix2')).toBeVisible();
     await expect(page.getByTestId('result-data-as-of')).toContainText(DATA_AS_OF_LABEL);
     await expect(page.getByTestId('result-sources')).toContainText('Lâm Đồng');
+    await expect(page.getByTestId('result-official-link')).toContainText('csgt.bocongan.gov.vn');
   });
 
   test('hiển thị trạng thái trống với biển số không có vi phạm', async ({ page }) => {

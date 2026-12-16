@@ -3,6 +3,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicon } from '@/components/app-icon';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
+import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
 
 const CONTACT_EMAIL = 'doanquochieu2104@gmail.com';
@@ -52,11 +53,29 @@ export default function PrivacyScreen() {
       <TopBar title="Chính sách quyền riêng tư" showBack />
 
       <View testID="screen-privacy" style={styles.content}>
-        <Text style={styles.updated}>Cập nhật lần cuối: 13/12/2026</Text>
+        <Text style={styles.updated}>Cập nhật lần cuối: 16/12/2026</Text>
         <Text style={styles.intro}>
           Chính sách này giải thích ứng dụng Phạt Nguội 24/7 xử lý những dữ liệu nào, vì sao cần dữ
           liệu đó và bạn có thể kiểm soát ra sao.
         </Text>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Nguồn thông tin chính thức</Text>
+          <Text style={styles.paragraph}>
+            Cổng tra cứu phạt nguội của Cục Cảnh sát giao thông — Bộ Công an:
+          </Text>
+          <Pressable
+            testID="privacy-official-link"
+            accessibilityRole="link"
+            onPress={() => {
+              Linking.openURL(OFFICIAL_PORTAL_URL).catch(() => {});
+            }}
+            style={({ pressed }) => [styles.linkRow, pressed && styles.pressed]}
+          >
+            <Ionicon name="globe-outline" size={18} color={Palette.primary} />
+            <Text style={styles.linkText}>{OFFICIAL_PORTAL_DOMAIN}</Text>
+          </Pressable>
+        </View>
 
         {SECTIONS.map((section) => (
           <View key={section.title} style={styles.card}>

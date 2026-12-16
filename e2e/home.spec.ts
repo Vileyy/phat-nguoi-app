@@ -13,6 +13,8 @@ test.describe('Trang chủ', () => {
     await expect(page.getByText('Tra cứu phạt nguội miễn phí')).toBeVisible();
     await expect(page.getByTestId('plate-input')).toBeVisible();
     await expect(page.getByTestId('lookup-button')).toBeVisible();
+    await expect(page.getByTestId('home-official-link')).toContainText('csgt.bocongan.gov.vn');
+    await expect(page.getByText('không phải ứng dụng của Cục CSGT')).toBeVisible();
   });
 
   test('hiển thị ngày giờ hiện tại', async ({ page }) => {
