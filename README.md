@@ -69,6 +69,10 @@ src/
 └── types/          shared types
 test/               unit tests (mirror of src/)
 e2e/                Playwright flows + elderly-UX gate
+tasks/              roadmap task files TODO-NNN.md (source of truth) + README
+TODO.md             generated roadmap dashboard (never hand-edit)
+.opencode/          slash commands + skills: create-task, claim-task
+scripts/            icons, screenshots, roadmap tooling
 ```
 
 ## Getting started
@@ -83,23 +87,26 @@ bunx expo start --web      # web at http://localhost:8081
 
 ## Commands
 
-| Command             | What it does                                      |
-| ------------------- | ------------------------------------------------- |
-| `bun run check`     | Lint + typecheck + format check + unit tests      |
-| `bun run test`      | Jest unit tests                                   |
-| `bun run test:e2e`  | Playwright flows and UX gate (starts Expo Web)    |
-| `bun run lint`      | ESLint                                            |
-| `bun run typecheck` | TypeScript, no emit                               |
-| `bun run format`    | Prettier across the repo                          |
-| `bunx expo-doctor`  | Dependency and config health (must be 20/20)      |
-| `bun run icons`     | Regenerate launcher/splash/favicon icons from SVG |
+| Command                | What it does                                                      |
+| ---------------------- | ----------------------------------------------------------------- |
+| `bun run check`        | Lint + typecheck + format + unit + roadmap checks                 |
+| `bun run test`         | Jest unit tests                                                   |
+| `bun run test:e2e`     | Playwright flows and UX gate (starts Expo Web)                    |
+| `bun run test:roadmap` | Roadmap tooling tests                                             |
+| `bun run todo <cmd>`   | Roadmap tasks (`new`, `list`, `claim`, `done`, `render`, `check`) |
+| `bun run lint`         | ESLint                                                            |
+| `bun run typecheck`    | TypeScript, no emit                                               |
+| `bun run format`       | Prettier across the repo                                          |
+| `bunx expo-doctor`     | Dependency and config health (must be 20/20)                      |
+| `bun run icons`        | Regenerate launcher/splash/favicon icons from SVG                 |
 
 ## Quality gates
 
 - **Pre-commit** (Husky, installed by `bun install`) — unit tests, then ESLint, Prettier and TypeScript on staged files.
-- **CI** on pull requests and pushes to `main` — lint, typecheck, format check, unit tests and the Playwright suite.
+- **CI** on pull requests and pushes to `main` / `feature/**` — lint, typecheck, format check, unit tests, roadmap checks and the Playwright suite.
 - **Commit messages** follow Conventional Commits and are checked by commitlint.
 - **UX gate** (`e2e/ux.spec.ts`) fails the build on text under 13 px, tap targets under 44 px or horizontal overflow at 320 px.
+- **Roadmap** — tasks live in `tasks/TODO-NNN.md`; `TODO.md` is generated (`bun run todo render`); use `/create-task` and `/claim-task` in OpenCode per `AGENTS.md` §7.
 
 ## Request flow
 
@@ -133,4 +140,5 @@ bunx eas-cli build -p android --profile production  # AAB for Google Play
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md) — stack, conventions, UX rules, commands and known pitfalls.
+- [AGENTS.md](AGENTS.md) — stack, conventions, UX rules, commands, roadmap workflow and known pitfalls.
+- [TODO.md](TODO.md) — generated task roadmap; source of truth is `tasks/TODO-NNN.md`.

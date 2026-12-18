@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, master]
   push:
-    branches: [main, master]
+    branches: [main, master, 'feature/**']
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,12 @@ jobs:
 
       - name: Unit tests
         run: bun run test
+
+      - name: Roadmap tests
+        run: bun run test:roadmap
+
+      - name: Roadmap fresh and valid
+        run: bun run todo check
 
   e2e:
     runs-on: ubuntu-latest
