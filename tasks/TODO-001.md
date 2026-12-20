@@ -1,12 +1,12 @@
 +++
 id = "TODO-001"
 title = "Declare lookup data in Play Data safety"
-status = "open"
+status = "wip"
 prio = "P9"
 bucket = "Docs"
 area = "Play Console"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-20"
 updated = "2026-12-20"
 +++
