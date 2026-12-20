@@ -1,12 +1,12 @@
 +++
 id = "TODO-006"
 title = "Verify remaining Play Console declarations and release build"
-status = "open"
+status = "wip"
 prio = "P8"
 bucket = "Docs"
 area = "release"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-20"
 updated = "2026-12-20"
 +++
