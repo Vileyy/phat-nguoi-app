@@ -55,4 +55,4 @@ QUYỀN RIÊNG TƯ
 Ứng dụng chỉ gửi biển số bạn nhập tới máy chủ để tra cứu, không yêu cầu tài khoản và không lưu
 lịch sử tra cứu trên máy chủ. Chi tiết: https://phatnguoi247.expo.app/privacy
 
-Liên hệ: doanquochieu2104@gmail.com
+Phát triển bởi nhà phát triển độc lập Viley. Liên hệ: doanquochieu2104@gmail.com

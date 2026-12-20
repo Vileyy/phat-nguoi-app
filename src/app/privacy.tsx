@@ -11,7 +11,7 @@ const CONTACT_EMAIL = 'doanquochieu2104@gmail.com';
 const SECTIONS = [
   {
     title: '1. Đơn vị phát triển',
-    body: 'Phạt Nguội 24/7 do một nhóm phát triển độc lập xây dựng và vận hành, không phải ứng dụng chính thức của Cục Cảnh sát giao thông hay Bộ Công an. Mọi câu hỏi về dữ liệu, vui lòng gửi email tới địa chỉ ở cuối trang.',
+    body: 'Phạt Nguội 24/7 do nhà phát triển độc lập Viley xây dựng và vận hành, không phải ứng dụng chính thức của Cục Cảnh sát giao thông hay Bộ Công an. Mọi câu hỏi về dữ liệu, vui lòng gửi email tới địa chỉ ở cuối trang.',
   },
   {
     title: '2. Dữ liệu chúng tôi xử lý',
@@ -53,7 +53,7 @@ export default function PrivacyScreen() {
       <TopBar title="Chính sách quyền riêng tư" showBack />
 
       <View testID="screen-privacy" style={styles.content}>
-        <Text style={styles.updated}>Cập nhật lần cuối: 16/12/2026</Text>
+        <Text style={styles.updated}>Cập nhật lần cuối: 20/12/2026</Text>
         <Text style={styles.intro}>
           Chính sách này giải thích ứng dụng Phạt Nguội 24/7 xử lý những dữ liệu nào, vì sao cần dữ
           liệu đó và bạn có thể kiểm soát ra sao.

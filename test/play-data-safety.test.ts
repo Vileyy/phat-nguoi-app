@@ -16,6 +16,8 @@ describe('Play Data safety documentation', () => {
   });
 
   it('matches privacy policy sections on sharing, retention and no advertising', () => {
+    expect(privacy).toContain('nhà phát triển độc lập Viley');
+    expect(privacy).toContain('20/12/2026');
     expect(privacy).toContain('vnetraffic.org');
     expect(privacy).toContain('10 phút');
     expect(privacy).toContain('24 giờ');
