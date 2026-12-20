@@ -1,12 +1,13 @@
 ---
 name: Create Task
-description: Create a Phạt Nguội 24/7 roadmap task with /create-task — adds tasks/TODO-NNN.md with Context + Acceptance criteria, renders TODO.md, never commits or pushes, and replies with a short Vietnamese summary (title + content).
+description: Create a phat-nguoi-app roadmap task with /create-task — adds tasks/TODO-NNN.md with Context + Acceptance criteria, renders TODO.md, never commits or pushes, and replies with a short Vietnamese summary (title + content).
 ---
 
 # Create Task (`/create-task`)
 
-Create one or more roadmap tasks from the user's idea or bug report for Phạt Nguội 24/7.
-This skill only captures work; it NEVER implements, claims, commits, or pushes anything.
+Create one or more roadmap tasks from the user's idea or bug report. Read `AGENTS.md`
+end to end first (mandatory) and follow its agent-workflow block. This skill only captures
+work; it NEVER implements, claims, commits, or pushes anything.
 
 ## Inputs
 
@@ -23,26 +24,20 @@ This skill only captures work; it NEVER implements, claims, commits, or pushes a
    ```bash
    bun run todo new --title "<English title>" --bucket <Bucket> --prio <P9..P1> --area "<Area>"
    ```
-   - Choose the closest bucket: Correctness · Hardening · Prevention · Security · Performance · Architecture · Docs · Migration · Cleanup.
+   - Choose the closest bucket: `Correctness · Hardening · Prevention · Security ·
+Performance · Architecture · Docs · Migration · Cleanup`.
    - Choose priority: `P9` highest … `P1` lowest (default `P5` if unsure).
-   - Short area label (e.g. `Lookup`, `Result`, `Offline`, `Release QA`, `Store`, `Legal`).
+   - Short area label the user recognises (screen, module, API, infra).
 3. Replace the placeholder body with real content:
    - `## Context`: why the task exists, current behaviour, what is missing (reference
      concrete files/commands where useful).
    - `## Acceptance criteria`: 3–4 verifiable checkbox items in the form
      `- [ ] **AC-1 —** ...` (`AC-1`, `AC-2`, …), covering behaviour, edge cases, tests and
-     docs/QA as relevant. Start every box unchecked; tie user-visible changes to unit tests
-     in `test/` and Playwright coverage in `e2e/`, and call out the age-friendly UX rules
-     in `AGENTS.md` §5 when UI is touched.
+     docs/QA as relevant. They start unchecked and are ticked only when verified done.
    - Optional `## Notes` for constraints, dependencies or why scope is bounded.
    - Keep `id` equal to the filename and leave `status = "open"` (never claim on capture).
-4. Format the new files, then confirm the roadmap is valid and fresh (`TODO.md` is
-   generated — never hand-edit it):
-   ```bash
-   bunx prettier --write tasks/TODO-NNN.md TODO.md
-   bun run todo check
-   bun run test:roadmap
-   ```
+4. Run `bun run todo check` and `bun run test:roadmap` to confirm the roadmap is valid and
+   fresh (`TODO.md` is generated — never hand-edit it).
 5. **DO NOT commit or push** anything. Leave the new task files, `TODO.md` and any edited
    task files uncommitted so the user can review them.
 6. Reply to the user in Vietnamese, concise, for each created task using this short format:

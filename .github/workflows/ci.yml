@@ -45,6 +45,12 @@ jobs:
       - name: Roadmap tests
         run: bun run test:roadmap
 
+      - name: Workflow tests
+        run: bun run test:workflow
+
+      - name: Secret scan
+        run: node scripts/check-secrets.mjs --all
+
       - name: Roadmap fresh and valid
         run: bun run todo check
 

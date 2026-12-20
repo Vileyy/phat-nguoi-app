@@ -55,11 +55,12 @@
     "todo": "node scripts/roadmap.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "bun run lint && bun run typecheck && bun run format:check && bun run test && bun run test:roadmap && bun run todo check",
+    "check": "bun run lint && bun run typecheck && bun run format:check && bun run test && bun run test:roadmap && bun run test:workflow && bun run todo check",
     "deploy:web": "expo export --platform web && bunx eas-cli deploy --prod",
     "build:apk": "eas-cli build -p android --profile preview",
     "icons": "node scripts/generate-icons.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:workflow": "node --test scripts/check-secrets.test.mjs"
   },
   "private": true,
   "packageManager": "bun@1.4.0"
