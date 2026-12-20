@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(__dirname, '..');
+const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) as {
+  expo?: { android?: { allowBackup?: unknown } };
+};
+const privacy = readFileSync(path.join(root, 'src/app/privacy.tsx'), 'utf8');
+
+describe('Android privacy config', () => {
+  it('disables Android Auto Backup so local lookup data stays on device', () => {
+    expect(appConfig.expo?.android?.allowBackup).toBe(false);
+    expect(privacy).toContain(
+      'dữ liệu này chỉ nằm trên máy bạn và bị xoá khi bạn xoá dữ liệu ứng dụng',
+    );
+  });
+});

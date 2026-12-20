@@ -14,6 +14,7 @@
     },
     "android": {
       "package": "com.phatnguoi247.app",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#0A47B4",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
