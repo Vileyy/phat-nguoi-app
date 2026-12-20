@@ -1,12 +1,12 @@
 +++
 id = "TODO-002"
 title = "Add concrete developer identity to privacy policy"
-status = "open"
+status = "wip"
 prio = "P8"
 bucket = "Docs"
 area = "privacy policy"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-20"
 updated = "2026-12-20"
 +++
