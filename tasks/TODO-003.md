@@ -1,12 +1,12 @@
 +++
 id = "TODO-003"
 title = "Disable Android auto backup for local lookup data"
-status = "wip"
+status = "done"
 prio = "P8"
 bucket = "Hardening"
 area = "android"
 agent = "Vileyy"
-commit = "WIP"
+commit = "a50a984da4ab298688c73058cde519562497d943"
 created = "2026-12-20"
 updated = "2026-12-20"
 +++
@@ -19,10 +19,10 @@ updated = "2026-12-20"
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** `app.json` sets `android.allowBackup: false`.
-- [ ] **AC-2 —** Introspected/prebuilt AndroidManifest contains `android:allowBackup="false"`, covered by a small automated check (config test or documented `expo config --type introspect` verification).
-- [ ] **AC-3 —** Privacy policy retention wording remains accurate (saved lookup stays on device only), with no other behavior change.
-- [ ] **AC-4 —** `bun run check` and `bunx expo-doctor` pass.
+- [x] **AC-1 —** `app.json` sets `android.allowBackup: false`.
+- [x] **AC-2 —** Introspected/prebuilt AndroidManifest contains `android:allowBackup="false"`, covered by a small automated check (config test or documented `expo config --type introspect` verification).
+- [x] **AC-3 —** Privacy policy retention wording remains accurate (saved lookup stays on device only), with no other behavior change.
+- [x] **AC-4 —** `bun run check` and `bunx expo-doctor` pass.
 
 ## Notes
 
