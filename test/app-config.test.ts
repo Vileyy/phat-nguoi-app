@@ -3,7 +3,12 @@ import path from 'node:path';
 
 const root = path.resolve(__dirname, '..');
 const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) as {
-  expo?: { android?: { allowBackup?: unknown } };
+  expo?: {
+    android?: {
+      allowBackup?: unknown;
+      blockedPermissions?: unknown;
+    };
+  };
 };
 const privacy = readFileSync(path.join(root, 'src/app/privacy.tsx'), 'utf8');
 
@@ -12,6 +17,16 @@ describe('Android privacy config', () => {
     expect(appConfig.expo?.android?.allowBackup).toBe(false);
     expect(privacy).toContain(
       'dữ liệu này chỉ nằm trên máy bạn và bị xoá khi bạn xoá dữ liệu ứng dụng',
+    );
+  });
+
+  it('blocks unused Android storage permissions', () => {
+    const blocked = appConfig.expo?.android?.blockedPermissions;
+    expect(Array.isArray(blocked) ? blocked : []).toEqual(
+      expect.arrayContaining([
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+      ]),
     );
   });
 });
