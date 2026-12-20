@@ -238,8 +238,14 @@ Rules:
 ```bash
 bun run deploy:web                                     # expo export web + eas-cli deploy --prod
 bunx eas-cli build -p android --profile preview         # APK for testers
-bunx eas-cli build -p android --profile production      # AAB for Play Console
+bunx eas-cli build -p android --profile production --local --non-interactive  # AAB local like Monevo
 ```
+
+Play AAB builds must run **locally on the laptop** (`--local` / Gradle, not EAS cloud). Put the
+artifact at `android/app/build/outputs/bundle/release/app-release.aab` (same layout as Monevo;
+`android/` is gitignored, never leave it at repo root or temp). Then run
+`open -R android/app/build/outputs/bundle/release/app-release.aab` so Finder selects the file
+for dragging into Play Console closed testing.
 
 API routes ship with the web deploy; there is no separate backend. After deploy, verify
 `https://phatnguoi247.expo.app/api/lookup?plate=49A89074&type=car` returns 200 with violations.
