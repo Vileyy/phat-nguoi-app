@@ -20,12 +20,13 @@ describe('Android privacy config', () => {
     );
   });
 
-  it('blocks unused Android storage permissions', () => {
+  it('blocks unused Android storage and overlay permissions', () => {
     const blocked = appConfig.expo?.android?.blockedPermissions;
     expect(Array.isArray(blocked) ? blocked : []).toEqual(
       expect.arrayContaining([
         'android.permission.READ_EXTERNAL_STORAGE',
         'android.permission.WRITE_EXTERNAL_STORAGE',
+        'android.permission.SYSTEM_ALERT_WINDOW',
       ]),
     );
   });
