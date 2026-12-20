@@ -11,7 +11,8 @@ test.describe('Chính sách quyền riêng tư', () => {
     await page.getByTestId('privacy-link').click();
 
     await expect(visible(page, 'screen-privacy')).toBeVisible();
-    await expect(page.getByText('Cập nhật lần cuối: 16/12/2026')).toBeVisible();
+    await expect(page.getByText('Cập nhật lần cuối: 20/12/2026')).toBeVisible();
+    await expect(page.getByText(/nhà phát triển độc lập Viley/)).toBeVisible();
     await expect(page.getByText('Dữ liệu chúng tôi xử lý')).toBeVisible();
 
     await visible(page, 'back-button').click();
