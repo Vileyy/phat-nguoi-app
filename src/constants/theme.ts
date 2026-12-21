@@ -1,7 +1,7 @@
 export const Palette = {
   deep: '#083C9E',
-  primary: '#1667F0',
-  bright: '#2F8BFF',
+  primary: '#0B57D0',
+  bright: '#1B72E5',
   sheet: '#E8F0FF',
   surface: '#FFFFFF',
   ink: '#0A1F44',
