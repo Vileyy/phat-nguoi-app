@@ -4,13 +4,18 @@ import path from 'node:path';
 const root = path.resolve(__dirname, '..');
 const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) as {
   expo?: {
+    version?: unknown;
     android?: {
       allowBackup?: unknown;
       blockedPermissions?: unknown;
     };
   };
 };
+const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as {
+  version?: unknown;
+};
 const privacy = readFileSync(path.join(root, 'src/app/privacy.tsx'), 'utf8');
+const info = readFileSync(path.join(root, 'src/app/(tabs)/info.tsx'), 'utf8');
 
 describe('Android privacy config', () => {
   it('disables Android Auto Backup so local lookup data stays on device', () => {
@@ -29,5 +34,12 @@ describe('Android privacy config', () => {
         'android.permission.SYSTEM_ALERT_WINDOW',
       ]),
     );
+  });
+
+  it('keeps app, package and info screen versions in sync', () => {
+    const version = appConfig.expo?.version;
+    expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(packageJson.version).toBe(version);
+    expect(info).toContain(`Phiên bản ${String(version)} · Miễn phí`);
   });
 });
