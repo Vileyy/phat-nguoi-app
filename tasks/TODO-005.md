@@ -1,28 +1,30 @@
 +++
 id = "TODO-005"
-title = "Refresh Play screenshots for version 1.0.1"
-status = "open"
+title = "Refresh Play screenshots for version 1.0.2"
+status = "wip"
 prio = "P6"
 bucket = "Docs"
 area = "store listing"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-20"
-updated = "2026-12-20"
+updated = "2026-12-22"
 +++
 
-# TODO-005 · Refresh Play screenshots for version 1.0.1
+# TODO-005 · Refresh Play screenshots for version 1.0.2
 
 ## Context
 
-App metadata and the info screen were bumped to 1.0.1 (`app.json`, `package.json`, `src/app/(tabs)/info.tsx`), but `store/screenshots/05-gioi-thieu.png` still shows "Phiên bản 1.0.0". Store assets should match the submitted build so the listing is accurate.
+App metadata, the info screen and the screenshot frame copy were updated for 1.0.2, but `store/screenshots/*.png` still come from 1.0.0: `05-gioi-thieu.png` shows "Phiên bản 1.0.0" and the old "Không lưu lịch sử tra cứu" copy, while slide 02 still says "Hiển thị đầy đủ". Store assets should match the submitted 1.0.2 build and the corrected retention wording.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Store screenshots are regenerated with `node scripts/capture-screenshots.mjs` so `05-gioi-thieu.png` shows "Phiên bản 1.0.1" while all five screens remain accurate.
-- [ ] **AC-2 —** Screenshots keep Play requirements (portrait 1080×1920, readable text, no stale version strings or debug UI verified by inspection/OCR).
-- [ ] **AC-3 —** Updated screenshot(s) are uploaded to the Play Console store listing for the 1.0.1 release; no old "Phiên bản 1.0.0" asset remains in `store/screenshots/`.
+- [x] **AC-1 —** Store screenshots are regenerated with `PORT=<free-port> node scripts/capture-screenshots.mjs` so `05-gioi-thieu.png` shows "Phiên bản 1.0.2" and the corrected Info copy, slide 02 says "Hiển thị rõ" and slide 05 says "Lưu kết quả gần nhất 7 ngày", while all five screens remain accurate; feature graphic is refreshed too.
+- [x] **AC-2 —** Screenshots keep Play requirements (portrait 1080×1920, readable text, no stale version strings, old retention wording or debug UI verified by inspection/OCR).
+- [ ] **AC-3 —** Updated screenshot(s) are uploaded to the Play Console store listing for the 1.0.2 release; no old "Phiên bản 1.0.0" asset remains in `store/screenshots/`.
 
 ## Notes
 
-- Files: `store/screenshots/*.png`, `scripts/capture-screenshots.mjs`; app must be running via `bun run web` as the script expects.
+- Files: `store/screenshots/*.png`, `store/feature-graphic.png`, `scripts/capture-screenshots.mjs`; set `PORT` when 8081 is busy (e.g. `PORT=8099 BROWSER=none CI=1 node scripts/capture-screenshots.mjs`).
+- Regenerated 2026-12-22 with `BROWSER=none CI=1 PORT=8123 node scripts/capture-screenshots.mjs`: all 5 PNGs are 1080×1920 RGB and feature graphic 1024×500 RGB; visual inspection confirms version 1.0.2, slide 02 "Hiển thị rõ", slide 05 "Lưu kết quả gần nhất 7 ngày" and no old retention wording.
+- AC-3 pending: user will drag the 5 PNGs from Finder into Play Console; after upload is confirmed, mark TODO-005 done.
