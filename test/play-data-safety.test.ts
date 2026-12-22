@@ -52,7 +52,8 @@ describe('Play Data safety documentation', () => {
 
   it('keeps independent-app disclaimers and official links', () => {
     expect(info).toContain('không phải ứng dụng chính thức của Cục Cảnh sát');
-    expect(listing).toContain('KHÔNG phải ứng dụng chính thức của Cục Cảnh sát');
+    expect(listing).toContain('không phải ứng dụng chính thức của Cục Cảnh sát');
+    expect(listing).not.toContain('KHÔNG phải ứng dụng chính thức');
     expect(listing).toContain('https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi');
     expect(screenshotScript).toContain('không phải ứng dụng của Cục CSGT');
     expect(screenshotScript).toContain('csgt.bocongan.gov.vn');
