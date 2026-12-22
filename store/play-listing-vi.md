@@ -9,18 +9,18 @@ Phạt Nguội 24/7
 
 ## Mô tả ngắn
 
-Tra cứu phạt nguội theo biển số xe, miễn phí, dễ dùng cho người lớn tuổi.
+Tra cứu phạt nguội theo biển số xe, dễ dùng cho người lớn tuổi.
 
 ## Mô tả đầy đủ
 
-Phạt Nguội 24/7 là ứng dụng tham khảo độc lập, KHÔNG phải ứng dụng chính thức của Cục Cảnh sát
+Phạt Nguội 24/7 là ứng dụng tham khảo độc lập, không phải ứng dụng chính thức của Cục Cảnh sát
 giao thông (CSGT) hay Bộ Công an, và không đại diện cho bất kỳ cơ quan nhà nước nào. Kết quả tra
 cứu chỉ mang tính tham khảo, không thay thế thông báo xử phạt của cơ quan có thẩm quyền.
 
 Phạt Nguội 24/7 giúp bạn kiểm tra nhanh xem biển số xe của mình có bị ghi nhận vi phạm giao thông
 hay chưa — chỉ cần nhập biển số, không đăng ký, không mất phí.
 
-NGUỒN THÔNG TIN CHÍNH THỨC
+Nguồn thông tin chính thức
 
 Nguồn chính thức của cơ quan nhà nước:
 Cổng tra cứu phạt nguội của Cục Cảnh sát giao thông — Bộ Công an:
@@ -34,23 +34,23 @@ Dữ liệu trong ứng dụng được tổng hợp từ các đợt công bố
 vnetraffic.org. Cổng tra cứu chính thức của Cục CSGT hiện yêu cầu xác thực mức 2 và chưa mở API
 công khai, nên kết quả có thể chậm hơn thực tế vài ngày.
 
-TÍNH NĂNG CHÍNH
+Tính năng chính
 
 • Tra cứu theo biển số cho ô tô, xe máy và xe máy điện.
 • Xem chi tiết từng vi phạm: thời gian, địa điểm, hành vi, đơn vị phát hiện và nơi giải quyết.
-• Gọi trực tiếp số điện thoại của đơn vị xử lý chỉ bằng một chạm.
+• Mở số điện thoại của đơn vị xử lý chỉ bằng một chạm.
 • Mở công bố gốc và cổng tra cứu chính thức của Cục CSGT.
 • Lưu kết quả tra cứu gần nhất để xem lại khi mất mạng.
 • Bảng mức phạt tham khảo theo Nghị định 168/2024/NĐ-CP, kèm liên kết tới toàn văn trên Cổng
 thông tin Chính phủ: https://vanban.chinhphu.vn/?pageid=27160&docid=212167
 
-DÀNH CHO NGƯỜI LỚN TUỔI
+Dành cho người lớn tuổi
 
 • Chữ lớn, tương phản cao, đọc rõ ngoài trời.
 • Nút bấm to, dễ chạm, không có thao tác ẩn.
 • Câu chữ tiếng Việt đơn giản, nói rõ việc cần làm.
 
-QUYỀN RIÊNG TƯ
+Quyền riêng tư
 
 Ứng dụng chỉ gửi biển số bạn nhập tới máy chủ để tra cứu và không yêu cầu tài khoản. Máy chủ lưu
 tạm kết quả tối đa 24 giờ; trên máy bạn, kết quả gần nhất được lưu tối đa 7 ngày để xem lại khi
