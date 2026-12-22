@@ -10,8 +10,8 @@ release.
   motorbike) in the app.
 - The app sends `plate` and `type` over HTTPS to `src/app/api/lookup+api.ts` (same origin on
   web, `https://phatnguoi247.expo.app` on Android).
-- The server sends the plate to `vnetraffic.org` to retrieve public CSGT violation
-  announcements and keeps the result in memory for 10 minutes, with a 24-hour stale copy.
+- The server sends the plate and vehicle type to `vnetraffic.org` to retrieve public CSGT
+  violation announcements and keeps the result in memory for 10 minutes, with a 24-hour stale copy.
 - The last lookup result is saved locally on the device (AsyncStorage) for 7 days for offline
   viewing.
 - There are no accounts, no ads, no analytics, no crash-reporting SDKs, no location/contacts/

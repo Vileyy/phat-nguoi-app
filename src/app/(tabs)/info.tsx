@@ -80,9 +80,9 @@ export default function InfoScreen() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Quyền riêng tư</Text>
           <Text style={styles.paragraph}>
-            Ứng dụng chỉ gửi biển số bạn nhập tới máy chủ để tra cứu, không cần tài khoản. Kết quả
-            được lưu tạm trên máy chủ tối đa 24 giờ và trên máy bạn tối đa 7 ngày để xem khi mất
-            mạng.
+            Ứng dụng chỉ gửi biển số và loại phương tiện bạn nhập tới máy chủ để tra cứu, không cần
+            tài khoản. Kết quả được lưu tạm trên máy chủ tối đa 24 giờ và trên máy bạn tối đa 7 ngày
+            để xem khi mất mạng.
           </Text>
           <Pressable
             testID="privacy-link"

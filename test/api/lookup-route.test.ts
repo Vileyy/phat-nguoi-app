@@ -176,4 +176,24 @@ describe('GET /api/lookup', () => {
     expect(body.stale).toBe(true);
     expect(body.violations).toHaveLength(1);
   });
+
+  it('xoá bản cache quá 24 giờ thay vì giữ trong bộ nhớ', async () => {
+    const now = Date.now();
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(now);
+    mockUpstream({ lookups: [() => Response.json(rawResult())] });
+    const { GET } = loadRoute();
+
+    await GET(getRequest('plate=49A89074&type=car'));
+
+    const deleteSpy = jest.spyOn(Map.prototype, 'delete');
+    clock.mockReturnValue(now + 25 * 60 * 60 * 1000);
+    globalThis.fetch = jest.fn(async () => {
+      throw new Error('offline');
+    }) as unknown as typeof fetch;
+
+    const response = await GET(getRequest('plate=49A89074&type=car'));
+
+    expect(response.status).toBe(502);
+    expect(deleteSpy).toHaveBeenCalledWith('49A89074:car');
+  });
 });

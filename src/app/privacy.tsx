@@ -23,7 +23,7 @@ const SECTIONS = [
   },
   {
     title: '4. Chia sẻ với bên thứ ba',
-    body: 'Để có kết quả, máy chủ của ứng dụng gửi biển số tới nguồn dữ liệu công khai vnetraffic.org. Nhà cung cấp hạ tầng lưu trữ (Expo) có thể ghi log kỹ thuật trong thời gian ngắn để vận hành và chống lạm dụng. Ngoài các trường hợp trên, chúng tôi không chia sẻ dữ liệu, trừ khi có yêu cầu hợp pháp từ cơ quan có thẩm quyền.',
+    body: 'Để có kết quả, máy chủ của ứng dụng gửi biển số và loại phương tiện tới nguồn dữ liệu công khai vnetraffic.org. Nhà cung cấp hạ tầng lưu trữ (Expo) có thể ghi log kỹ thuật trong thời gian ngắn để vận hành và chống lạm dụng. Ngoài các trường hợp trên, chúng tôi không chia sẻ dữ liệu, trừ khi có yêu cầu hợp pháp từ cơ quan có thẩm quyền.',
   },
   {
     title: '5. Thời gian lưu trữ',
