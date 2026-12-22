@@ -24,12 +24,12 @@ unchecked until verified there.
 
 - [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; EAS
       build produces an AAB with `versionName 1.0.3` and `versionCode` greater than the last
-      uploaded version in Play Console. Local evidence: AAB is 1.0.2 versionCode 8 and EAS
-      remote versionCode is 8 (previous production build: 1.0.1 versionCode 5); Play Console
+      uploaded version in Play Console. Local evidence: AAB is 1.0.3 versionCode 9 and EAS
+      remote versionCode is 9 (previous production build: 1.0.2 versionCode 8); Play Console
       confirmation pending.
 - [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
       `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
-      bundletool on the 1.0.2 release AAB, versionCode 8).
+      bundletool on the 1.0.3 release AAB, versionCode 9).
 - [x] Native libraries are 16 KB page-size aligned (verified: all 24 `arm64-v8a` and 24
       `x86_64` `.so` files have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on
       the universal APK built from the AAB; 32-bit ABIs stay 4 KB and are not subject to the
@@ -56,13 +56,14 @@ Not run yet — device was in use for another app during this check.
   `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
-- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built from `main`
-  at `30ee13b`): `versionName=1.0.2`, `versionCode=8`, `targetSdkVersion=36`,
-  `minSdkVersion=24`, `allowBackup=false`; permissions are only `INTERNET`, `VIBRATE` and
-  `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
-- EAS remote Android versionCode is 8; the last recorded production build in
-  `eas build:list` is 1.0.1 versionCode 5.
-- `bun run check` passes (60 unit tests) and `bunx expo-doctor` is 20/20; local
+- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built from
+  `feature/release-1.0.3` at `e19f33c`): `versionName=1.0.3`, `versionCode=9`,
+  `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`; permissions are only
+  `INTERNET`, `VIBRATE` and `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`;
+  signer SHA-256 unchanged from previous builds (`2D:D3:E0:...:91:51`); `PAGE_ALIGNMENT_16K`.
+- EAS remote Android versionCode is 9; the last recorded production build in
+  `eas build:list` is 1.0.1 versionCode 5 (local builds 1.0.2/8 and 1.0.3/9).
+- `bun run check` passes (63 unit tests) and `bunx expo-doctor` is 20/20; local
   `bun run test:e2e` could not start because port 8081 was already in use (CI covers e2e).
 - Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email and
   updated date 20/12/2026.
