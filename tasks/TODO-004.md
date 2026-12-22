@@ -1,14 +1,14 @@
 +++
 id = "TODO-004"
 title = "Block unused Android storage permissions"
-status = "wip"
+status = "done"
 prio = "P8"
 bucket = "Hardening"
 area = "android"
 agent = "Vileyy"
-commit = "WIP"
+commit = "2c73f4a"
 created = "2026-12-20"
-updated = "2026-12-20"
+updated = "2026-12-22"
 +++
 
 # TODO-004 · Block unused Android storage permissions
