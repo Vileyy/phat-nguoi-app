@@ -5,6 +5,9 @@ const root = path.resolve(__dirname, '..');
 const safety = readFileSync(path.join(root, 'store/play-data-safety.md'), 'utf8');
 const privacy = readFileSync(path.join(root, 'src/app/privacy.tsx'), 'utf8');
 const checklist = readFileSync(path.join(root, 'store/play-release-checklist.md'), 'utf8');
+const info = readFileSync(path.join(root, 'src/app/(tabs)/info.tsx'), 'utf8');
+const listing = readFileSync(path.join(root, 'store/play-listing-vi.md'), 'utf8');
+const screenshotScript = readFileSync(path.join(root, 'scripts/capture-screenshots.mjs'), 'utf8');
 const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) as {
   expo?: { version?: unknown };
 };
@@ -34,5 +37,24 @@ describe('Play Data safety documentation', () => {
   it('tracks the current app version in release docs', () => {
     expect(safety).toContain(`Phạt Nguội 24/7 (${appVersion})`);
     expect(checklist).toContain(`Phạt Nguội 24/7 ${appVersion}`);
+  });
+
+  it('keeps retention and accuracy wording consistent across app, listing and screenshots', () => {
+    expect(info).not.toMatch(/không lưu lịch sử tra cứu/i);
+    expect(listing).not.toMatch(/không lưu lịch sử tra cứu/i);
+    expect(screenshotScript).not.toMatch(/Không lưu lịch sử tra cứu/i);
+    expect(screenshotScript).not.toMatch(/Hiển thị đầy đủ/i);
+    expect(info).toContain('24 giờ');
+    expect(info).toContain('7 ngày');
+    expect(listing).toContain('24 giờ');
+    expect(listing).toContain('7 ngày');
+  });
+
+  it('keeps independent-app disclaimers and official links', () => {
+    expect(info).toContain('không phải ứng dụng chính thức của Cục Cảnh sát');
+    expect(listing).toContain('KHÔNG phải ứng dụng chính thức của Cục Cảnh sát');
+    expect(listing).toContain('https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi');
+    expect(screenshotScript).toContain('không phải ứng dụng của Cục CSGT');
+    expect(screenshotScript).toContain('csgt.bocongan.gov.vn');
   });
 });

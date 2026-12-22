@@ -61,7 +61,7 @@ const SLIDES = [
   {
     file: '02-ket-qua.png',
     badge: 'RÕ RÀNG & DỄ ĐỌC',
-    title: 'Hiển thị đầy đủ<br/>lỗi vi phạm nguội',
+    title: 'Hiển thị rõ<br/>lỗi vi phạm nguội',
     subtitle: 'Chữ to rõ, dễ xem cho người lớn tuổi',
   },
   {
@@ -79,7 +79,7 @@ const SLIDES = [
   {
     file: '05-gioi-thieu.png',
     badge: 'MINH BẠCH NGUỒN TIN',
-    title: 'Không cần đăng nhập<br/>Không lưu lịch sử tra cứu',
+    title: 'Không cần đăng nhập<br/>Lưu kết quả gần nhất 7 ngày',
     subtitle: 'Ứng dụng tham khảo, không phải ứng dụng chính thức của Cục CSGT',
   },
 ];
