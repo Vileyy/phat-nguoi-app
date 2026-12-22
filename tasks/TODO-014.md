@@ -1,12 +1,12 @@
 +++
 id = "TODO-014"
 title = "Align retention and accuracy wording across app and store listing"
-status = "wip"
+status = "done"
 prio = "P8"
 bucket = "Correctness"
 area = "policy copy"
 agent = "Vileyy"
-commit = "WIP"
+commit = "b745fea"
 created = "2026-12-22"
 updated = "2026-12-22"
 +++
