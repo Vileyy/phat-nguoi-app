@@ -12,9 +12,9 @@ unchecked until verified there.
 - [ ] **Target audience:** excludes children (app is for adult vehicle owners).
 - [ ] **Government app:** No — independent app, not affiliated with CSGT or the Ministry of
       Public Security; disclaimers and official portal links are present in app and listing.
-- [ ] **Data safety:** answers from `store/play-data-safety.md` submitted (licence plate +
-      vehicle type: `Personal info → Other info`, collected and shared, App functionality,
-      encrypted in transit, not used for ads/tracking).
+- [x] **Data safety:** answers from `store/play-data-safety.md` submitted and approved by Google
+      on 2026-12-21 (licence plate + vehicle type: `Personal info → Other info`, collected and
+      shared, App functionality, encrypted in transit, not used for ads/tracking).
 - [x] **Privacy policy URL:** `https://phatnguoi247.expo.app/privacy` returns HTTP 200 and shows
       developer "Viley", contact `doanquochieu2104@gmail.com` and updated date 20/12/2026
       (checked 2026-12-22).
@@ -68,6 +68,10 @@ Not run yet — device was in use for another app during this check.
   updated date 20/12/2026.
 - `bun audit --audit-level=high` currently fails: `plist` high advisory via
   `expo > @expo/config > ... > xcode > simple-plist > plist` (plus 4 moderate advisories).
+- Play Console checked via browser extension 2026-12-22: App content "Cần chú ý" is empty and all
+  11 declarations are processed (Data safety last updated 21/12/2026); Policy status says no
+  issues found; Closed testing Alpha track has release 8 (1.0.2); 12 testers opted in
+  continuously for 3 days (14 needed); Pre-launch report has not been generated yet.
 
 ## Commands
 
