@@ -4,7 +4,8 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const OUT_DIR = path.resolve(process.cwd(), 'store/screenshots');
-const BASE_URL = 'http://localhost:8081';
+const PORT = Number(process.env.PORT ?? 8081);
+const BASE_URL = `http://localhost:${PORT}`;
 
 const FAKE_PLATE = '61A12345';
 const FAKE_PLATE_DISPLAY = '61A-123.45';
@@ -223,7 +224,7 @@ function buildFrameHtml(slide, imgBase64) {
 async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
-  const server = spawn('bunx', ['expo', 'start', '--web', '--port', '8081'], {
+  const server = spawn('bunx', ['expo', 'start', '--web', '--port', String(PORT)], {
     stdio: 'ignore',
     detached: true,
   });
