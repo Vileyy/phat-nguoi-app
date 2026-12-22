@@ -1,7 +1,7 @@
-# Play Data safety — Phạt Nguội 24/7 (1.0.2)
+# Play Data safety — Phạt Nguội 24/7 (1.0.3)
 
 Answers prepared for the Google Play Console **Data safety** form. Submit them for version
-1.0.2, then keep this file in sync with `src/app/privacy.tsx` and the lookup flow on every
+1.0.3, then keep this file in sync with `src/app/privacy.tsx` and the lookup flow on every
 release.
 
 ## What the app actually does
@@ -24,7 +24,7 @@ release.
 | Does your app collect or share any of the required user data types? | **Yes**                                                                                                                   |
 | Data type                                                           | **Personal info → Other info** (licence plate and vehicle type)                                                           |
 | Collected                                                           | **Yes**                                                                                                                   |
-| Shared                                                              | **Yes** — plate is forwarded to `vnetraffic.org` to perform the lookup                                                    |
+| Shared                                                              | **Yes** — licence plate and vehicle type are forwarded to `vnetraffic.org` to perform the lookup                          |
 | Processed ephemerally                                               | **No** — last result is cached locally for 7 days; server cache up to 24 hours                                            |
 | Required or optional                                                | **Required** for the lookup feature (users can choose not to look up)                                                     |
 | Purposes                                                            | **App functionality** only                                                                                                |
@@ -46,19 +46,19 @@ collect them.
 
 - Section 2: only the entered plate and vehicle type are processed to send the lookup request;
   no account, name, phone, email, location, contacts, photos or device identifiers.
-- Section 4: the server sends the plate to `vnetraffic.org`; Expo may keep short technical logs.
+- Section 4: the server sends the plate and vehicle type to `vnetraffic.org`; Expo may keep short technical logs.
 - Section 5: server memory cache 10 minutes, backup up to 24 hours; on-device saved lookup 7
   days and removed when app data is cleared.
 - Section 3 and 7: no advertising/tracking use, no selling/sharing for marketing; deletion via
   Android app-data settings or contact email.
 
-Checked against the 1.0.2 code on 2026-12-22: server cache 10 minutes and stale copy 24 hours
+Checked against the 1.0.3 code on 2026-12-22: server cache 10 minutes and stale copy 24 hours
 (`src/app/api/lookup+api.ts`), local last lookup 7 days (`src/services/lookup-storage.ts`),
 and the release manifest has no analytics/ad SDK permissions or extra data collection.
 
 ## Before submitting
 
-1. Submit the Data safety answers in Play Console for the 1.0.2 release.
+1. Submit the Data safety answers in Play Console for the 1.0.3 release.
 2. Confirm the answers still match the code: `src/app/api/lookup+api.ts`,
    `src/services/lookup-storage.ts` and `src/app/privacy.tsx`.
 3. Re-check after any change to the API route, local storage or privacy policy.
