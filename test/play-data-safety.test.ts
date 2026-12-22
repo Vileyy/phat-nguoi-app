@@ -46,8 +46,13 @@ describe('Play Data safety documentation', () => {
     expect(screenshotScript).not.toMatch(/Hiển thị đầy đủ/i);
     expect(info).toContain('24 giờ');
     expect(info).toContain('7 ngày');
+    expect(info).toContain('biển số và loại phương tiện');
     expect(listing).toContain('24 giờ');
     expect(listing).toContain('7 ngày');
+    expect(listing).toContain('biển số và loại phương tiện');
+    expect(privacy).toContain(
+      'gửi biển số và loại phương tiện tới nguồn dữ liệu công khai vnetraffic.org',
+    );
   });
 
   it('keeps independent-app disclaimers and official links', () => {

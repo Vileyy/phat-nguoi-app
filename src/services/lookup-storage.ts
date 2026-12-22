@@ -53,8 +53,13 @@ export async function loadLastLookup(
     }
 
     const stillFresh = Date.now() - parsed.savedAt <= STORED_TTL;
+    if (!stillFresh) {
+      await AsyncStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+
     const sameLookup = parsed.result.plate === plate && parsed.result.vehicleType === vehicleType;
-    return stillFresh && sameLookup ? parsed.result : null;
+    return sameLookup ? parsed.result : null;
   } catch {
     return null;
   }

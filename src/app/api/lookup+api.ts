@@ -39,6 +39,15 @@ type RawResponse = {
 let nonceSession: NonceSession | null = null;
 const cache = new Map<string, { at: number; result: LookupResult }>();
 
+/** Xoá bản cache quá 24 giờ để không giữ biển số lâu hơn chính sách đã công bố. */
+function pruneExpiredCache(now: number): void {
+  for (const [key, entry] of cache) {
+    if (now - entry.at >= STALE_TTL) {
+      cache.delete(key);
+    }
+  }
+}
+
 function hash(value: string): string {
   let hash = 0;
   for (let i = 0; i < value.length; i += 1) {
@@ -165,9 +174,11 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   const cacheKey = `${plate}:${vehicleType}`;
+  const now = Date.now();
+  pruneExpiredCache(now);
   const cached = cache.get(cacheKey);
 
-  if (cached && Date.now() - cached.at < CACHE_TTL) {
+  if (cached && now - cached.at < CACHE_TTL) {
     return Response.json(cached.result, {
       headers: { 'cache-control': 'public, max-age=300' },
     });
@@ -175,13 +186,13 @@ export async function GET(request: Request): Promise<Response> {
 
   try {
     const result = await lookupUpstream(plate, vehicleType);
-    cache.set(cacheKey, { at: Date.now(), result });
+    cache.set(cacheKey, { at: now, result });
     return Response.json(result, {
       headers: { 'cache-control': 'public, max-age=300' },
     });
   } catch (error) {
     // Nguồn lỗi tạm thời: trả dữ liệu cũ (nếu còn trong 24h) kèm cờ stale.
-    if (cached && Date.now() - cached.at < STALE_TTL) {
+    if (cached && now - cached.at < STALE_TTL) {
       return Response.json({ ...cached.result, stale: true });
     }
 

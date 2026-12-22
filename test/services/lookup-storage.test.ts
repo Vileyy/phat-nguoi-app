@@ -43,13 +43,14 @@ describe('lookup-storage', () => {
     await expect(loadLastLookup('29A12345', 'car')).resolves.toBeNull();
   });
 
-  it('bỏ qua bản lưu quá 7 ngày', async () => {
+  it('bỏ qua và xoá bản lưu quá 7 ngày', async () => {
     const savedAt = Date.now();
     jest.spyOn(Date, 'now').mockReturnValue(savedAt);
     await saveLastLookup(result);
 
     jest.spyOn(Date, 'now').mockReturnValue(savedAt + 8 * ONE_DAY);
     await expect(loadLastLookup('49A89074', 'car')).resolves.toBeNull();
+    await expect(AsyncStorage.getItem('phatnguoi247:last-lookup')).resolves.toBeNull();
   });
 
   it('bỏ qua dữ liệu hỏng thay vì làm sập màn hình', async () => {
