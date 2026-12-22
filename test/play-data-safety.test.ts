@@ -4,6 +4,11 @@ import path from 'node:path';
 const root = path.resolve(__dirname, '..');
 const safety = readFileSync(path.join(root, 'store/play-data-safety.md'), 'utf8');
 const privacy = readFileSync(path.join(root, 'src/app/privacy.tsx'), 'utf8');
+const checklist = readFileSync(path.join(root, 'store/play-release-checklist.md'), 'utf8');
+const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) as {
+  expo?: { version?: unknown };
+};
+const appVersion = String(appConfig.expo?.version ?? '');
 
 describe('Play Data safety documentation', () => {
   it('declares only licence plate and vehicle type as collected/shared for app functionality', () => {
@@ -24,5 +29,10 @@ describe('Play Data safety documentation', () => {
     expect(privacy).toContain('7 ngày');
     expect(privacy).toContain('không dùng dữ liệu cho quảng cáo');
     expect(privacy).toContain('doanquochieu2104@gmail.com');
+  });
+
+  it('tracks the current app version in release docs', () => {
+    expect(safety).toContain(`Phạt Nguội 24/7 (${appVersion})`);
+    expect(checklist).toContain(`Phạt Nguội 24/7 ${appVersion}`);
   });
 });

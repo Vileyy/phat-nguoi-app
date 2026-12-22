@@ -2,7 +2,7 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-21 · 6 tasks: 3 in progress · 1 open · 2 done_
+_Generated 2026-12-22 · 6 tasks: 3 in progress · 1 open · 2 done_
 
 ## In progress (3)
 
