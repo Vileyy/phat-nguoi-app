@@ -1,14 +1,14 @@
 +++
 id = "TODO-007"
 title = "Make layout responsive on small phones and tablets"
-status = "open"
+status = "wip"
 prio = "P7"
 bucket = "Correctness"
 area = "responsive layout"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-23"
 +++
 
 # TODO-007 · Make layout responsive on small phones and tablets
