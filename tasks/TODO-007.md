@@ -1,12 +1,12 @@
 +++
 id = "TODO-007"
 title = "Make layout responsive on small phones and tablets"
-status = "wip"
+status = "done"
 prio = "P7"
 bucket = "Correctness"
 area = "responsive layout"
 agent = "Vileyy"
-commit = "WIP"
+commit = "af140fe5707c522cb6c247b7f1dbef7d5b69e537"
 created = "2026-12-22"
 updated = "2026-12-23"
 +++
@@ -22,9 +22,9 @@ still need verification on small and large viewports.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** E2E tests cover all five screens at 320×640 and a tablet viewport (768×1024): no horizontal overflow, key content visible and interactive controls ≥44×44.
-- [ ] **AC-2 —** Any overflow/clipping found is fixed without shrinking body text below 16px or tap targets below 44px; tablet content stays centered within `MaxContentWidth`.
-- [ ] **AC-3 —** `bun run check` and `bun run test:e2e` pass.
+- [x] **AC-1 —** E2E tests cover all five screens at 320×640 and a tablet viewport (768×1024): no horizontal overflow, key content visible and interactive controls ≥44×44.
+- [x] **AC-2 —** Any overflow/clipping found is fixed without shrinking body text below 16px or tap targets below 44px; tablet content stays centered within `MaxContentWidth`.
+- [x] **AC-3 —** `bun run check` and `bun run test:e2e` pass.
 
 ## Notes
 
