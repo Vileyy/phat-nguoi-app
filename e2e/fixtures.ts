@@ -121,6 +121,70 @@ export async function mockLookupApi(page: Page): Promise<void> {
   });
 }
 
+/** Ngưỡng tối thiểu cho người lớn tuổi: chữ đọc được, nút bấm không trượt. */
+const MIN_FONT_SIZE = 13;
+const MIN_TARGET_SIZE = 44;
+
+export type Problems = { screen: string; issues: string[] };
+
+/** Quét chữ quá nhỏ và nút bấm quá nhỏ trên màn hình đang hiển thị. */
+export async function auditScreen(page: Page, screen: string): Promise<Problems> {
+  const issues = await page.evaluate(
+    ({ minFont, minTarget }) => {
+      const found: string[] = [];
+      const isVisible = (element: Element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return (
+          rect.width > 0 &&
+          rect.height > 0 &&
+          style.visibility !== 'hidden' &&
+          style.opacity !== '0'
+        );
+      };
+
+      for (const element of document.querySelectorAll('div, span, p, input, textarea')) {
+        if (!isVisible(element)) {
+          continue;
+        }
+        const ownText = Array.from(element.childNodes)
+          .filter((node) => node.nodeType === Node.TEXT_NODE)
+          .map((node) => node.textContent?.trim() ?? '')
+          .join(' ');
+        if (!ownText) {
+          continue;
+        }
+        const size = Number.parseFloat(getComputedStyle(element).fontSize);
+        if (size < minFont) {
+          found.push(`chữ ${size}px: "${ownText.slice(0, 40)}"`);
+        }
+      }
+
+      for (const element of document.querySelectorAll(
+        '[role="button"], [role="tab"], [role="link"], input, a',
+      )) {
+        if (!isVisible(element)) {
+          continue;
+        }
+        const rect = element.getBoundingClientRect();
+        // Bo góc + tỉ lệ điểm ảnh có thể trả 43.99 cho hộp 44px.
+        if (rect.height < minTarget - 0.5 || rect.width < minTarget - 0.5) {
+          const id =
+            element.getAttribute('data-testid') ?? element.textContent?.trim().slice(0, 30);
+          found.push(
+            `nút ${Math.round(rect.width)}x${Math.round(rect.height)} < ${minTarget}: ${id}`,
+          );
+        }
+      }
+
+      return found;
+    },
+    { minFont: MIN_FONT_SIZE, minTarget: MIN_TARGET_SIZE },
+  );
+
+  return { screen, issues };
+}
+
 /**
  * Tab bar xuất hiện ở mọi màn hình đang được giữ trong stack (màn hình cũ bị
  * `display: none`), nên phải lọc theo phần tử đang thực sự hiển thị.

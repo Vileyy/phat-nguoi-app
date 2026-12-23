@@ -28,7 +28,7 @@ export function TopBar({ title, showBack = false, right }: TopBarProps) {
         <View style={styles.placeholder} />
       )}
 
-      <Text style={styles.title} numberOfLines={1}>
+      <Text style={styles.title} numberOfLines={2}>
         {title}
       </Text>
 
@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: Palette.onPrimary,
     fontSize: 18,
+    lineHeight: 23,
     fontWeight: '700',
   },
 });
