@@ -67,6 +67,7 @@ export default function DetailScreen() {
   const [violation, setViolation] = useState<Violation | null>(null);
   const [failed, setFailed] = useState(false);
   const [missing, setMissing] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (invalidLink) {
@@ -92,10 +93,17 @@ export default function DetailScreen() {
     return () => {
       active = false;
     };
-  }, [plate, vehicleType, id, invalidLink]);
+  }, [plate, vehicleType, id, invalidLink, attempt]);
 
   const loading =
     !invalidLink && !failed && !missing && (violation === null || violation.id !== id);
+
+  const retry = () => {
+    setViolation(null);
+    setFailed(false);
+    setMissing(false);
+    setAttempt((value) => value + 1);
+  };
 
   return (
     <Screen withNav>
@@ -220,13 +228,35 @@ export default function DetailScreen() {
       ) : (
         <View testID="detail-missing" style={styles.card}>
           <Text style={styles.cardTitle}>Không tải được chi tiết</Text>
-          <Text style={styles.rowValue}>
+          <Text accessibilityLiveRegion="polite" style={styles.rowValue}>
             {invalidLink
               ? 'Liên kết không có đủ biển số và mã vi phạm. Vui lòng quay lại danh sách kết quả và mở lại vi phạm.'
               : failed
                 ? 'Nguồn dữ liệu đang bận hoặc mất kết nối. Vui lòng quay lại và thử lại.'
                 : 'Dữ liệu có thể đã thay đổi, vui lòng tra cứu lại.'}
           </Text>
+          <View style={styles.errorActions}>
+            {failed ? (
+              <Pressable
+                testID="detail-retry"
+                accessibilityRole="button"
+                onPress={retry}
+                style={({ pressed }) => [styles.errorPrimaryButton, pressed && styles.pressed]}
+              >
+                <Ionicon name="refresh" size={16} color={Palette.onPrimary} />
+                <Text style={styles.errorPrimaryText}>Thử lại</Text>
+              </Pressable>
+            ) : null}
+            <Pressable
+              testID="detail-back-to-lookup"
+              accessibilityRole="button"
+              onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+              style={({ pressed }) => [styles.errorSecondaryButton, pressed && styles.pressed]}
+            >
+              <Ionicon name="arrow-back" size={16} color={Palette.primary} />
+              <Text style={styles.errorSecondaryText}>Về trang tra cứu</Text>
+            </Pressable>
+          </View>
         </View>
       )}
     </Screen>
@@ -334,6 +364,40 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Palette.inkSoft,
     fontStyle: 'italic',
+  },
+  errorActions: {
+    gap: Spacing.three,
+    marginTop: Spacing.two,
+  },
+  errorPrimaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.two,
+    backgroundColor: Palette.primary,
+    minHeight: 48,
+    paddingHorizontal: Spacing.five,
+    borderRadius: 12,
+  },
+  errorPrimaryText: {
+    color: Palette.onPrimary,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  errorSecondaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.two,
+    backgroundColor: Palette.sheet,
+    minHeight: 48,
+    paddingHorizontal: Spacing.five,
+    borderRadius: 12,
+  },
+  errorSecondaryText: {
+    color: Palette.primary,
+    fontSize: 15,
+    fontWeight: '700',
   },
   sourceLink: {
     flexDirection: 'row',
