@@ -41,10 +41,17 @@ test.describe('Chi tiết vi phạm', () => {
     await expect(page.getByTestId('detail-time')).toContainText('12/07');
   });
 
-  test('id không tồn tại hiển thị thông báo không tải được', async ({ page }) => {
+  test('id không tồn tại hiển thị thông báo không tải được và quay về tra cứu', async ({
+    page,
+  }) => {
     await openApp(page, `/detail?plate=${FOUND_PLATE}&type=car&id=khong-ton-tai`);
 
     await expect(page.getByTestId('detail-missing')).toBeVisible();
+    await expect(page.getByTestId('detail-missing')).toContainText('Dữ liệu có thể đã thay đổi');
+
+    await page.getByTestId('detail-back-to-lookup').click();
+
+    await expect(page.getByTestId('screen-home')).toBeVisible();
   });
 
   test('link thiếu mã vi phạm báo không tải được thay vì quay mãi', async ({ page }) => {
@@ -52,6 +59,67 @@ test.describe('Chi tiết vi phạm', () => {
 
     await expect(page.getByTestId('detail-missing')).toBeVisible();
     await expect(page.getByTestId('detail-missing')).toContainText('Liên kết không có đủ');
+    await expect(page.getByTestId('detail-retry')).toHaveCount(0);
+
+    await page.getByTestId('detail-back-to-lookup').click();
+
+    await expect(page.getByTestId('screen-home')).toBeVisible();
+  });
+
+  test('tải chi tiết lỗi hiển thị nút thử lại và quay về trang tra cứu', async ({ page }) => {
+    let calls = 0;
+    await page.route('**/api/lookup*', async (route) => {
+      calls += 1;
+      if (calls === 1) {
+        await route.fulfill({
+          status: 502,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            error: 'upstream_unavailable',
+            message: 'Nguồn dữ liệu đang bận. Vui lòng thử lại sau ít phút.',
+          }),
+        });
+        return;
+      }
+      await route.fallback();
+    });
+
+    await openApp(page, `/detail?plate=${FOUND_PLATE}&type=car&id=vfix1`);
+
+    await expect(page.getByTestId('detail-missing')).toBeVisible();
+    await expect(page.getByTestId('detail-missing')).toContainText('mất kết nối');
+    const retry = page.getByTestId('detail-retry');
+    const back = page.getByTestId('detail-back-to-lookup');
+    await expect(retry).toBeVisible();
+    await expect(back).toBeVisible();
+    expect((await retry.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
+    expect((await back.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
+
+    await retry.click();
+
+    await expect(page.getByTestId('screen-detail')).toBeVisible();
+    await expect(page.getByTestId('detail-behavior')).toContainText('rẽ trái');
+    expect(calls).toBe(2);
+  });
+
+  test('nút về trang tra cứu trên màn lỗi đưa về trang chủ', async ({ page }) => {
+    await page.route('**/api/lookup*', (route) =>
+      route.fulfill({
+        status: 502,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          error: 'upstream_unavailable',
+          message: 'Nguồn dữ liệu đang bận. Vui lòng thử lại sau ít phút.',
+        }),
+      }),
+    );
+
+    await openApp(page, `/detail?plate=${FOUND_PLATE}&type=car&id=vfix1`);
+    await expect(page.getByTestId('detail-missing')).toBeVisible();
+
+    await page.getByTestId('detail-back-to-lookup').click();
+
+    await expect(page.getByTestId('screen-home')).toBeVisible();
   });
 
   test('mở chi tiết dùng lại kết quả đã tải, không gọi API lần hai', async ({ page }) => {
