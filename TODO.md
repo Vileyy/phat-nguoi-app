@@ -2,15 +2,16 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-23 · 14 tasks: 1 in progress · 6 open · 7 done_
+_Generated 2026-12-24 · 14 tasks: 2 in progress · 5 open · 7 done_
 
-## In progress (1)
+## In progress (2)
 
-| ID       | Prio | Bucket | Title                                                        | Agent  | Since      |
-| -------- | ---- | ------ | ------------------------------------------------------------ | ------ | ---------- |
-| TODO-006 | P8   | Docs   | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
+| ID       | Prio | Bucket      | Title                                                        | Agent  | Since      |
+| -------- | ---- | ----------- | ------------------------------------------------------------ | ------ | ---------- |
+| TODO-006 | P8   | Docs        | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
+| TODO-013 | P6   | Correctness | Add recovery actions to detail error states                  | Vileyy | 2026-12-24 |
 
-## Open (6)
+## Open (5)
 
 | ID       | Prio | Bucket      | Area           | Title                                                 |
 | -------- | ---- | ----------- | -------------- | ----------------------------------------------------- |
@@ -19,7 +20,6 @@ _Generated 2026-12-23 · 14 tasks: 1 in progress · 6 open · 7 done_
 | TODO-010 | P6   | Correctness | detail screen  | Make hotline call action explicit on violation detail |
 | TODO-011 | P6   | Cleanup     | result screen  | Tidy violation cards and status text                  |
 | TODO-012 | P6   | Cleanup     | fines screen   | Improve fines screen readability                      |
-| TODO-013 | P6   | Correctness | detail screen  | Add recovery actions to detail error states           |
 
 ## Done (7)
 

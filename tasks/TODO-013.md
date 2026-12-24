@@ -1,14 +1,14 @@
 +++
 id = "TODO-013"
 title = "Add recovery actions to detail error states"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Correctness"
 area = "detail screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-24"
 +++
 
 # TODO-013 · Add recovery actions to detail error states
