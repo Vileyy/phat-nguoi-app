@@ -1,12 +1,12 @@
 +++
 id = "TODO-013"
 title = "Add recovery actions to detail error states"
-status = "wip"
+status = "done"
 prio = "P6"
 bucket = "Correctness"
 area = "detail screen"
 agent = "Vileyy"
-commit = "WIP"
+commit = "fbec60b"
 created = "2026-12-22"
 updated = "2026-12-24"
 +++
@@ -21,9 +21,9 @@ small TopBar back icon or bottom tabs.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Failed load shows a visible `Thử lại` button that retries `getViolation` plus a visible way back to the result/lookup; invalid or stale links show a clear back-to-lookup action.
-- [ ] **AC-2 —** Actions are ≥48px tall, Vietnamese labels name the action, and retry preserves lookup cache/dedupe (no direct `requestLookup` bypass).
-- [ ] **AC-3 —** Tests cover failed/invalid/missing recovery paths; `bun run check` and `bun run test:e2e` pass.
+- [x] **AC-1 —** Failed load shows a visible `Thử lại` button that retries `getViolation` plus a visible way back to the result/lookup; invalid or stale links show a clear back-to-lookup action.
+- [x] **AC-2 —** Actions are ≥48px tall, Vietnamese labels name the action, and retry preserves lookup cache/dedupe (no direct `requestLookup` bypass).
+- [x] **AC-3 —** Tests cover failed/invalid/missing recovery paths; `bun run check` and `bun run test:e2e` pass.
 
 ## Notes
 
