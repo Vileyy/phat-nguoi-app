@@ -2,14 +2,13 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-25 · 14 tasks: 2 in progress · 4 open · 8 done_
+_Generated 2026-12-25 · 14 tasks: 1 in progress · 4 open · 9 done_
 
-## In progress (2)
+## In progress (1)
 
-| ID       | Prio | Bucket  | Title                                                        | Agent  | Since      |
-| -------- | ---- | ------- | ------------------------------------------------------------ | ------ | ---------- |
-| TODO-006 | P8   | Docs    | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
-| TODO-008 | P6   | Cleanup | Compact the Info screen copy                                 | Vileyy | 2026-12-25 |
+| ID       | Prio | Bucket | Title                                                        | Agent  | Since      |
+| -------- | ---- | ------ | ------------------------------------------------------------ | ------ | ---------- |
+| TODO-006 | P8   | Docs   | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
 
 ## Open (4)
 
@@ -20,7 +19,7 @@ _Generated 2026-12-25 · 14 tasks: 2 in progress · 4 open · 8 done_
 | TODO-011 | P6   | Cleanup     | result screen  | Tidy violation cards and status text                  |
 | TODO-012 | P6   | Cleanup     | fines screen   | Improve fines screen readability                      |
 
-## Done (8)
+## Done (9)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -31,4 +30,5 @@ _Generated 2026-12-25 · 14 tasks: 2 in progress · 4 open · 8 done_
 | TODO-014 | P8   | Correctness | Align retention and accuracy wording across app and store listing | b745fea                                  |
 | TODO-007 | P7   | Correctness | Make layout responsive on small phones and tablets                | af140fe5707c522cb6c247b7f1dbef7d5b69e537 |
 | TODO-005 | P6   | Docs        | Refresh Play screenshots for version 1.0.2                        | c7310c2                                  |
+| TODO-008 | P6   | Cleanup     | Compact the Info screen copy                                      | 1a7589744d98270cda81debe54768c31793d8cf3 |
 | TODO-013 | P6   | Correctness | Add recovery actions to detail error states                       | fbec60b                                  |
