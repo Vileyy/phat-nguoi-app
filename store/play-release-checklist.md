@@ -1,14 +1,14 @@
-# Play release checklist — Phạt Nguội 24/7 1.0.3
+# Play release checklist — Phạt Nguội 24/7 1.0.5
 
 Manual checks to complete in Play Console, EAS and on an Android 15/16 device before
-publishing the 1.0.3 update. Items that need Console, EAS build or a real device stay
+publishing the 1.0.5 update. Items that need Console, EAS build or a real device stay
 unchecked until verified there.
 
 ## Play Console declarations
 
 - [ ] **Ads:** No — the app has no ads or ad SDKs.
 - [ ] **App access:** all functionality is accessible without login or special access.
-- [ ] **Content rating:** questionnaire submitted for the 1.0.3 listing.
+- [ ] **Content rating:** questionnaire submitted for the 1.0.5 listing.
 - [ ] **Target audience:** excludes children (app is for adult vehicle owners).
 - [ ] **Government app:** No — independent app, not affiliated with CSGT or the Ministry of
       Public Security; disclaimers and official portal links are present in app and listing.
@@ -18,18 +18,17 @@ unchecked until verified there.
 - [x] **Privacy policy URL:** `https://phatnguoi247.expo.app/privacy` returns HTTP 200 and shows
       developer "Viley", contact `doanquochieu2104@gmail.com` and updated date 20/12/2026
       (checked 2026-12-22).
-- [ ] **Store listing:** screenshots match 1.0.3 (see `store/play-listing-vi.md`).
+- [ ] **Store listing:** screenshots match 1.0.5 (see `store/play-listing-vi.md`).
 
 ## Release build (EAS production)
 
 - [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; EAS
-      build produces an AAB with `versionName 1.0.3` and `versionCode` greater than the last
-      uploaded version in Play Console. Local evidence: AAB is 1.0.3 versionCode 9 and EAS
-      remote versionCode is 9 (previous production build: 1.0.2 versionCode 8); Play Console
-      confirmation pending.
+      build produces an AAB with `versionName 1.0.5` and `versionCode` greater than the last
+      uploaded version in Play Console. Previous local AAB is 1.0.4 versionCode 10 and EAS
+      remote versionCode is 10; the 1.0.5 AAB and Play Console confirmation are pending.
 - [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
       `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
-      bundletool on the 1.0.3 release AAB, versionCode 9).
+      bundletool on the 1.0.4 release AAB, versionCode 10).
 - [x] Native libraries are 16 KB page-size aligned (verified: all 24 `arm64-v8a` and 24
       `x86_64` `.so` files have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on
       the universal APK built from the AAB; 32-bit ABIs stay 4 KB and are not subject to the
@@ -57,12 +56,13 @@ Not run yet — device was in use for another app during this check.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
 - Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built from
-  `feature/release-1.0.3` at `e19f33c`): `versionName=1.0.3`, `versionCode=9`,
+  `feature/release-1.0.4` at `718da62`): `versionName=1.0.4`, `versionCode=10`,
   `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`; permissions are only
   `INTERNET`, `VIBRATE` and `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`;
-  signer SHA-256 unchanged from previous builds (`2D:D3:E0:...:91:51`); `PAGE_ALIGNMENT_16K`.
-- EAS remote Android versionCode is 9; the last recorded production build in
-  `eas build:list` is 1.0.1 versionCode 5 (local builds 1.0.2/8 and 1.0.3/9).
+  signer SHA-256 unchanged from previous builds (`2D:D3:E0:...:91:51`); `PAGE_ALIGNMENT_16K`
+  verified with `zipalign -c -P 16 4` on the universal APK built from the AAB.
+- EAS remote Android versionCode is 10; the last recorded production build in
+  `eas build:list` is 1.0.1 versionCode 5 (local builds 1.0.2/8, 1.0.3/9 and 1.0.4/10).
 - `bun run check` passes (63 unit tests) and `bunx expo-doctor` is 20/20; local
   `bun run test:e2e` could not start because port 8081 was already in use (CI covers e2e).
 - Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email and
