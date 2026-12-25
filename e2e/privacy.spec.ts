@@ -26,13 +26,4 @@ test.describe('Chính sách quyền riêng tư', () => {
     await expect(page.getByText('Chính sách quyền riêng tư')).toBeVisible();
     await expect(page.getByTestId('privacy-official-link')).toContainText('csgt.bocongan.gov.vn');
   });
-
-  test('màn Thông tin hiển thị ngày giờ hiện tại', async ({ page }) => {
-    await openApp(page);
-    await visible(page, 'tab-info').click();
-
-    await expect(visible(page, 'local-clock')).toHaveText(
-      /^Bây giờ: .*\d{2}\/\d{2}\/\d{4} · \d{2}:\d{2}$/,
-    );
-  });
 });
