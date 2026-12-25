@@ -2,19 +2,19 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-24 · 14 tasks: 1 in progress · 5 open · 8 done_
+_Generated 2026-12-25 · 14 tasks: 2 in progress · 4 open · 8 done_
 
-## In progress (1)
+## In progress (2)
 
-| ID       | Prio | Bucket | Title                                                        | Agent  | Since      |
-| -------- | ---- | ------ | ------------------------------------------------------------ | ------ | ---------- |
-| TODO-006 | P8   | Docs   | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
+| ID       | Prio | Bucket  | Title                                                        | Agent  | Since      |
+| -------- | ---- | ------- | ------------------------------------------------------------ | ------ | ---------- |
+| TODO-006 | P8   | Docs    | Verify remaining Play Console declarations and release build | Vileyy | 2026-12-20 |
+| TODO-008 | P6   | Cleanup | Compact the Info screen copy                                 | Vileyy | 2026-12-25 |
 
-## Open (5)
+## Open (4)
 
 | ID       | Prio | Bucket      | Area           | Title                                                 |
 | -------- | ---- | ----------- | -------------- | ----------------------------------------------------- |
-| TODO-008 | P6   | Cleanup     | info screen    | Compact the Info screen copy                          |
 | TODO-009 | P6   | Cleanup     | privacy screen | Add quick summary to privacy policy screen            |
 | TODO-010 | P6   | Correctness | detail screen  | Make hotline call action explicit on violation detail |
 | TODO-011 | P6   | Cleanup     | result screen  | Tidy violation cards and status text                  |

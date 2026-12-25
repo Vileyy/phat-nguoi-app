@@ -1,14 +1,14 @@
 +++
 id = "TODO-008"
 title = "Compact the Info screen copy"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Cleanup"
 area = "info screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-25"
 +++
 
 # TODO-008 · Compact the Info screen copy
