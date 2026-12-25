@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ionicon, MaterialIcon } from '@/components/app-icon';
-import { LocalClock } from '@/components/local-clock';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
 import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
@@ -26,11 +25,11 @@ export default function InfoScreen() {
           </View>
           <View style={styles.profileText}>
             <Text style={styles.appName}>Phạt Nguội 24/7</Text>
-            <Text style={styles.appMeta}>Phiên bản 1.0.5 · Miễn phí</Text>
+            <Text testID="info-version" style={styles.appMeta}>
+              Phiên bản 1.0.5 · Miễn phí
+            </Text>
           </View>
         </View>
-
-        <LocalClock />
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Cách tra cứu</Text>
@@ -46,11 +45,10 @@ export default function InfoScreen() {
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Nguồn dữ liệu</Text>
-          <Text style={styles.paragraph}>
-            Kết quả được tổng hợp từ các đợt công bố vi phạm của Cảnh sát giao thông (CSGT) qua
-            trang vnetraffic.org. Cổng tra cứu chính thức của Cục Cảnh sát giao thông hiện yêu cầu
-            xác thực mức 2 và chưa mở dữ liệu công khai, nên thông tin có thể chậm hơn thực tế vài
-            ngày.
+          <Text testID="info-sources-text" style={styles.paragraph}>
+            Kết quả tổng hợp từ công bố vi phạm của Cảnh sát giao thông qua trang vnetraffic.org.
+            Cổng tra cứu chính thức của Cục Cảnh sát giao thông cần xác thực mức 2, chưa mở dữ liệu
+            công khai nên kết quả có thể chậm hơn thực tế vài ngày.
           </Text>
           <Pressable
             testID="official-portal-link"
@@ -69,20 +67,20 @@ export default function InfoScreen() {
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Lưu ý</Text>
-          <Text style={styles.paragraph}>
+          <Text testID="info-disclaimer-text" style={styles.paragraph}>
             Phạt Nguội 24/7 là ứng dụng độc lập, không phải ứng dụng chính thức của Cục Cảnh sát
-            giao thông hay Bộ Công an. Kết quả tra cứu chỉ mang tính tham khảo, không thay thế thông
-            báo xử phạt của cơ quan có thẩm quyền. Khi phát hiện vi phạm, chủ xe nên liên hệ đơn vị
-            ghi nhận để được hướng dẫn nộp phạt đúng quy định.
+            giao thông hay Bộ Công an. Kết quả chỉ mang tính tham khảo, không thay thế thông báo xử
+            phạt của cơ quan có thẩm quyền; khi phát hiện vi phạm, chủ xe nên liên hệ đơn vị ghi
+            nhận để được hướng dẫn nộp phạt đúng quy định.
           </Text>
         </View>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Quyền riêng tư</Text>
-          <Text style={styles.paragraph}>
+          <Text testID="info-privacy-text" style={styles.paragraph}>
             Ứng dụng chỉ gửi biển số và loại phương tiện bạn nhập tới máy chủ để tra cứu, không cần
-            tài khoản. Kết quả được lưu tạm trên máy chủ tối đa 24 giờ và trên máy bạn tối đa 7 ngày
-            để xem khi mất mạng.
+            tài khoản. Kết quả lưu tạm trên máy chủ tối đa 24 giờ và trên máy bạn tối đa 7 ngày để
+            xem khi mất mạng.
           </Text>
           <Pressable
             testID="privacy-link"
