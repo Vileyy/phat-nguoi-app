@@ -1,14 +1,14 @@
-# Play release checklist — Phạt Nguội 24/7 1.0.5
+# Play release checklist — Phạt Nguội 24/7 1.0.6
 
 Manual checks to complete in Play Console, EAS and on an Android 15/16 device before
-publishing the 1.0.5 update. Items that need Console, EAS build or a real device stay
+publishing the 1.0.6 update. Items that need Console, EAS build or a real device stay
 unchecked until verified there.
 
 ## Play Console declarations
 
 - [ ] **Ads:** No — the app has no ads or ad SDKs.
 - [ ] **App access:** all functionality is accessible without login or special access.
-- [ ] **Content rating:** questionnaire submitted for the 1.0.5 listing.
+- [ ] **Content rating:** questionnaire submitted for the 1.0.6 listing.
 - [ ] **Target audience:** excludes children (app is for adult vehicle owners).
 - [ ] **Government app:** No — independent app, not affiliated with CSGT or the Ministry of
       Public Security; disclaimers and official portal links are present in app and listing.
@@ -18,14 +18,14 @@ unchecked until verified there.
 - [x] **Privacy policy URL:** `https://phatnguoi247.expo.app/privacy` returns HTTP 200 and shows
       developer "Viley", contact `doanquochieu2104@gmail.com` and updated date 20/12/2026
       (checked 2026-12-22).
-- [ ] **Store listing:** screenshots match 1.0.5 (see `store/play-listing-vi.md`).
+- [ ] **Store listing:** screenshots match 1.0.6 (see `store/play-listing-vi.md`).
 
 ## Release build (EAS production)
 
 - [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; EAS
-      build produces an AAB with `versionName 1.0.5` and `versionCode` greater than the last
-      uploaded version in Play Console. Previous local AAB is 1.0.4 versionCode 10 and EAS
-      remote versionCode is 10; the 1.0.5 AAB and Play Console confirmation are pending.
+      build produces an AAB with `versionName 1.0.6` and `versionCode` greater than the last
+      uploaded version in Play Console. Previous local AAB is 1.0.5 versionCode 11 and EAS
+      remote versionCode is 11; the 1.0.6 AAB and Play Console confirmation are pending.
 - [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
       `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
       bundletool on the 1.0.4 release AAB, versionCode 10).
