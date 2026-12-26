@@ -250,6 +250,10 @@ for dragging into Play Console closed testing.
 API routes ship with the web deploy; there is no separate backend. After deploy, verify
 `https://phatnguoi247.expo.app/api/lookup?plate=49A89074&type=car` returns 200 with violations.
 
+Every release build report must paste the full release notes from `store/release-notes-<version>.md`
+in a copyable code block so the user can paste it into Play Console's "What's new" without opening
+the file.
+
 ## 12. Known pitfalls — do not repeat
 
 | Symptom                                           | Cause / fix                                                                                                                                                     |
