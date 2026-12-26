@@ -37,6 +37,13 @@ test.describe('Chất lượng hiển thị cho người lớn tuổi', () => {
     await page.getByTestId('screen-info').waitFor();
     screens.push(await auditScreen(page, 'thông tin'));
 
+    await page.goto('/privacy');
+    await page.waitForFunction(() =>
+      Boolean((globalThis as { __APP_READY__?: boolean }).__APP_READY__),
+    );
+    await page.getByTestId('screen-privacy').waitFor();
+    screens.push(await auditScreen(page, 'chính sách quyền riêng tư'));
+
     const failures = screens.filter((screen) => screen.issues.length > 0);
     expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
   });
@@ -44,7 +51,7 @@ test.describe('Chất lượng hiển thị cho người lớn tuổi', () => {
   test('không tràn ngang trên màn hình hẹp 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
 
-    for (const path of ['/', '/fines', '/info']) {
+    for (const path of ['/', '/fines', '/info', '/privacy']) {
       await page.goto(path);
       await page.waitForFunction(() =>
         Boolean((globalThis as { __APP_READY__?: boolean }).__APP_READY__),
