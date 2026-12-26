@@ -8,6 +8,12 @@ import { Palette, Spacing } from '@/constants/theme';
 
 const CONTACT_EMAIL = 'doanquochieu2104@gmail.com';
 
+const SUMMARY = [
+  'Chỉ xử lý biển số và loại phương tiện bạn nhập để tra cứu.',
+  'Không quảng cáo, không theo dõi, không bán dữ liệu.',
+  'Máy chủ giữ kết quả 10 phút, bản dự phòng tối đa 24 giờ; điện thoại giữ kết quả gần nhất tối đa 7 ngày.',
+];
+
 const SECTIONS = [
   {
     title: '1. Đơn vị phát triển',
@@ -58,6 +64,18 @@ export default function PrivacyScreen() {
           Chính sách này giải thích ứng dụng Phạt Nguội 24/7 xử lý những dữ liệu nào, vì sao cần dữ
           liệu đó và bạn có thể kiểm soát ra sao.
         </Text>
+
+        <View testID="privacy-summary" style={styles.summary}>
+          <Text style={styles.summaryTitle}>Tóm tắt nhanh</Text>
+          {SUMMARY.map((item) => (
+            <View key={item} style={styles.summaryRow}>
+              <View style={styles.bullet} />
+              <Text testID="privacy-summary-bullet" style={styles.summaryText}>
+                {item}
+              </Text>
+            </View>
+          ))}
+        </View>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Nguồn thông tin chính thức</Text>
@@ -123,6 +141,38 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     fontWeight: '500',
+  },
+  summary: {
+    backgroundColor: Palette.sheet,
+    borderColor: Palette.line,
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: Spacing.five,
+    gap: Spacing.three,
+  },
+  summaryTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: Palette.ink,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.three,
+  },
+  bullet: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginTop: 8,
+    backgroundColor: Palette.primary,
+  },
+  summaryText: {
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '600',
+    color: Palette.ink,
   },
   card: {
     backgroundColor: Palette.surface,

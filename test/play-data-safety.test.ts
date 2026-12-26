@@ -23,6 +23,15 @@ describe('Play Data safety documentation', () => {
     expect(safety).not.toMatch(/example\.com/);
   });
 
+  it('shows a quick summary card consistent with Data safety answers', () => {
+    expect(privacy).toContain('Tóm tắt nhanh');
+    expect(privacy).toContain('Chỉ xử lý biển số và loại phương tiện bạn nhập');
+    expect(privacy).toContain('Không quảng cáo, không theo dõi, không bán dữ liệu');
+    expect(privacy).toContain(
+      'Máy chủ giữ kết quả 10 phút, bản dự phòng tối đa 24 giờ; điện thoại giữ kết quả gần nhất tối đa 7 ngày',
+    );
+  });
+
   it('matches privacy policy sections on sharing, retention and no advertising', () => {
     expect(privacy).toContain('nhà phát triển độc lập Viley');
     expect(privacy).toContain('20/12/2026');
