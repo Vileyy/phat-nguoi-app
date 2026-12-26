@@ -27,11 +27,13 @@ unchecked until verified there.
       EAS production build produced an AAB with `versionName 1.0.7` and `versionCode 13`
       (previous 1.0.6 versionCode 12; EAS remote incremented 12 → 13). Play Console upload and
       confirmation pending.
-- [ ] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
-      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (to verify with
+- [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
+      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
       bundletool on the 1.0.7 release AAB, versionCode 13).
-- [ ] Native libraries are 16 KB page-size aligned (to verify on the 1.0.7 release AAB,
-      versionCode 13).
+- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.7 release AAB,
+      versionCode 13: all 24 `arm64-v8a` and 24 `x86_64` `.so` files have ELF `PT_LOAD`
+      `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
+      32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
       pass on the release commit. Local status on 2026-12-26: `bun run check` passes (64 unit
@@ -55,13 +57,21 @@ Not run yet — device was in use for another app during this check.
   `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
-- 1.0.6 release AAB at `35c0a44`: `versionName=1.0.6`, `versionCode=12`,
+- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built from
+  `feature/release-1.0.7` at `83dea2d`): `versionName=1.0.7`, `versionCode=13`,
+  `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`;
+  permissions are only `INTERNET`, `VIBRATE` and
+  `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; signer SHA-256 unchanged
+  from previous builds (`2D:D3:E0:...:91:51`); 24 `arm64-v8a` and 24 `x86_64` `.so` files
+  have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK
+  built from the AAB; SHA-256
+  `38b12e0b88213057749b01d8a96ee50929ed4c5dc65b2e84b005d5a8c7d347fb`.
+- Previous 1.0.6 release AAB at `35c0a44`: `versionName=1.0.6`, `versionCode=12`,
   `targetSdkVersion=36`, `minSdkVersion=24`, signer SHA-256 unchanged
   (`2D:D3:E0:...:91:51`), SHA-256
-  `7691b903f85515015354b4dfb1a2010c0197e9a82696ec15aeeaa592872d0ffe`; 1.0.7 AAB evidence
-  pending local build.
-- EAS remote Android versionCode is 12 (1.0.6); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10,
-  1.0.5/11 and 1.0.6/12.
+  `7691b903f85515015354b4dfb1a2010c0197e9a82696ec15aeeaa592872d0ffe`.
+- EAS remote Android versionCode is 13 (1.0.7; incremented 12 → 13 by the local production
+  build); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10, 1.0.5/11, 1.0.6/12 and 1.0.7/13.
 - `bun run check` passes (64 unit tests) and `bun run test:e2e` passes (40 tests, run
   2026-12-26).
 - Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email, updated
