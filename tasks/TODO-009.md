@@ -1,14 +1,14 @@
 +++
 id = "TODO-009"
 title = "Add quick summary to privacy policy screen"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Cleanup"
 area = "privacy screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-26"
 +++
 
 # TODO-009 · Add quick summary to privacy policy screen
