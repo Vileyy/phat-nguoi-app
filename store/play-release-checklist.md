@@ -1,42 +1,43 @@
-# Play release checklist — Phạt Nguội 24/7 1.0.6
+# Play release checklist — Phạt Nguội 24/7 1.0.7
 
 Manual checks to complete in Play Console, EAS and on an Android 15/16 device before
-publishing the 1.0.6 update. Items that need Console, EAS build or a real device stay
+publishing the 1.0.7 update. Items that need Console, EAS build or a real device stay
 unchecked until verified there.
 
 ## Play Console declarations
 
 - [ ] **Ads:** No — the app has no ads or ad SDKs.
 - [ ] **App access:** all functionality is accessible without login or special access.
-- [ ] **Content rating:** questionnaire submitted for the 1.0.6 listing.
+- [ ] **Content rating:** questionnaire submitted for the 1.0.7 listing.
 - [ ] **Target audience:** excludes children (app is for adult vehicle owners).
 - [ ] **Government app:** No — independent app, not affiliated with CSGT or the Ministry of
       Public Security; disclaimers and official portal links are present in app and listing.
 - [x] **Data safety:** answers from `store/play-data-safety.md` submitted and approved by Google
       on 2026-12-21 (licence plate + vehicle type: `Personal info → Other info`, collected and
-      shared, App functionality, encrypted in transit, not used for ads/tracking).
+      shared, App functionality, encrypted in transit, not used for ads/tracking); wording
+      re-checked against 1.0.7 code on 2026-12-26.
 - [x] **Privacy policy URL:** `https://phatnguoi247.expo.app/privacy` returns HTTP 200 and shows
-      developer "Viley", contact `doanquochieu2104@gmail.com` and updated date 20/12/2026
-      (checked 2026-12-22).
-- [ ] **Store listing:** screenshots match 1.0.6 (see `store/play-listing-vi.md`).
+      developer "Viley", contact `doanquochieu2104@gmail.com`, updated date 20/12/2026 and the
+      "Tóm tắt nhanh" summary (checked 2026-12-26).
+- [ ] **Store listing:** screenshots match 1.0.7 (see `store/play-listing-vi.md`).
 
 ## Release build (EAS production)
 
 - [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; the local
-      EAS production build produced an AAB with `versionName 1.0.6` and `versionCode 12`
-      (previous 1.0.5 versionCode 11; EAS remote incremented 11 → 12). Play Console upload and
+      EAS production build produced an AAB with `versionName 1.0.7` and `versionCode 13`
+      (previous 1.0.6 versionCode 12; EAS remote incremented 12 → 13). Play Console upload and
       confirmation pending.
 - [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
       `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
-      bundletool on the 1.0.6 release AAB, versionCode 12).
-- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.6 release AAB,
-      versionCode 12: all 24 `arm64-v8a` and 24 `x86_64` `.so` files have ELF `PT_LOAD`
+      bundletool on the 1.0.7 release AAB, versionCode 13).
+- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.7 release AAB,
+      versionCode 13: all 24 `arm64-v8a` and 24 `x86_64` `.so` files have ELF `PT_LOAD`
       `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
       32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
-      pass on the release commit. Local status on 2026-12-25: `bun run check` passes (63 unit
-      tests), `bun run test:e2e` passes (37 tests), and `bun audit --audit-level=high` is clean;
+      pass on the release commit. Local status on 2026-12-26: `bun run check` passes (64 unit
+      tests), `bun run test:e2e` passes (40 tests), and `bun audit --audit-level=high` is clean;
       `bunx expo-doctor` is 19/20 because upstream expects newer Expo patches (`expo ~58.1.5`,
       `expo-linking ~58.0.18`, `expo-router ~58.1.2`, `expo-splash-screen ~58.0.16`),
       unchanged in this release.
@@ -57,26 +58,29 @@ Not run yet — device was in use for another app during this check.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
 - Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built from
-  `feature/release-1.0.6` at `35c0a44`): `versionName=1.0.6`, `versionCode=12`,
+  `feature/release-1.0.7` at `83dea2d`): `versionName=1.0.7`, `versionCode=13`,
   `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`;
   permissions are only `INTERNET`, `VIBRATE` and
   `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; signer SHA-256 unchanged
-  from previous builds (`2D:D3:E0:...:91:51`); `PAGE_ALIGNMENT_16K` verified with
-  `zipalign -c -P 16 4` on the universal APK built from the AAB; SHA-256
+  from previous builds (`2D:D3:E0:...:91:51`); 24 `arm64-v8a` and 24 `x86_64` `.so` files
+  have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK
+  built from the AAB; SHA-256
+  `38b12e0b88213057749b01d8a96ee50929ed4c5dc65b2e84b005d5a8c7d347fb`.
+- Previous 1.0.6 release AAB at `35c0a44`: `versionName=1.0.6`, `versionCode=12`,
+  `targetSdkVersion=36`, `minSdkVersion=24`, signer SHA-256 unchanged
+  (`2D:D3:E0:...:91:51`), SHA-256
   `7691b903f85515015354b4dfb1a2010c0197e9a82696ec15aeeaa592872d0ffe`.
-- EAS remote Android versionCode is 12 (1.0.6); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10,
-  1.0.5/11 and 1.0.6/12.
-- `bun run check` passes (63 unit tests) and `bun run test:e2e` passes (37 tests, run
-  2026-12-25).
-- Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email and
-  updated date 20/12/2026.
-- `bun audit --audit-level=high` is clean on 2026-12-25 (897 packages checked).
+- EAS remote Android versionCode is 13 (1.0.7; incremented 12 → 13 by the local production
+  build); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10, 1.0.5/11, 1.0.6/12 and 1.0.7/13.
+- `bun run check` passes (64 unit tests) and `bun run test:e2e` passes (40 tests, run
+  2026-12-26).
+- Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email, updated
+  date 20/12/2026 and the 1.0.7 "Tóm tắt nhanh" summary (deployed 2026-12-26).
+- `bun audit --audit-level=high` is clean on 2026-12-26 (897 packages checked).
 - Play Console checked via browser extension 2026-12-22: App content "Cần chú ý" is empty and all
   11 declarations are processed (Data safety last updated 21/12/2026); Policy status says no
-  issues found; Closed testing Alpha track had release 8 (1.0.2); 12 testers opted in
-  continuously for 3 days (14 needed); Pre-launch report has not been generated yet.
-- Play Console Alpha track shows release 11 (1.0.5) as of 2026-12-25 (user screenshot);
-  1.0.6/versionCode 12 is ready to upload.
+  issues found. Play Console Alpha track shows release 12 (1.0.6) as of 2026-12-26 (user
+  screenshot); 1.0.7/versionCode 13 is ready to build and upload.
 
 ## Commands
 
