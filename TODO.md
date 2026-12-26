@@ -2,13 +2,7 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-26 · 14 tasks: 1 in progress · 3 open · 10 done_
-
-## In progress (1)
-
-| ID       | Prio | Bucket  | Title                                      | Agent  | Since      |
-| -------- | ---- | ------- | ------------------------------------------ | ------ | ---------- |
-| TODO-009 | P6   | Cleanup | Add quick summary to privacy policy screen | Vileyy | 2026-12-26 |
+_Generated 2026-12-26 · 14 tasks: 3 open · 11 done_
 
 ## Open (3)
 
@@ -18,7 +12,7 @@ _Generated 2026-12-26 · 14 tasks: 1 in progress · 3 open · 10 done_
 | TODO-011 | P6   | Cleanup     | result screen | Tidy violation cards and status text                  |
 | TODO-012 | P6   | Cleanup     | fines screen  | Improve fines screen readability                      |
 
-## Done (10)
+## Done (11)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -31,4 +25,5 @@ _Generated 2026-12-26 · 14 tasks: 1 in progress · 3 open · 10 done_
 | TODO-007 | P7   | Correctness | Make layout responsive on small phones and tablets                | af140fe5707c522cb6c247b7f1dbef7d5b69e537 |
 | TODO-005 | P6   | Docs        | Refresh Play screenshots for version 1.0.2                        | c7310c2                                  |
 | TODO-008 | P6   | Cleanup     | Compact the Info screen copy                                      | 1a7589744d98270cda81debe54768c31793d8cf3 |
+| TODO-009 | P6   | Cleanup     | Add quick summary to privacy policy screen                        | 53ba9a3c14a3a5a40518c97e9875a8ad0226ef89 |
 | TODO-013 | P6   | Correctness | Add recovery actions to detail error states                       | fbec60b                                  |
