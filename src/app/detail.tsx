@@ -25,35 +25,23 @@ type InfoRowProps = {
   value: string;
   testID?: string;
   hint?: string;
-  onPress?: () => void;
 };
 
-function InfoRow({ icon, label, value, testID, hint, onPress }: InfoRowProps) {
-  const content = (
+function InfoRow({ icon, label, value, testID, hint }: InfoRowProps) {
+  return (
     <View style={styles.row}>
       <View style={styles.rowIcon}>
         <Ionicon name={icon} size={16} color={Palette.primary} />
       </View>
       <View style={styles.rowBody}>
         <Text style={styles.rowLabel}>{label}</Text>
-        <Text testID={testID} style={[styles.rowValue, onPress ? styles.rowValueLink : null]}>
+        <Text testID={testID} style={styles.rowValue}>
           {value}
         </Text>
         {hint ? <Text style={styles.rowHint}>{hint}</Text> : null}
       </View>
-      {onPress ? <Ionicon name="open-outline" size={16} color={Palette.primary} /> : null}
     </View>
   );
-
-  if (onPress) {
-    return (
-      <Pressable accessibilityRole="button" onPress={onPress} style={styles.rowPressable}>
-        {content}
-      </Pressable>
-    );
-  }
-
-  return content;
 }
 
 export default function DetailScreen() {
@@ -172,16 +160,27 @@ export default function DetailScreen() {
               />
             ) : null}
             {violation.hotline ? (
-              <InfoRow
-                icon="call-outline"
-                label="Điện thoại liên hệ"
-                value={violation.hotline}
-                hint={violation.hotlineNote}
-                testID="detail-hotline"
-                onPress={() => {
-                  Linking.openURL(`tel:${violation.hotline.replace(/\s/g, '')}`).catch(() => {});
-                }}
-              />
+              <>
+                <InfoRow
+                  icon="call-outline"
+                  label="Điện thoại liên hệ"
+                  value={violation.hotline}
+                  hint={violation.hotlineNote}
+                  testID="detail-hotline"
+                />
+                <Pressable
+                  testID="detail-call"
+                  accessibilityRole="button"
+                  accessibilityLabel={`Gọi ${violation.hotline}`}
+                  onPress={() => {
+                    Linking.openURL(`tel:${violation.hotline.replace(/\s/g, '')}`).catch(() => {});
+                  }}
+                  style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+                >
+                  <Ionicon name="call" size={20} color={Palette.onPrimary} />
+                  <Text style={styles.callButtonText}>Gọi {violation.hotline}</Text>
+                </Pressable>
+              </>
             ) : null}
           </View>
 
@@ -241,7 +240,7 @@ export default function DetailScreen() {
                 testID="detail-retry"
                 accessibilityRole="button"
                 onPress={retry}
-                style={({ pressed }) => [styles.errorPrimaryButton, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
               >
                 <Ionicon name="refresh" size={16} color={Palette.onPrimary} />
                 <Text style={styles.errorPrimaryText}>Thử lại</Text>
@@ -326,9 +325,6 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
-  rowPressable: {
-    borderRadius: 12,
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -357,19 +353,21 @@ const styles = StyleSheet.create({
     color: Palette.ink,
     fontWeight: '600',
   },
-  rowValueLink: {
-    color: Palette.primary,
-  },
   rowHint: {
     fontSize: 13,
     color: Palette.inkSoft,
     fontStyle: 'italic',
   },
+  callButtonText: {
+    color: Palette.onPrimary,
+    fontSize: 16,
+    fontWeight: '700',
+  },
   errorActions: {
     gap: Spacing.three,
     marginTop: Spacing.two,
   },
-  errorPrimaryButton: {
+  primaryButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

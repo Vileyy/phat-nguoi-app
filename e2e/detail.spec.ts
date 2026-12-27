@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { FOUND_PLATE, MOTO_PLATE, mockLookupApi, openApp } from './fixtures';
+import { FOUND_PLATE, LOOKUP_FIXTURES, MOTO_PLATE, mockLookupApi, openApp } from './fixtures';
 
 test.describe('Chi tiết vi phạm', () => {
   test.beforeEach(async ({ page }) => {
@@ -20,6 +20,53 @@ test.describe('Chi tiết vi phạm', () => {
     await expect(page.getByTestId('detail-hotline')).toContainText('0772 208 686');
     await expect(page.getByTestId('detail-source')).toBeVisible();
     await expect(page.getByTestId('detail-official-link')).toContainText('csgt.bocongan.gov.vn');
+  });
+
+  test('nút gọi hotline rõ ràng và mở dialer với số đã bỏ khoảng trắng', async ({ page }) => {
+    await openApp(page, `/result?plate=${FOUND_PLATE}&type=car`);
+    await page.getByTestId('violation-card-vfix1').click();
+    await expect(page.getByTestId('screen-detail')).toBeVisible();
+
+    const call = page.getByTestId('detail-call');
+    await expect(call).toBeVisible();
+    await expect(call).toContainText('Gọi 0772 208 686');
+    await expect(page.getByRole('button', { name: 'Gọi 0772 208 686' })).toBeVisible();
+    const box = await call.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(48);
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(200);
+    await expect(page.getByTestId('detail-hotline')).toContainText('0772 208 686');
+    await expect(page.getByText('Số tiếp nhận phản ánh, có Zalo')).toBeVisible();
+
+    const telRequest = page.waitForEvent('request', (request) => request.url().startsWith('tel:'));
+    await call.click();
+    expect((await telRequest).url()).toBe('tel:0772208686');
+  });
+
+  test('không có hotline thì không hiện nút gọi, thông tin khác giữ nguyên', async ({ page }) => {
+    const base = LOOKUP_FIXTURES[`${FOUND_PLATE}:car`];
+    const withoutHotline = {
+      ...base,
+      violations: [{ ...base.violations[0], hotline: '', hotlineNote: '' }],
+    };
+    await page.route('**/api/lookup*', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(withoutHotline),
+      }),
+    );
+
+    await openApp(page, `/detail?plate=${FOUND_PLATE}&type=car&id=vfix1`);
+
+    await expect(page.getByTestId('screen-detail')).toBeVisible();
+    await expect(page.getByTestId('detail-hotline')).toHaveCount(0);
+    await expect(page.getByTestId('detail-call')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Gọi/ })).toHaveCount(0);
+    await expect(page.getByTestId('detail-behavior')).toContainText('rẽ trái');
+    await expect(page.getByTestId('detail-location')).toContainText('Lâm Đồng');
+    await expect(page.getByTestId('detail-detector')).toContainText('Phòng CSGT');
+    await expect(page.getByTestId('detail-resolution')).toContainText('Phòng CSGT');
+    await expect(page.getByTestId('detail-address')).toContainText('Số 53 Hùng Vương');
   });
 
   test('nút quay lại trở về danh sách kết quả', async ({ page }) => {
