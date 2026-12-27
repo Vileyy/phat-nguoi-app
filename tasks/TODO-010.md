@@ -1,12 +1,12 @@
 +++
 id = "TODO-010"
 title = "Make hotline call action explicit on violation detail"
-status = "wip"
+status = "done"
 prio = "P6"
 bucket = "Correctness"
 area = "detail screen"
 agent = "Vileyy"
-commit = "WIP"
+commit = "020b22e"
 created = "2026-12-22"
 updated = "2026-12-27"
 +++
@@ -20,9 +20,9 @@ looks like static information, so older users may not realise they can tap to ca
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** When a hotline exists, show a prominent call button with phone icon and clear label such as `Gọi 0274 3822 309`, accessible role/label, keeping the hotline note; pressing it still opens `tel:` with spaces removed.
-- [ ] **AC-2 —** When hotline is empty no call control is rendered; other info rows stay unchanged.
-- [ ] **AC-3 —** E2E detail test covers the visible call button and `tel:` action (stubbing external open if needed); `bun run check`, `bun run test:e2e` and UX gate pass.
+- [x] **AC-1 —** When a hotline exists, show a prominent call button with phone icon and clear label such as `Gọi 0274 3822 309`, accessible role/label, keeping the hotline note; pressing it still opens `tel:` with spaces removed.
+- [x] **AC-2 —** When hotline is empty no call control is rendered; other info rows stay unchanged.
+- [x] **AC-3 —** E2E detail test covers the visible call button and `tel:` action (stubbing external open if needed); `bun run check`, `bun run test:e2e` and UX gate pass.
 
 ## Notes
 
