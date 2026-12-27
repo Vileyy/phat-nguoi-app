@@ -2,15 +2,20 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-26 · 14 tasks: 3 open · 11 done_
+_Generated 2026-12-27 · 14 tasks: 1 in progress · 2 open · 11 done_
 
-## Open (3)
+## In progress (1)
 
-| ID       | Prio | Bucket      | Area          | Title                                                 |
-| -------- | ---- | ----------- | ------------- | ----------------------------------------------------- |
-| TODO-010 | P6   | Correctness | detail screen | Make hotline call action explicit on violation detail |
-| TODO-011 | P6   | Cleanup     | result screen | Tidy violation cards and status text                  |
-| TODO-012 | P6   | Cleanup     | fines screen  | Improve fines screen readability                      |
+| ID       | Prio | Bucket      | Title                                                 | Agent  | Since      |
+| -------- | ---- | ----------- | ----------------------------------------------------- | ------ | ---------- |
+| TODO-010 | P6   | Correctness | Make hotline call action explicit on violation detail | Vileyy | 2026-12-27 |
+
+## Open (2)
+
+| ID       | Prio | Bucket  | Area          | Title                                |
+| -------- | ---- | ------- | ------------- | ------------------------------------ |
+| TODO-011 | P6   | Cleanup | result screen | Tidy violation cards and status text |
+| TODO-012 | P6   | Cleanup | fines screen  | Improve fines screen readability     |
 
 ## Done (11)
 

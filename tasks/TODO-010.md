@@ -1,14 +1,14 @@
 +++
 id = "TODO-010"
 title = "Make hotline call action explicit on violation detail"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Correctness"
 area = "detail screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-27"
 +++
 
 # TODO-010 · Make hotline call action explicit on violation detail
