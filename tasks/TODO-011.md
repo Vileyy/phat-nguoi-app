@@ -1,12 +1,12 @@
 +++
 id = "TODO-011"
 title = "Tidy violation cards and status text"
-status = "wip"
+status = "done"
 prio = "P6"
 bucket = "Cleanup"
 area = "result screen"
 agent = "Vileyy"
-commit = "WIP"
+commit = "2a3a516"
 created = "2026-12-22"
 updated = "2026-12-28"
 +++
@@ -21,9 +21,9 @@ result screen should be easier to scan while keeping every violation card fully 
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Violation cards show time, behavior, location and a clear `Chi tiết` affordance; the repeated source line is removed from cards (source label remains available on detail).
-- [ ] **AC-2 —** Result secondary/status text (loading, stale notice, source list, card metadata) is ≥14px with readable line height; the legal/reference note, official CSGT link and `Nguồn:` line on the result screen stay intact; stale/offline wording and retry behavior stay unchanged.
-- [ ] **AC-3 —** `bun run check` and `bun run test:e2e` pass (result, offline, detail and UX specs).
+- [x] **AC-1 —** Violation cards show time, behavior, location and a clear `Chi tiết` affordance; the repeated source line is removed from cards (source label remains available on detail).
+- [x] **AC-2 —** Result secondary/status text (loading, stale notice, source list, card metadata) is ≥14px with readable line height; the legal/reference note, official CSGT link and `Nguồn:` line on the result screen stay intact; stale/offline wording and retry behavior stay unchanged.
+- [x] **AC-3 —** `bun run check` and `bun run test:e2e` pass (result, offline, detail and UX specs).
 
 ## Notes
 

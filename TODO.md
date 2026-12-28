@@ -2,13 +2,7 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-28 · 14 tasks: 1 in progress · 1 open · 12 done_
-
-## In progress (1)
-
-| ID       | Prio | Bucket  | Title                                | Agent  | Since      |
-| -------- | ---- | ------- | ------------------------------------ | ------ | ---------- |
-| TODO-011 | P6   | Cleanup | Tidy violation cards and status text | Vileyy | 2026-12-28 |
+_Generated 2026-12-28 · 14 tasks: 1 open · 13 done_
 
 ## Open (1)
 
@@ -16,7 +10,7 @@ _Generated 2026-12-28 · 14 tasks: 1 in progress · 1 open · 12 done_
 | -------- | ---- | ------- | ------------ | -------------------------------- |
 | TODO-012 | P6   | Cleanup | fines screen | Improve fines screen readability |
 
-## Done (12)
+## Done (13)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -31,4 +25,5 @@ _Generated 2026-12-28 · 14 tasks: 1 in progress · 1 open · 12 done_
 | TODO-008 | P6   | Cleanup     | Compact the Info screen copy                                      | 1a7589744d98270cda81debe54768c31793d8cf3 |
 | TODO-009 | P6   | Cleanup     | Add quick summary to privacy policy screen                        | 53ba9a3c14a3a5a40518c97e9875a8ad0226ef89 |
 | TODO-010 | P6   | Correctness | Make hotline call action explicit on violation detail             | 020b22e                                  |
+| TODO-011 | P6   | Cleanup     | Tidy violation cards and status text                              | 2a3a516                                  |
 | TODO-013 | P6   | Correctness | Add recovery actions to detail error states                       | fbec60b                                  |
