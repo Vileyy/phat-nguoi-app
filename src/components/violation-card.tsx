@@ -34,15 +34,9 @@ export function ViolationCard({ violation, onPress }: Props) {
       </View>
 
       <View style={styles.footer}>
-        <View style={styles.sourceRow}>
-          <Ionicon name="document-text-outline" size={13} color={Palette.inkSoft} />
-          <Text style={styles.source} numberOfLines={1}>
-            {violation.sourceLabel}
-          </Text>
-        </View>
         <View style={styles.more}>
           <Text style={styles.moreText}>Chi tiết</Text>
-          <Ionicon name="chevron-forward" size={14} color={Palette.primary} />
+          <Ionicon name="chevron-forward" size={16} color={Palette.primary} />
         </View>
       </View>
     </Pressable>
@@ -68,7 +62,8 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   time: {
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     color: Palette.inkSoft,
     fontWeight: '600',
   },
@@ -92,24 +87,11 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: Spacing.two,
+    justifyContent: 'flex-end',
     marginTop: Spacing.one,
     paddingTop: Spacing.two,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: Palette.line,
-  },
-  sourceRow: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  source: {
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '600',
-    color: Palette.inkSoft,
   },
   more: {
     flexDirection: 'row',
@@ -117,7 +99,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   moreText: {
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '700',
     color: Palette.primary,
   },

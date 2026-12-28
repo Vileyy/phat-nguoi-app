@@ -14,6 +14,7 @@ test.describe('Chi tiết vi phạm', () => {
     await page.getByTestId('violation-card-vfix1').click();
 
     await expect(page.getByTestId('screen-detail')).toBeVisible();
+    await expect(page.getByTestId('screen-detail')).toContainText('Chi tiết kỳ công bố');
     await expect(page.getByTestId('detail-behavior')).toContainText('rẽ trái');
     await expect(page.getByTestId('detail-location')).toContainText('Lâm Đồng');
     await expect(page.getByTestId('detail-detector')).toContainText('Phòng CSGT');

@@ -293,7 +293,8 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: Palette.onPrimary,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: '600',
   },
   countText: {
@@ -304,7 +305,7 @@ const styles = StyleSheet.create({
   checkedAt: {
     color: 'rgba(255,255,255,0.9)',
     fontSize: 14,
-    lineHeight: 17,
+    lineHeight: 20,
   },
   staleRow: {
     flexDirection: 'row',
@@ -318,8 +319,8 @@ const styles = StyleSheet.create({
   staleText: {
     flex: 1,
     color: Palette.onPrimary,
-    fontSize: 13,
-    lineHeight: 16,
+    fontSize: 14,
+    lineHeight: 20,
   },
   list: {
     gap: Spacing.three,
@@ -333,8 +334,8 @@ const styles = StyleSheet.create({
   },
   sources: {
     color: 'rgba(255,255,255,0.9)',
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 20,
   },
   errorCard: {
     backgroundColor: Palette.surface,
