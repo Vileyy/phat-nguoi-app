@@ -1,13 +1,27 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 
 import {
   DATA_AS_OF_LABEL,
   EMPTY_PLATE,
   FOUND_PLATE,
+  LOOKUP_FIXTURES,
   MOTO_PLATE,
   mockLookupApi,
   openApp,
 } from './fixtures';
+
+async function expectReadableText(locator: Locator): Promise<void> {
+  const metrics = await locator.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      fontSize: Number.parseFloat(style.fontSize),
+      lineHeight: Number.parseFloat(style.lineHeight),
+    };
+  });
+  const label = await locator.innerText();
+  expect(metrics.fontSize, `cỡ chữ "${label}"`).toBeGreaterThanOrEqual(14);
+  expect(metrics.lineHeight, `giãn dòng "${label}"`).toBeGreaterThanOrEqual(19);
+}
 
 test.describe('Trang kết quả tra cứu', () => {
   test.beforeEach(async ({ page }) => {
@@ -25,6 +39,76 @@ test.describe('Trang kết quả tra cứu', () => {
     await expect(page.getByTestId('result-data-as-of')).toContainText(DATA_AS_OF_LABEL);
     await expect(page.getByTestId('result-sources')).toContainText('Lâm Đồng');
     await expect(page.getByTestId('result-official-link')).toContainText('csgt.bocongan.gov.vn');
+  });
+
+  test('thẻ vi phạm đủ thời gian, hành vi, địa điểm và Chi tiết, không lặp nguồn', async ({
+    page,
+  }) => {
+    await openApp(page, `/result?plate=${FOUND_PLATE}&type=car`);
+
+    const card = page.getByTestId('violation-card-vfix1');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText('Từ 12/07 đến 15/09/2026');
+    await expect(card).toContainText('Điều khiển xe rẽ trái tại nơi có biển báo cấm rẽ trái');
+    await expect(card).toContainText('Trên địa bàn tỉnh Lâm Đồng');
+    await expect(card.getByText('Chi tiết', { exact: true })).toBeVisible();
+    await expect(card).not.toContainText('Chi tiết kỳ công bố');
+  });
+
+  test('chữ phụ và trạng thái màn kết quả đủ lớn, dễ đọc', async ({ page }) => {
+    await openApp(page, `/result?plate=${FOUND_PLATE}&type=car`);
+    await expect(page.getByTestId('violation-card-vfix1')).toBeVisible();
+
+    await expectReadableText(page.getByTestId('result-data-as-of'));
+    await expectReadableText(page.getByTestId('result-sources'));
+
+    const card = page.getByTestId('violation-card-vfix1');
+    await expectReadableText(card.getByText('Từ 12/07 đến 15/09/2026'));
+    await expectReadableText(card.getByText('Trên địa bàn tỉnh Lâm Đồng'));
+    await expectReadableText(card.getByText('Chi tiết', { exact: true }));
+  });
+
+  test('chữ trạng thái đang tải đủ lớn', async ({ page }) => {
+    let release: (() => void) | undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/api/lookup*', async (route) => {
+      await gate;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(LOOKUP_FIXTURES[`${FOUND_PLATE}:car`]),
+      });
+    });
+
+    try {
+      await openApp(page, `/result?plate=${FOUND_PLATE}&type=car`);
+      const loading = page.getByTestId('result-loading');
+      await expect(loading).toBeVisible();
+      await expectReadableText(loading.getByText('Đang tra cứu dữ liệu...'));
+    } finally {
+      release?.();
+    }
+  });
+
+  test('chữ cảnh báo bản lưu đủ lớn và giữ nguyên lời nhắn', async ({ page }) => {
+    const base = LOOKUP_FIXTURES[`${FOUND_PLATE}:car`];
+    await page.route('**/api/lookup*', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ...base, stale: true, staleReason: 'upstream' }),
+      }),
+    );
+
+    await openApp(page, `/result?plate=${FOUND_PLATE}&type=car`);
+
+    const stale = page.getByTestId('result-stale');
+    const message = 'Nguồn dữ liệu đang bận, đang hiển thị bản lưu gần nhất.';
+    await expect(stale).toBeVisible();
+    await expect(stale).toContainText(message);
+    await expectReadableText(stale.getByText(message));
   });
 
   test('hiển thị trạng thái trống với biển số không có vi phạm', async ({ page }) => {
