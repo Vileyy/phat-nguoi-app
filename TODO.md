@@ -2,14 +2,19 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-27 · 14 tasks: 2 open · 12 done_
+_Generated 2026-12-28 · 14 tasks: 1 in progress · 1 open · 12 done_
 
-## Open (2)
+## In progress (1)
 
-| ID       | Prio | Bucket  | Area          | Title                                |
-| -------- | ---- | ------- | ------------- | ------------------------------------ |
-| TODO-011 | P6   | Cleanup | result screen | Tidy violation cards and status text |
-| TODO-012 | P6   | Cleanup | fines screen  | Improve fines screen readability     |
+| ID       | Prio | Bucket  | Title                                | Agent  | Since      |
+| -------- | ---- | ------- | ------------------------------------ | ------ | ---------- |
+| TODO-011 | P6   | Cleanup | Tidy violation cards and status text | Vileyy | 2026-12-28 |
+
+## Open (1)
+
+| ID       | Prio | Bucket  | Area         | Title                            |
+| -------- | ---- | ------- | ------------ | -------------------------------- |
+| TODO-012 | P6   | Cleanup | fines screen | Improve fines screen readability |
 
 ## Done (12)
 

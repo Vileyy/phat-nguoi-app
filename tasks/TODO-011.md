@@ -1,14 +1,14 @@
 +++
 id = "TODO-011"
 title = "Tidy violation cards and status text"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Cleanup"
 area = "result screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-28"
 +++
 
 # TODO-011 · Tidy violation cards and status text
