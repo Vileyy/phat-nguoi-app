@@ -1,12 +1,12 @@
 +++
 id = "TODO-012"
 title = "Improve fines screen readability"
-status = "wip"
+status = "done"
 prio = "P6"
 bucket = "Cleanup"
 area = "fines screen"
 agent = "Vileyy"
-commit = "WIP"
+commit = "dca0b692762be85cd2f1321545c340b756e91c13"
 created = "2026-12-22"
 updated = "2026-12-29"
 +++
@@ -21,9 +21,9 @@ those values should be larger and easier to tap.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Fine amount text is ≥16px and bold; extra notes are ≥14px; vehicle tab labels are ≥16px and each tab is ≥48px tall.
-- [ ] **AC-2 —** Layout stays single column with no horizontal overflow at 320px; existing fines testIDs and links remain.
-- [ ] **AC-3 —** `bun run check` and `bun run test:e2e` pass.
+- [x] **AC-1 —** Fine amount text is ≥16px and bold; extra notes are ≥14px; vehicle tab labels are ≥16px and each tab is ≥48px tall.
+- [x] **AC-2 —** Layout stays single column with no horizontal overflow at 320px; existing fines testIDs and links remain.
+- [x] **AC-3 —** `bun run check` and `bun run test:e2e` pass.
 
 ## Notes
 
