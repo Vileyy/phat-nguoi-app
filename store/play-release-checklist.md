@@ -27,11 +27,13 @@ unchecked until verified there.
       EAS production build produced an AAB with `versionName 1.0.10` and `versionCode 16`
       (previous 1.0.9 versionCode 15; EAS remote incremented 15 → 16). Play Console upload and
       confirmation pending.
-- [ ] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
-      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (to verify with
+- [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
+      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
       bundletool on the 1.0.10 release AAB, versionCode 16).
-- [ ] Native libraries are 16 KB page-size aligned (to verify on the 1.0.10 release AAB,
-      versionCode 16).
+- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.10 release AAB,
+      versionCode 16: all 24 `arm64-v8a` and 24 `x86_64` `.so` files have ELF `PT_LOAD`
+      `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
+      32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
       pass on the release commit. Local status on 2026-12-29: `bun run check` passes (64 unit
@@ -56,7 +58,15 @@ Not run yet — device was in use for another app during this check.
   `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
-- 1.0.10 release AAB evidence pending local production build.
+- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built locally on
+  2026-12-29 from `feature/release-1.0.10` at `c8f508b`): `versionName=1.0.10`,
+  `versionCode=16`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
+  `allowBackup=false`; permissions are only `INTERNET`, `VIBRATE` and
+  `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; signer SHA-256 unchanged
+  from previous builds (`2D:D3:E0:...:91:51`); 24 `arm64-v8a` and 24 `x86_64` `.so` files
+  have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK
+  built from the AAB; SHA-256
+  `29ec9c3269de5283c3254d4a47464ebf6837893c8f3eec243efd0ab2f2a9c645`.
 - Previous 1.0.9 release AAB (built locally on 2026-12-28 from the `feature/release-1.0.9` branch
   at `9b91166`): `versionName=1.0.9`, `versionCode=15`, `compileSdkVersion=37`,
   `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`; permissions are only
@@ -83,6 +93,8 @@ Not run yet — device was in use for another app during this check.
   1.0.9/15 and 1.0.10/16.
 - `bun run check` passes (64 unit tests) and `bun run test:e2e` passes (48 tests, run
   2026-12-29).
+- Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email, updated
+  date 20/12/2026 and the "Tóm tắt nhanh" summary (checked 2026-12-26; unchanged in 1.0.10).
 - Play Console checked via user screenshot 2026-12-29: Alpha track shows release 15 (1.0.9);
   1.0.10/versionCode 16 is ready to upload.
 
