@@ -26,7 +26,7 @@ export default function InfoScreen() {
           <View style={styles.profileText}>
             <Text style={styles.appName}>Phạt Nguội 24/7</Text>
             <Text testID="info-version" style={styles.appMeta}>
-              Phiên bản 1.0.9 · Miễn phí
+              Phiên bản 1.0.10 · Miễn phí
             </Text>
           </View>
         </View>
