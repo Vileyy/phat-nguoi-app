@@ -1,14 +1,14 @@
 +++
 id = "TODO-012"
 title = "Improve fines screen readability"
-status = "open"
+status = "wip"
 prio = "P6"
 bucket = "Cleanup"
 area = "fines screen"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-22"
-updated = "2026-12-22"
+updated = "2026-12-29"
 +++
 
 # TODO-012 · Improve fines screen readability
