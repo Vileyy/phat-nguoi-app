@@ -52,7 +52,7 @@ export default function FinesScreen() {
             <Text style={styles.behavior}>{item.behavior}</Text>
             <View style={styles.metaRow}>
               <View style={styles.amountChip}>
-                <Ionicon name="cash-outline" size={13} color={Palette.primary} />
+                <Ionicon name="cash-outline" size={16} color={Palette.primary} />
                 <Text style={styles.amountText}>{item.amount}</Text>
               </View>
               {item.extra ? <Text style={styles.extra}>{item.extra}</Text> : null}
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 44,
+    minHeight: 48,
     paddingVertical: 10,
     borderRadius: 11,
   },
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.surface,
   },
   segmentLabel: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '700',
     color: Palette.onPrimary,
   },
@@ -158,12 +158,12 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   amountText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '800',
     color: Palette.primary,
   },
   extra: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
     color: Palette.inkSoft,
   },
