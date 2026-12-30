@@ -24,14 +24,16 @@ unchecked until verified there.
 ## Release build (EAS production)
 
 - [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; the local
-      EAS production build will produce an AAB with `versionName 1.0.11` and `versionCode 17`
-      (previous 1.0.10 versionCode 16; EAS remote incremented 15 → 16). Play Console upload and
+      EAS production build produced an AAB with `versionName 1.0.11` and `versionCode 17`
+      (previous 1.0.10 versionCode 16; EAS remote incremented 16 → 17). Play Console upload and
       confirmation pending.
-- [ ] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
-      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (to verify with
+- [x] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false` and no
+      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW` (verified with
       bundletool on the 1.0.11 release AAB, versionCode 17).
-- [ ] Native libraries are 16 KB page-size aligned (to verify on the 1.0.11 release AAB,
-      versionCode 17).
+- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.11 release AAB,
+      versionCode 17: all 24 `arm64-v8a` and 24 `x86_64` `.so` files have ELF `PT_LOAD`
+      `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
+      32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
       pass on the release commit. Local status on 2026-12-30: `bun run check` passes (65 unit
@@ -60,7 +62,15 @@ Not run yet — device was in use for another app during this check.
   `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked
   permissions are marked `tools:node="remove"`.
-- 1.0.11 release AAB evidence pending local production build.
+- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built locally on
+  2026-12-30 from `feature/release-1.0.11` at `639382a`): `versionName=1.0.11`,
+  `versionCode=17`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
+  `allowBackup=false`; permissions are only `INTERNET`, `VIBRATE` and
+  `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; signer SHA-256 unchanged
+  from previous builds (`2D:D3:E0:...:91:51`); 24 `arm64-v8a` and 24 `x86_64` `.so` files
+  have ELF `PT_LOAD` `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK
+  built from the AAB; SHA-256
+  `9a62e257492cbd7e498853a1404c097c6b33f5411e33e130ad2041b22a4e6de6`.
 - Previous 1.0.10 release AAB (built locally on
   2026-12-29 from `feature/release-1.0.10` at `c8f508b`): `versionName=1.0.10`,
   `versionCode=16`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
