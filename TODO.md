@@ -2,15 +2,9 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-30 · 18 tasks: 1 in progress · 0 open · 16 done · 1 obsolete_
+_Generated 2026-12-30 · 18 tasks: 0 open · 17 done · 1 obsolete_
 
-## In progress (1)
-
-| ID       | Prio | Bucket      | Title                                             | Agent  | Since      |
-| -------- | ---- | ----------- | ------------------------------------------------- | ------ | ---------- |
-| TODO-018 | P8   | Correctness | Verify penalty amounts against Nghị định 168/2024 | Vileyy | 2026-12-30 |
-
-## Done (16)
+## Done (17)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -20,6 +14,7 @@ _Generated 2026-12-30 · 18 tasks: 1 in progress · 0 open · 16 done · 1 obsol
 | TODO-004 | P8   | Hardening   | Block unused Android storage permissions                          | 2c73f4a                                  |
 | TODO-006 | P8   | Docs        | Verify remaining Play Console declarations and release build      | 790099519082e4a9ae30840da14d03fedf99a991 |
 | TODO-014 | P8   | Correctness | Align retention and accuracy wording across app and store listing | b745fea                                  |
+| TODO-018 | P8   | Correctness | Verify penalty amounts against Nghị định 168/2024                 | b28cdfa                                  |
 | TODO-007 | P7   | Correctness | Make layout responsive on small phones and tablets                | af140fe5707c522cb6c247b7f1dbef7d5b69e537 |
 | TODO-016 | P7   | Cleanup     | Update Expo SDK 58 patch dependencies so expo-doctor is 20/20     | 63d7059                                  |
 | TODO-017 | P7   | Security    | Triage node-forge high advisories from bun audit                  | e4aebd6                                  |

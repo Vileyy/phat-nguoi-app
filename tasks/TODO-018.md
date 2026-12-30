@@ -1,12 +1,12 @@
 +++
 id = "TODO-018"
 title = "Verify penalty amounts against Nghị định 168/2024"
-status = "wip"
+status = "done"
 prio = "P8"
 bucket = "Correctness"
 area = "fines data"
 agent = "Vileyy"
-commit = "WIP"
+commit = "b28cdfa"
 created = "2026-12-30"
 updated = "2026-12-30"
 +++
@@ -21,15 +21,15 @@ the 1.0.10 release did not include a documented source-checked pass.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Cross-check every entry in `src/data/penalties.ts` (car / motorbike / electric
+- [x] **AC-1 —** Cross-check every entry in `src/data/penalties.ts` (car / motorbike / electric
       motorbike groups, fine ranges, additional sanctions, licence-point deductions if present)
       against the official text of Nghị định 168/2024/NĐ-CP (and any current amending decree);
       record the source links and check date in the task notes.
-- [ ] **AC-2 —** Fix any discrepancy (amount, behaviour wording, vehicle category) and add or
+- [x] **AC-2 —** Fix any discrepancy (amount, behaviour wording, vehicle category) and add or
       update unit tests in `test/penalties.test.ts` to lock the corrected data.
-- [ ] **AC-3 —** Fines/Info screens keep the reference-only disclaimer and official `.gov.vn`
+- [x] **AC-3 —** Fines/Info screens keep the reference-only disclaimer and official `.gov.vn`
       link; no invented amounts.
-- [ ] **AC-4 —** `bun run check` and `bun run test:e2e` pass; checklist/docs note the
+- [x] **AC-4 —** `bun run check` and `bun run test:e2e` pass; checklist/docs note the
       verification date.
 
 ## Notes
