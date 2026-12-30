@@ -1,7 +1,7 @@
 +++
 id = "TODO-015"
 title = "Refresh Play Store screenshots for 1.0.10"
-status = "open"
+status = "obsolete"
 prio = "P7"
 bucket = "Docs"
 area = "store listing"

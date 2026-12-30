@@ -2,23 +2,16 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-30 · 18 tasks: 1 in progress · 3 open · 14 done_
+_Generated 2026-12-30 · 18 tasks: 2 open · 15 done · 1 obsolete_
 
-## In progress (1)
+## Open (2)
 
-| ID       | Prio | Bucket  | Title                                                         | Agent  | Since      |
-| -------- | ---- | ------- | ------------------------------------------------------------- | ------ | ---------- |
-| TODO-016 | P7   | Cleanup | Update Expo SDK 58 patch dependencies so expo-doctor is 20/20 | Vileyy | 2026-12-30 |
+| ID       | Prio | Bucket      | Area         | Title                                             |
+| -------- | ---- | ----------- | ------------ | ------------------------------------------------- |
+| TODO-018 | P8   | Correctness | fines data   | Verify penalty amounts against Nghị định 168/2024 |
+| TODO-017 | P7   | Security    | dependencies | Triage node-forge high advisories from bun audit  |
 
-## Open (3)
-
-| ID       | Prio | Bucket      | Area          | Title                                             |
-| -------- | ---- | ----------- | ------------- | ------------------------------------------------- |
-| TODO-018 | P8   | Correctness | fines data    | Verify penalty amounts against Nghị định 168/2024 |
-| TODO-015 | P7   | Docs        | store listing | Refresh Play Store screenshots for 1.0.10         |
-| TODO-017 | P7   | Security    | dependencies  | Triage node-forge high advisories from bun audit  |
-
-## Done (14)
+## Done (15)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -29,6 +22,7 @@ _Generated 2026-12-30 · 18 tasks: 1 in progress · 3 open · 14 done_
 | TODO-006 | P8   | Docs        | Verify remaining Play Console declarations and release build      | 790099519082e4a9ae30840da14d03fedf99a991 |
 | TODO-014 | P8   | Correctness | Align retention and accuracy wording across app and store listing | b745fea                                  |
 | TODO-007 | P7   | Correctness | Make layout responsive on small phones and tablets                | af140fe5707c522cb6c247b7f1dbef7d5b69e537 |
+| TODO-016 | P7   | Cleanup     | Update Expo SDK 58 patch dependencies so expo-doctor is 20/20     | 63d7059                                  |
 | TODO-005 | P6   | Docs        | Refresh Play screenshots for version 1.0.2                        | c7310c2                                  |
 | TODO-008 | P6   | Cleanup     | Compact the Info screen copy                                      | 1a7589744d98270cda81debe54768c31793d8cf3 |
 | TODO-009 | P6   | Cleanup     | Add quick summary to privacy policy screen                        | 53ba9a3c14a3a5a40518c97e9875a8ad0226ef89 |
@@ -36,3 +30,9 @@ _Generated 2026-12-30 · 18 tasks: 1 in progress · 3 open · 14 done_
 | TODO-011 | P6   | Cleanup     | Tidy violation cards and status text                              | 2a3a516                                  |
 | TODO-012 | P6   | Cleanup     | Improve fines screen readability                                  | dca0b692762be85cd2f1321545c340b756e91c13 |
 | TODO-013 | P6   | Correctness | Add recovery actions to detail error states                       | fbec60b                                  |
+
+## Obsolete (1)
+
+| ID       | Prio | Bucket | Title                                     | Commit |
+| -------- | ---- | ------ | ----------------------------------------- | ------ |
+| TODO-015 | P7   | Docs   | Refresh Play Store screenshots for 1.0.10 | —      |
