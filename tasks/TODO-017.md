@@ -22,18 +22,26 @@ clean of high/critical or a documented acceptance.
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** Check whether a fixed `node-forge` version (e.g. `>=1.5.0`) is available and
+- [x] **AC-1 —** Check whether a fixed `node-forge` version (e.g. `>=1.5.0`) is available and
       compatible with `@expo/cli`; if yes, update through Expo's expected dependency path /
       overrides and `bun audit --audit-level=high` is clean.
-- [ ] **AC-2 —** If no upstream fix is compatible, record the accepted advisories with rationale
+- [x] **AC-2 —** If no upstream fix is compatible, record the accepted advisories with rationale
       (tooling-only transitive path, not shipped in app bundles), advisory IDs and a review date
       in `store/play-release-checklist.md` and/or project docs.
-- [ ] **AC-3 —** Confirm the app bundles do not include `node-forge` (inspect Expo web export /
+- [x] **AC-3 —** Confirm the app bundles do not include `node-forge` (inspect Expo web export /
       native build metadata if feasible) and note the evidence.
-- [ ] **AC-4 —** `bun run check` and `bun run test:e2e` pass; no unmaintained override that
+- [x] **AC-4 —** `bun run check` and `bun run test:e2e` pass; no unmaintained override that
       breaks `expo` CLI commands.
 
 ## Notes
 
 - Do not silence the audit or weaken `--audit-level=high`; accepted risk must be explicit.
 - If the only fix is an Expo SDK major upgrade, split that out as a separate task.
+
+## Resolution
+
+- `bun update node-forge` resolved `node-forge@1.6.0` through the existing `^1.4.0` ranges of
+  `@expo/cli` and `@expo/code-signing-certificates`; no override or `package.json` change needed.
+- AC-2 not triggered: a compatible upstream fix exists, so no risk acceptance was recorded.
+- AC-3 evidence (2026-12-30): `grep` for `node-forge` / `forge.pki` / `NodeForge` found no
+  matches in fresh `expo export --platform web` and `--platform android` outputs.
