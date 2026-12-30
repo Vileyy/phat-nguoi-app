@@ -36,12 +36,12 @@ unchecked until verified there.
       32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
-      pass on the release commit. Local status on 2026-12-29: `bun run check` passes (64 unit
+      pass on the release commit. Local status on 2026-12-30: `bun run check` passes (64 unit
       tests), `bun run test:e2e` passes (48 tests); `bunx expo-doctor` passes 20/20 after TODO-016
       upgraded the SDK 58 patches (`expo ~58.1.5`, `expo-linking ~58.0.18`, `expo-router ~58.1.2`,
-      `expo-splash-screen ~58.0.16`) on 2026-12-30; `bun audit --audit-level=high` reports 2 high
-      advisories in `node-forge` via Expo tooling (pre-existing on 1.0.9, unchanged in this
-      release).
+      `expo-splash-screen ~58.0.16`); `bun audit --audit-level=high` is clean after TODO-017
+      updated `node-forge` 1.4.4 → 1.6.0 via Expo's `^1.4.0` range (no override; tooling-only
+      dependency, absent from web and Android exports).
 
 ## Device smoke test (Android 15/16)
 
