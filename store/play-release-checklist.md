@@ -54,6 +54,10 @@ Not run yet — device was in use for another app during this check.
 
 ## Local evidence already checked
 
+- Fines table in `src/data/penalties.ts` verified on 2026-12-30 against the official
+  Nghị định 168/2024/NĐ-CP text and Nghị định 238/2026/NĐ-CP (effective 2026-08-15, does not
+  change the listed fines); corrected wrong-way fines/points, level-1 alcohol penalties and
+  parking entries (TODO-018).
 - `app.json`: `android.allowBackup=false` and `blockedPermissions` for
   `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`.
 - `bunx expo config --type introspect`: `android:allowBackup="false"` and all three blocked

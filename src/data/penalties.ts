@@ -23,13 +23,20 @@ const TWO_WHEELER_ITEMS: PenaltyItem[] = [
     amount: '4 - 6 triệu',
     extra: 'Trừ 4 điểm giấy phép lái xe',
   },
-  { behavior: 'Đi ngược chiều của đường một chiều', amount: '1 - 2 triệu' },
+  {
+    behavior: 'Đi ngược chiều của đường một chiều',
+    amount: '4 - 6 triệu',
+    extra: 'Trừ 2 điểm giấy phép lái xe',
+  },
   {
     behavior: 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)',
     amount: '2 - 3 triệu',
-    extra: 'Tước giấy phép lái xe 10 - 11 tháng',
+    extra: 'Trừ 4 điểm giấy phép lái xe',
   },
-  { behavior: 'Dừng, đỗ xe sai quy định', amount: '200 - 300 nghìn' },
+  {
+    behavior: 'Dừng, đỗ xe ở lòng đường gây cản trở giao thông',
+    amount: '400 - 600 nghìn',
+  },
 ];
 
 export const PENALTY_GROUPS: PenaltyGroup[] = [
@@ -52,12 +59,19 @@ export const PENALTY_GROUPS: PenaltyGroup[] = [
         amount: '12 - 14 triệu',
         extra: 'Trừ 6 điểm giấy phép lái xe',
       },
-      { behavior: 'Đi ngược chiều của đường một chiều', amount: '16 - 18 triệu' },
-      { behavior: 'Dừng, đỗ xe sai quy định', amount: '800 nghìn - 1 triệu' },
+      {
+        behavior: 'Đi ngược chiều của đường một chiều',
+        amount: '18 - 20 triệu',
+        extra: 'Trừ 4 điểm giấy phép lái xe',
+      },
+      {
+        behavior: 'Dừng, đỗ xe tại nơi đường giao nhau hoặc điểm đón, trả khách',
+        amount: '800 nghìn - 1 triệu',
+      },
       {
         behavior: 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)',
         amount: '6 - 8 triệu',
-        extra: 'Tước giấy phép lái xe 10 - 11 tháng',
+        extra: 'Trừ 4 điểm giấy phép lái xe',
       },
     ],
   },
