@@ -29,6 +29,45 @@ describe('bảng mức phạt', () => {
   it('ghi rõ nguồn pháp lý', () => {
     expect(PENALTY_SOURCE).toContain('168/2024');
   });
+
+  it('khớp mức phạt và trừ điểm theo Nghị định 168/2024/NĐ-CP', () => {
+    const item = (vehicle: VehicleType, behavior: string) =>
+      PENALTY_GROUPS.find((group) => group.vehicle === vehicle)?.items.find(
+        (entry) => entry.behavior === behavior,
+      );
+
+    expect(item('car', 'Đi ngược chiều của đường một chiều')).toEqual({
+      behavior: 'Đi ngược chiều của đường một chiều',
+      amount: '18 - 20 triệu',
+      extra: 'Trừ 4 điểm giấy phép lái xe',
+    });
+    expect(item('car', 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)')).toEqual({
+      behavior: 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)',
+      amount: '6 - 8 triệu',
+      extra: 'Trừ 4 điểm giấy phép lái xe',
+    });
+    expect(item('car', 'Dừng, đỗ xe tại nơi đường giao nhau hoặc điểm đón, trả khách')).toEqual({
+      behavior: 'Dừng, đỗ xe tại nơi đường giao nhau hoặc điểm đón, trả khách',
+      amount: '800 nghìn - 1 triệu',
+    });
+
+    for (const vehicle of ['motorbike', 'electricbike'] as const) {
+      expect(item(vehicle, 'Đi ngược chiều của đường một chiều')).toEqual({
+        behavior: 'Đi ngược chiều của đường một chiều',
+        amount: '4 - 6 triệu',
+        extra: 'Trừ 2 điểm giấy phép lái xe',
+      });
+      expect(item(vehicle, 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)')).toEqual({
+        behavior: 'Điều khiển xe mà trong hơi thở có nồng độ cồn (mức 1)',
+        amount: '2 - 3 triệu',
+        extra: 'Trừ 4 điểm giấy phép lái xe',
+      });
+      expect(item(vehicle, 'Dừng, đỗ xe ở lòng đường gây cản trở giao thông')).toEqual({
+        behavior: 'Dừng, đỗ xe ở lòng đường gây cản trở giao thông',
+        amount: '400 - 600 nghìn',
+      });
+    }
+  });
 });
 
 describe('danh sách loại phương tiện', () => {

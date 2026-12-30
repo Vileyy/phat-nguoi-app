@@ -13,18 +13,22 @@ test.describe('Bảng mức phạt dễ đọc cho người lớn tuổi', () =>
     await openApp(page, '/fines');
     await expect(visible(page, 'screen-fines')).toBeVisible();
 
-    const amount = await page.getByText('18 - 20 triệu', { exact: true }).evaluate((element) => {
-      const style = getComputedStyle(element);
-      return {
-        fontSize: Number.parseFloat(style.fontSize),
-        fontWeight: Number.parseFloat(style.fontWeight),
-      };
-    });
+    const amount = await page
+      .getByText('18 - 20 triệu', { exact: true })
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          fontSize: Number.parseFloat(style.fontSize),
+          fontWeight: Number.parseFloat(style.fontWeight),
+        };
+      });
     expect(amount.fontSize, 'cỡ chữ số tiền').toBeGreaterThanOrEqual(16);
     expect(amount.fontWeight, 'độ đậm số tiền').toBeGreaterThanOrEqual(700);
 
     const extraSize = await page
       .getByText('Trừ 4 điểm giấy phép lái xe', { exact: true })
+      .first()
       .evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
     expect(extraSize, 'cỡ chữ ghi chú').toBeGreaterThanOrEqual(14);
 
