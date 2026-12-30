@@ -1,12 +1,12 @@
 +++
 id = "TODO-018"
 title = "Verify penalty amounts against Nghị định 168/2024"
-status = "open"
+status = "wip"
 prio = "P8"
 bucket = "Correctness"
 area = "fines data"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-30"
 updated = "2026-12-30"
 +++
