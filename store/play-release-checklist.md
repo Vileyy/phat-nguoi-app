@@ -37,11 +37,11 @@ unchecked until verified there.
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
       pass on the release commit. Local status on 2026-12-29: `bun run check` passes (64 unit
-      tests), `bun run test:e2e` passes (48 tests); `bunx expo-doctor` is 19/20 because upstream
-      expects newer Expo patches (`expo ~58.1.5`, `expo-linking ~58.0.18`, `expo-router ~58.1.2`,
-      `expo-splash-screen ~58.0.16`), unchanged in this release; `bun audit --audit-level=high`
-      reports 2 high advisories in `node-forge` via Expo tooling (pre-existing on 1.0.9, unchanged
-      in this release).
+      tests), `bun run test:e2e` passes (48 tests); `bunx expo-doctor` passes 20/20 after TODO-016
+      upgraded the SDK 58 patches (`expo ~58.1.5`, `expo-linking ~58.0.18`, `expo-router ~58.1.2`,
+      `expo-splash-screen ~58.0.16`) on 2026-12-30; `bun audit --audit-level=high` reports 2 high
+      advisories in `node-forge` via Expo tooling (pre-existing on 1.0.9, unchanged in this
+      release).
 
 ## Device smoke test (Android 15/16)
 
