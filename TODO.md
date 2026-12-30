@@ -2,7 +2,21 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-29 · 14 tasks: 0 open · 14 done_
+_Generated 2026-12-30 · 18 tasks: 1 in progress · 3 open · 14 done_
+
+## In progress (1)
+
+| ID       | Prio | Bucket  | Title                                                         | Agent  | Since      |
+| -------- | ---- | ------- | ------------------------------------------------------------- | ------ | ---------- |
+| TODO-016 | P7   | Cleanup | Update Expo SDK 58 patch dependencies so expo-doctor is 20/20 | Vileyy | 2026-12-30 |
+
+## Open (3)
+
+| ID       | Prio | Bucket      | Area          | Title                                             |
+| -------- | ---- | ----------- | ------------- | ------------------------------------------------- |
+| TODO-018 | P8   | Correctness | fines data    | Verify penalty amounts against Nghị định 168/2024 |
+| TODO-015 | P7   | Docs        | store listing | Refresh Play Store screenshots for 1.0.10         |
+| TODO-017 | P7   | Security    | dependencies  | Triage node-forge high advisories from bun audit  |
 
 ## Done (14)
 
