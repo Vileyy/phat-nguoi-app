@@ -2,16 +2,15 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-30 · 18 tasks: 2 in progress · 0 open · 15 done · 1 obsolete_
+_Generated 2026-12-30 · 18 tasks: 1 in progress · 0 open · 16 done · 1 obsolete_
 
-## In progress (2)
+## In progress (1)
 
 | ID       | Prio | Bucket      | Title                                             | Agent  | Since      |
 | -------- | ---- | ----------- | ------------------------------------------------- | ------ | ---------- |
 | TODO-018 | P8   | Correctness | Verify penalty amounts against Nghị định 168/2024 | Vileyy | 2026-12-30 |
-| TODO-017 | P7   | Security    | Triage node-forge high advisories from bun audit  | Vileyy | 2026-12-30 |
 
-## Done (15)
+## Done (16)
 
 | ID       | Prio | Bucket      | Title                                                             | Commit                                   |
 | -------- | ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------- |
@@ -23,6 +22,7 @@ _Generated 2026-12-30 · 18 tasks: 2 in progress · 0 open · 15 done · 1 obsol
 | TODO-014 | P8   | Correctness | Align retention and accuracy wording across app and store listing | b745fea                                  |
 | TODO-007 | P7   | Correctness | Make layout responsive on small phones and tablets                | af140fe5707c522cb6c247b7f1dbef7d5b69e537 |
 | TODO-016 | P7   | Cleanup     | Update Expo SDK 58 patch dependencies so expo-doctor is 20/20     | 63d7059                                  |
+| TODO-017 | P7   | Security    | Triage node-forge high advisories from bun audit                  | e4aebd6                                  |
 | TODO-005 | P6   | Docs        | Refresh Play screenshots for version 1.0.2                        | c7310c2                                  |
 | TODO-008 | P6   | Cleanup     | Compact the Info screen copy                                      | 1a7589744d98270cda81debe54768c31793d8cf3 |
 | TODO-009 | P6   | Cleanup     | Add quick summary to privacy policy screen                        | 53ba9a3c14a3a5a40518c97e9875a8ad0226ef89 |
