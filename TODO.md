@@ -2,14 +2,19 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-30 · 18 tasks: 2 open · 15 done · 1 obsolete_
+_Generated 2026-12-30 · 18 tasks: 1 in progress · 1 open · 15 done · 1 obsolete_
 
-## Open (2)
+## In progress (1)
 
-| ID       | Prio | Bucket      | Area         | Title                                             |
-| -------- | ---- | ----------- | ------------ | ------------------------------------------------- |
-| TODO-018 | P8   | Correctness | fines data   | Verify penalty amounts against Nghị định 168/2024 |
-| TODO-017 | P7   | Security    | dependencies | Triage node-forge high advisories from bun audit  |
+| ID       | Prio | Bucket   | Title                                            | Agent  | Since      |
+| -------- | ---- | -------- | ------------------------------------------------ | ------ | ---------- |
+| TODO-017 | P7   | Security | Triage node-forge high advisories from bun audit | Vileyy | 2026-12-30 |
+
+## Open (1)
+
+| ID       | Prio | Bucket      | Area       | Title                                             |
+| -------- | ---- | ----------- | ---------- | ------------------------------------------------- |
+| TODO-018 | P8   | Correctness | fines data | Verify penalty amounts against Nghị định 168/2024 |
 
 ## Done (15)
 

@@ -1,12 +1,12 @@
 +++
 id = "TODO-017"
 title = "Triage node-forge high advisories from bun audit"
-status = "open"
+status = "wip"
 prio = "P7"
 bucket = "Security"
 area = "dependencies"
-agent = ""
-commit = ""
+agent = "Vileyy"
+commit = "WIP"
 created = "2026-12-30"
 updated = "2026-12-30"
 +++
