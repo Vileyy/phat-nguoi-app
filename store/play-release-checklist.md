@@ -23,19 +23,23 @@ unchecked until verified there.
 
 ## Release build (EAS production)
 
-- [ ] `eas.json` production uses `autoIncrement: true` with remote app version source; the local
-      EAS production build will produce an AAB with `versionName 1.0.12` and `versionCode 18`
-      (previous 1.0.11 versionCode 17; EAS remote will increment 17 → 18). Play Console upload
-      and confirmation pending.
-- [ ] AAB manifest shows `targetSdkVersion 36`, `minSdkVersion 24`, `allowBackup=false`, no
-      `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `SYSTEM_ALERT_WINDOW`, and the new
-      `POST_NOTIFICATIONS` + `RECEIVE_BOOT_COMPLETED` permissions from `expo-notifications`
-      with no exact-alarm permission (to verify with bundletool on the 1.0.12 release AAB,
-      versionCode 18).
-- [ ] Native libraries are 16 KB page-size aligned (to verify on the 1.0.12 release AAB,
-      versionCode 18).
+- [x] `eas.json` production uses `autoIncrement: true` with remote app version source; the local
+      EAS production build produced an AAB with `versionName 1.0.12` and `versionCode 18`
+      (previous 1.0.11 versionCode 17; EAS remote incremented 17 → 18). Play Console upload and
+      confirmation pending.
+- [x] AAB manifest shows `compileSdkVersion 37`, `targetSdkVersion 36`, `minSdkVersion 24`,
+      `allowBackup=false`; no `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
+      `SYSTEM_ALERT_WINDOW`, `USE_EXACT_ALARM` or `SCHEDULE_EXACT_ALARM`; includes
+      `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` from `expo-notifications`, plus its
+      normal dependency permissions (`ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `READ_APP_BADGE`,
+      launcher badge permissions, `c2dm RECEIVE`, install-referrer bind) (verified with
+      bundletool on the 1.0.12 release AAB, versionCode 18).
+- [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.12 release AAB,
+      versionCode 18: all 25 `arm64-v8a` and 25 `x86_64` `.so` files have ELF `PT_LOAD`
+      `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
+      32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
-- [ ] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
+- [x] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
       pass on the release commit. Local status on 2026-12-31: `bun run check` passes (82 unit
       tests), `bun run test:e2e` passes (49 tests), `bunx expo-doctor` passes 20/20 and
       `bun audit --audit-level=high` is clean.
@@ -63,7 +67,17 @@ Not run yet — device was in use for another app during this check.
 - Regulation updates in `src/data/regulation-updates.ts` (Nghị định 168/2024/NĐ-CP and
   238/2026/NĐ-CP) are official-source checked; reminders use local-only `expo-notifications`
   with `enableRemoteNotifications: false`, no push token/server and no web scheduling.
-- 1.0.12 release AAB evidence pending local production build.
+- Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built locally on
+  2026-12-31 from `feature/release-1.0.12` at `a1e5b83`): `versionName=1.0.12`,
+  `versionCode=18`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
+  `allowBackup=false`; permissions are `INTERNET`, `VIBRATE`, `RECEIVE_BOOT_COMPLETED`,
+  `POST_NOTIFICATIONS`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`,
+  `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, plus expo-notifications
+  transitive normal permissions (`READ_APP_BADGE`, launcher badge permissions, `c2dm RECEIVE`,
+  install-referrer bind); signer SHA-256 unchanged from previous builds
+  (`2D:D3:E0:...:91:51`); 25 `arm64-v8a` and 25 `x86_64` `.so` files have ELF `PT_LOAD`
+  `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
+  SHA-256 `8ef751a3bc4834a63b28404f2f30abbb94a4645e0c14740cb782ee02352900f1`.
 - Previous 1.0.11 release AAB (built locally on 2026-12-30 from `feature/release-1.0.11` at
   `639382a`): `versionName=1.0.11`, `versionCode=17`, `compileSdkVersion=37`,
   `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`; permissions are only
@@ -102,15 +116,16 @@ Not run yet — device was in use for another app during this check.
   `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`;
   signer SHA-256 unchanged (`2D:D3:E0:...:91:51`); SHA-256
   `38b12e0b88213057749b01d8a96ee50929ed4c5dc65b2e84b005d5a8c7d347fb`.
-- EAS remote Android versionCode is 17 (1.0.11; incremented 16 → 17 by the local production
+- EAS remote Android versionCode is 18 (1.0.12; incremented 17 → 18 by the local production
   build); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10, 1.0.5/11, 1.0.6/12, 1.0.7/13, 1.0.8/14,
-  1.0.9/15, 1.0.10/16 and 1.0.11/17.
+  1.0.9/15, 1.0.10/16, 1.0.11/17 and 1.0.12/18.
 - `bun run check` passes (82 unit tests), `bun run test:e2e` passes (49 tests, run 2026-12-31),
-  `bunx expo-doctor` passes 20/20 and `bun audit --audit-level=high` is clean (run 2026-12-31).
+  `bunx expo-doctor` passes 20/20 and `bun audit --audit-level=high` is clean after lockfile
+  updates for ws (7.5.16 / 8.23.4) and transitive packages (run 2026-12-31).
 - Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email, updated
   date 20/12/2026 and the "Tóm tắt nhanh" summary (checked 2026-12-30; unchanged in 1.0.12).
 - Play Console checked via user screenshot 2026-12-31: Alpha track shows release 17 (1.0.11);
-  1.0.12/versionCode 18 will be ready to upload once the local production build completes.
+  1.0.12/versionCode 18 is ready to upload.
 
 ## Commands
 
