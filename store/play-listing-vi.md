@@ -43,6 +43,8 @@ Tính năng chính
 • Lưu kết quả tra cứu gần nhất để xem lại khi mất mạng.
 • Bảng mức phạt tham khảo theo Nghị định 168/2024/NĐ-CP, kèm liên kết tới toàn văn trên Cổng
 thông tin Chính phủ: https://vanban.chinhphu.vn/?pageid=27160&docid=212167
+• Xem các quy định giao thông đã kiểm chứng, ngày hiệu lực và liên kết Cổng thông tin Chính phủ.
+• Nhận nhắc nhở trên điện thoại vào ngày quy định sắp tới có hiệu lực.
 
 Dành cho người lớn tuổi
 
@@ -54,6 +56,7 @@ Quyền riêng tư
 
 Ứng dụng chỉ gửi biển số và loại phương tiện bạn nhập tới máy chủ để tra cứu và không yêu cầu
 tài khoản. Máy chủ lưu tạm kết quả tối đa 24 giờ; trên máy bạn, kết quả gần nhất được lưu tối đa
-7 ngày để xem lại khi mất mạng. Chi tiết: https://phatnguoi247.expo.app/privacy
+7 ngày để xem lại khi mất mạng. Nhắc nhở quy định mới được hẹn ngay trên máy, không gửi dữ liệu
+lên máy chủ. Chi tiết: https://phatnguoi247.expo.app/privacy
 
 Phát triển bởi nhà phát triển độc lập Viley. Liên hệ: doanquochieu2104@gmail.com
