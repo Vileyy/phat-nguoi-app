@@ -2,7 +2,13 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-30 · 18 tasks: 0 open · 17 done · 1 obsolete_
+_Generated 2026-12-31 · 19 tasks: 1 open · 17 done · 1 obsolete_
+
+## Open (1)
+
+| ID       | Prio | Bucket       | Area            | Title                                                                |
+| -------- | ---- | ------------ | --------------- | -------------------------------------------------------------------- |
+| TODO-019 | P4   | Architecture | info/fines data | Add verified legal-update notice for new/amended traffic regulations |
 
 ## Done (17)
 

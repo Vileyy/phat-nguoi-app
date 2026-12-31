@@ -2,10 +2,12 @@ import { router } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ionicon, MaterialIcon } from '@/components/app-icon';
+import { RegulationNotices } from '@/components/regulation-notices';
 import { Screen } from '@/components/screen';
 import { TopBar } from '@/components/top-bar';
 import { OFFICIAL_PORTAL_DOMAIN, OFFICIAL_PORTAL_URL } from '@/constants/links';
 import { Palette, Spacing } from '@/constants/theme';
+import { REGULATION_UPDATES } from '@/data/regulation-updates';
 
 const STEPS = [
   'Chọn loại phương tiện: ô tô, xe máy hoặc xe máy điện.',
@@ -64,6 +66,8 @@ export default function InfoScreen() {
             </Text>
           </Pressable>
         </View>
+
+        <RegulationNotices updates={REGULATION_UPDATES} />
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Lưu ý</Text>

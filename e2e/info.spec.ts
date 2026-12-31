@@ -55,6 +55,25 @@ test.describe('Màn Thông tin ứng dụng', () => {
     expect((await privacy.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
   });
 
+  test('hiển thị quy định mới kèm ngày hiệu lực và nguồn chính thức', async ({ page }) => {
+    await openApp(page, '/info');
+    const notices = visible(page, 'regulation-notices');
+    await expect(notices).toBeVisible();
+    await expect(notices).toContainText('Quy định mới');
+
+    const latest = notices.getByTestId('regulation-notice-nd-238-2026');
+    await expect(latest).toContainText('Nghị định 238/2026/NĐ-CP');
+    await expect(latest).toContainText('15/08/2026');
+    const older = notices.getByTestId('regulation-notice-nd-168-2024');
+    await expect(older).toContainText('Nghị định 168/2024/NĐ-CP');
+    await expect(older).toContainText('01/01/2025');
+
+    const link = latest.getByTestId('regulation-link-nd-238-2026');
+    await expect(link).toBeVisible();
+    await expect(link).toContainText('Cổng thông tin Chính phủ');
+    expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
+  });
+
   test('chữ nội dung ≥16px và chữ phụ ≥14px', async ({ page }) => {
     await openApp(page, '/info');
     await expect(visible(page, 'screen-info')).toBeVisible();
