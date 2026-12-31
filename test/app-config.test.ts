@@ -9,6 +9,7 @@ const appConfig = JSON.parse(readFileSync(path.join(root, 'app.json'), 'utf8')) 
       allowBackup?: unknown;
       blockedPermissions?: unknown;
     };
+    plugins?: unknown[];
   };
 };
 const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')) as {
@@ -34,6 +35,17 @@ describe('Android privacy config', () => {
         'android.permission.SYSTEM_ALERT_WINDOW',
       ]),
     );
+  });
+
+  it('registers expo-notifications for local reminders only', () => {
+    const plugins = Array.isArray(appConfig.expo?.plugins) ? appConfig.expo.plugins : [];
+    const notificationsPlugin = plugins.find(
+      (plugin) => Array.isArray(plugin) && plugin[0] === 'expo-notifications',
+    );
+    expect(notificationsPlugin).toEqual([
+      'expo-notifications',
+      expect.objectContaining({ enableRemoteNotifications: false }),
+    ]);
   });
 
   it('keeps app, package and info screen versions in sync', () => {

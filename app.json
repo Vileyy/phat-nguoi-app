@@ -43,6 +43,13 @@
       "expo-system-ui",
       "expo-status-bar",
       [
+        "expo-notifications",
+        {
+          "color": "#0B57D0",
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {

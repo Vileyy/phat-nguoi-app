@@ -22,15 +22,16 @@
 
 ## Features
 
-| Area              | What you get                                                                                           |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| **Lookup**        | Plate input that upper-cases as you type, accepts `29a-123.45` or `29A12345`, car / motorbike / e-bike |
-| **Results**       | Violation list with published date, per-plate server cache (10 min) and client cache (2 min)           |
-| **Detail**        | Time, behaviour, location, handling unit, hotline and a link to the original CSGT announcement         |
-| **Offline**       | Last lookup kept on device for 7 days, shown with a "saved copy" banner when the network is down       |
-| **Resilience**    | 20 s request timeout, route-level `ErrorBoundary`, invalid/missing plate screens — no blank screens    |
-| **Accessibility** | Body text ≥ 16 px, tap targets ≥ 44 px, 4.5:1 contrast, labels always visible, live regions            |
-| **Legal**         | "Reference only" note and the official CSGT portal link on home, result, detail, info and privacy      |
+| Area              | What you get                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Lookup**        | Plate input that upper-cases as you type, accepts `29a-123.45` or `29A12345`, car / motorbike / e-bike                            |
+| **Results**       | Violation list with published date, per-plate server cache (10 min) and client cache (2 min)                                      |
+| **Detail**        | Time, behaviour, location, handling unit, hotline and a link to the original CSGT announcement                                    |
+| **Offline**       | Last lookup kept on device for 7 days, shown with a "saved copy" banner when the network is down                                  |
+| **Resilience**    | 20 s request timeout, route-level `ErrorBoundary`, invalid/missing plate screens — no blank screens                               |
+| **Accessibility** | Body text ≥ 16 px, tap targets ≥ 44 px, 4.5:1 contrast, labels always visible, live regions                                       |
+| **Legal**         | "Reference only" note and the official CSGT portal link on home, result, detail, info and privacy                                 |
+| **Regulations**   | Verified traffic regulation updates on Info with official source links; local reminder at 08:00 VN on effective date (native app) |
 
 ## Stack
 
