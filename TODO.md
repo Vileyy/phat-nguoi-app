@@ -2,7 +2,13 @@
 
 # Phat-nguoi-app roadmap
 
-_Generated 2026-12-31 · 19 tasks: 0 open · 18 done · 1 obsolete_
+_Generated 2027-01-01 · 20 tasks: 1 in progress · 0 open · 18 done · 1 obsolete_
+
+## In progress (1)
+
+| ID       | Prio | Bucket      | Title                                                              | Agent  | Since      |
+| -------- | ---- | ----------- | ------------------------------------------------------------------ | ------ | ---------- |
+| TODO-020 | P7   | Correctness | Align server lookup timeouts with client and retry once on timeout | Vileyy | 2027-01-01 |
 
 ## Done (18)
 
