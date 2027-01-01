@@ -57,9 +57,12 @@ async function requestLookup(plate: string, vehicleType: VehicleType): Promise<L
   try {
     response = await requestOnce(url);
   } catch (error) {
-    // Lỗi mạng thường chỉ chớp nhoáng (đổi Wi-Fi/4G, app vừa được đánh thức):
-    // thử lại ngay một lần trước khi bắt người dùng tự bấm "Thử lại".
-    if (!(error instanceof LookupRequestError) || error.code !== 'network') {
+    // Lỗi mạng thường chỉ chớp nhoáng (đổi Wi-Fi/4G, app vừa được đánh thức), còn timeout có thể do
+    // nguồn chậm một nhịp: thử lại một lần trước khi bắt người dùng tự bấm "Thử lại".
+    if (
+      !(error instanceof LookupRequestError) ||
+      (error.code !== 'network' && error.code !== 'timeout')
+    ) {
       throw error;
     }
     response = await requestOnce(url);
