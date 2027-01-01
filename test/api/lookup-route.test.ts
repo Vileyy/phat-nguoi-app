@@ -140,6 +140,76 @@ describe('GET /api/lookup', () => {
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
+  it('trả 502 trước timeout 20 giây của app khi nguồn treo', async () => {
+    jest.useFakeTimers();
+    try {
+      const fetchMock = jest.fn(
+        (_input: RequestInfo | URL, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+          }),
+      ) as unknown as typeof fetch;
+      globalThis.fetch = fetchMock;
+      const { GET } = loadRoute();
+
+      const pending = GET(getRequest('plate=49A89074&type=car'));
+      await jest.advanceTimersByTimeAsync(15_000);
+      const response = await pending;
+      const body = await response.json();
+
+      expect(response.status).toBe(502);
+      expect(body.error).toBe('upstream_unavailable');
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('lần thử lại sau 403 vẫn dùng chung ngân sách 15 giây', async () => {
+    jest.useFakeTimers();
+    try {
+      let lookupCount = 0;
+      const fetchMock = jest.fn((input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url === PAGE_URL) {
+          return Promise.resolve(
+            new Response('<script>window.x = {"nonce":"nonce1"}</script>', { status: 200 }),
+          );
+        }
+        lookupCount += 1;
+        if (lookupCount === 1) {
+          return Promise.resolve(new Response('forbidden', { status: 403 }));
+        }
+        return new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+        });
+      });
+      globalThis.fetch = fetchMock as unknown as typeof fetch;
+      const { GET } = loadRoute();
+
+      const pending = GET(getRequest('plate=49A89074&type=car'));
+      await jest.advanceTimersByTimeAsync(15_000);
+      const response = await pending;
+
+      expect(response.status).toBe(502);
+      expect(lookupCount).toBe(2);
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('trả 502 khi không tải được trang lấy nonce', async () => {
+    globalThis.fetch = jest.fn(async () => {
+      throw new Error('offline');
+    }) as unknown as typeof fetch;
+    const { GET } = loadRoute();
+
+    const response = await GET(getRequest('plate=49A89074&type=car'));
+
+    expect(response.status).toBe(502);
+  });
+
   it('trả 502 khi nguồn lỗi và chưa có bản lưu', async () => {
     mockUpstream({ lookups: [() => new Response('boom', { status: 500 })] });
     const { GET } = loadRoute();

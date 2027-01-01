@@ -44,6 +44,12 @@ function jsonResponse(body: unknown, ok = true, status = 200): Response {
   } as Response;
 }
 
+function hangingFetch(_url: string, init: RequestInit): Promise<Response> {
+  return new Promise<Response>((_resolve, reject) => {
+    init.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+  });
+}
+
 describe('lookupFines', () => {
   let fetchMock: jest.Mock;
 
@@ -136,29 +142,58 @@ describe('lookupFines', () => {
     await expect(lookupFines('29A12345', 'car')).resolves.toMatchObject({ status: 'not_found' });
   });
 
-  it('bỏ cuộc sau 20 giây khi mạng treo, để màn hình kết quả không quay mãi', async () => {
+  it('thử lại một lần khi máy chủ phản hồi quá lâu', async () => {
     jest.useFakeTimers();
-    fetchMock.mockImplementation(
-      (_url: string, init: RequestInit) =>
-        new Promise<Response>((_resolve, reject) => {
-          init.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
-        }),
-    );
+    try {
+      fetchMock.mockImplementationOnce(hangingFetch).mockResolvedValueOnce(jsonResponse(result));
 
-    const pending = lookupFines('29A12345', 'car');
-    const assertion = expect(pending).rejects.toMatchObject({
-      code: 'timeout',
-      message: expect.stringContaining('quá lâu'),
-    });
+      const pending = lookupFines('49A89074', 'car');
+      await jest.advanceTimersByTimeAsync(20_000);
 
-    jest.advanceTimersByTime(19_000);
-    await Promise.resolve();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+      await expect(pending).resolves.toMatchObject({ status: 'found' });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 
-    jest.advanceTimersByTime(1_000);
-    await assertion;
+  it('báo quá lâu sau khi đã thử lại một lần, để màn hình kết quả không quay mãi', async () => {
+    jest.useFakeTimers();
+    try {
+      fetchMock.mockImplementation(hangingFetch);
 
-    jest.useRealTimers();
+      const pending = lookupFines('29A12345', 'car');
+      const assertion = expect(pending).rejects.toMatchObject({
+        code: 'timeout',
+        message: expect.stringContaining('quá lâu'),
+      });
+
+      await jest.advanceTimersByTimeAsync(20_000);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      await jest.advanceTimersByTimeAsync(20_000);
+      await assertion;
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('dùng bản lưu gần nhất khi máy chủ treo quá lâu', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(result));
+    await lookupFines('49A89074', 'car');
+    clearLookupCache();
+
+    jest.useFakeTimers();
+    try {
+      fetchMock.mockImplementation(hangingFetch);
+      const pending = lookupFines('49A89074', 'car');
+      await jest.advanceTimersByTimeAsync(40_000);
+
+      const stale = await pending;
+      expect(stale).toMatchObject({ plate: '49A89074', stale: true, staleReason: 'offline' });
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('dùng bản lưu gần nhất khi mất mạng', async () => {

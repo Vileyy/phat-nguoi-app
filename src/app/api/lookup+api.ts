@@ -10,6 +10,8 @@ const USER_AGENT =
 const NONCE_TTL = 20 * 60 * 1000;
 const CACHE_TTL = 10 * 60 * 1000;
 const STALE_TTL = 24 * 60 * 60 * 1000;
+/** Tổng ngân sách cho cả lần lấy nonce + tra cứu + thử lại, dưới timeout 20 giây của app. */
+const LOOKUP_BUDGET = 15 * 1000;
 
 type NonceSession = { nonce: string; expiresAt: number };
 
@@ -56,14 +58,45 @@ function hash(value: string): string {
   return Math.abs(hash).toString(36);
 }
 
-async function fetchNonce(force = false): Promise<string> {
+function remainingMs(deadline: number): number {
+  const ms = deadline - Date.now();
+  if (ms <= 0) {
+    throw new Error('Hết thời gian chờ nguồn dữ liệu');
+  }
+  return ms;
+}
+
+async function fetchBeforeDeadline(
+  deadline: number,
+  url: string,
+  init: RequestInit,
+): Promise<Response> {
+  const ms = remainingMs(deadline);
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error('Hết thời gian chờ nguồn dữ liệu'));
+    }, ms);
+  });
+
+  try {
+    return await Promise.race([fetch(url, { ...init, signal: controller.signal }), timeout]);
+  } finally {
+    if (timer) {
+      clearTimeout(timer);
+    }
+  }
+}
+
+async function fetchNonce(deadline: number, force = false): Promise<string> {
   if (!force && nonceSession && nonceSession.expiresAt > Date.now()) {
     return nonceSession.nonce;
   }
 
-  const response = await fetch(PAGE_URL, {
+  const response = await fetchBeforeDeadline(deadline, PAGE_URL, {
     headers: { 'user-agent': USER_AGENT, 'accept-language': 'vi,en' },
-    signal: AbortSignal.timeout(15_000),
   });
 
   if (!response.ok) {
@@ -81,8 +114,13 @@ async function fetchNonce(force = false): Promise<string> {
   return nonce;
 }
 
-async function callUpstream(plate: string, type: VehicleType, nonce: string): Promise<Response> {
-  return fetch(LOOKUP_URL, {
+async function callUpstream(
+  plate: string,
+  type: VehicleType,
+  nonce: string,
+  deadline: number,
+): Promise<Response> {
+  return fetchBeforeDeadline(deadline, LOOKUP_URL, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -93,7 +131,6 @@ async function callUpstream(plate: string, type: VehicleType, nonce: string): Pr
       'x-wp-nonce': nonce,
     },
     body: JSON.stringify({ plate, type }),
-    signal: AbortSignal.timeout(20_000),
   });
 }
 
@@ -125,13 +162,14 @@ function mapViolation(
 }
 
 async function lookupUpstream(plate: string, vehicleType: VehicleType): Promise<LookupResult> {
-  let nonce = await fetchNonce();
-  let response = await callUpstream(plate, vehicleType, nonce);
+  const deadline = Date.now() + LOOKUP_BUDGET;
+  let nonce = await fetchNonce(deadline);
+  let response = await callUpstream(plate, vehicleType, nonce, deadline);
 
-  // Nonce hết hạn hoặc bị xoay: lấy lại một lần rồi thử lại.
+  // Nonce hết hạn hoặc bị xoay: lấy lại một lần rồi thử lại, vẫn trong ngân sách chung.
   if (response.status === 403 || response.status === 401) {
-    nonce = await fetchNonce(true);
-    response = await callUpstream(plate, vehicleType, nonce);
+    nonce = await fetchNonce(deadline, true);
+    response = await callUpstream(plate, vehicleType, nonce, deadline);
   }
 
   if (!response.ok) {
