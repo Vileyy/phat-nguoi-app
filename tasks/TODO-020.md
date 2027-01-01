@@ -1,12 +1,12 @@
 +++
 id = "TODO-020"
 title = "Align server lookup timeouts with client and retry once on timeout"
-status = "wip"
+status = "done"
 prio = "P7"
 bucket = "Correctness"
 area = "lookup timeout"
 agent = "Vileyy"
-commit = "WIP"
+commit = "a2d40fd"
 created = "2026-12-31"
 updated = "2027-01-01"
 +++
@@ -28,13 +28,13 @@ later succeeds. This causes false error screens on weak mobile networks or slow 
 
 ## Acceptance criteria
 
-- [ ] **AC-1 —** The server lookup path has a worst-case budget below the client timeout
+- [x] **AC-1 —** The server lookup path has a worst-case budget below the client timeout
       (including the single 401/403 nonce retry) and returns the 502 `upstream_unavailable`
       response before the client aborts; unit tests cover slow, failed and 403-retry paths.
-- [ ] **AC-2 —** The client retries a timeout once (or stays within one shared timeout budget)
+- [x] **AC-2 —** The client retries a timeout once (or stays within one shared timeout budget)
       before showing "Máy chủ tra cứu phản hồi quá lâu"; it still never caches errors and keeps
       the offline/stale fallback, with unit tests for the timeout retry and final timeout error.
-- [ ] **AC-3 —** No regression in lookup caching, dedupe, stale fallback or result-screen error
+- [x] **AC-3 —** No regression in lookup caching, dedupe, stale fallback or result-screen error
       flow; `bun run check`, `bun run test:e2e` and `bunx expo-doctor` pass.
 
 ## Notes
@@ -43,3 +43,11 @@ later succeeds. This causes false error screens on weak mobile networks or slow 
   (`not_found`, data as of 2026-12-14).
 - Keep auth/nonce retry behavior and the existing Vietnamese error copy; no new dependencies.
 - Scope is bounded to timeout budget/retry; do not change the upstream source or UI layout.
+
+## Resolution
+
+- Merged in #35 (`a2d40fd`). `lookup+api.ts` uses one 15s deadline shared by the nonce fetch,
+  lookup and 401/403 retry, returning 502 before the app's 20s timeout; `fine-lookup.ts`
+  retries a timeout once like a transient network error.
+- Verified with `bun run check` (87 unit tests), `bun run test:e2e` (49 passed),
+  `bunx expo-doctor` (20/20), `bun audit --audit-level=high` clean, and main CI green.
