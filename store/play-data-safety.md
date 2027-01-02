@@ -1,7 +1,7 @@
-# Play Data safety — Phạt Nguội 24/7 (1.0.12)
+# Play Data safety — Phạt Nguội 24/7 (1.0.14)
 
 Answers prepared for the Google Play Console **Data safety** form. Submit them for version
-1.0.12, then keep this file in sync with `src/app/privacy.tsx` and the lookup flow on every
+1.0.14, then keep this file in sync with `src/app/privacy.tsx` and the lookup flow on every
 release.
 
 ## What the app actually does
@@ -57,14 +57,15 @@ collect them.
   selling; server keeps results 10 minutes, backup up to 24 hours; phone keeps the last result up
   to 7 days.
 
-Checked against the 1.0.12 code on 2026-12-31: server cache 10 minutes and stale copy 24 hours
+Checked against the 1.0.14 code on 2027-01-01: server cache 10 minutes and stale copy 24 hours
 (`src/app/api/lookup+api.ts`), local last lookup 7 days (`src/services/lookup-storage.ts`),
 local-only regulation reminders (`src/services/regulation-notifications.ts`), and the release
-manifest has no analytics/ad SDK permissions or extra data collection.
+manifest has no analytics/ad SDK permissions or extra data collection. The timeout/retry fix
+changes request timing only, not the data collected or shared.
 
 ## Before submitting
 
-1. Submit the Data safety answers in Play Console for the 1.0.12 release.
+1. Submit the Data safety answers in Play Console for the 1.0.14 release.
 2. Confirm the answers still match the code: `src/app/api/lookup+api.ts`,
    `src/services/lookup-storage.ts` and `src/app/privacy.tsx`.
 3. Re-check after any change to the API route, local storage or privacy policy.
