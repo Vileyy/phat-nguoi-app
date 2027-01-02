@@ -25,24 +25,26 @@ unchecked until verified there.
 ## Release build (EAS production)
 
 - [x] `eas.json` production uses `autoIncrement: true` with remote app version source; the local
-      EAS production build produced an AAB with `versionName 1.0.14` and `versionCode 20`
-      (EAS remote was 18; set to 19 before the build, then auto-incremented 19 → 20; 1.0.13/19
-      was not released). Play Console upload and confirmation pending.
+      EAS production build produced an AAB with `versionName 1.0.14` and `versionCode 21`
+      (EAS remote incremented 20 → 21 while building the release tree with the saved-lookup
+      stale-reason fix and the TODO-020 timeout/retry fix; the earlier 1.0.14/versionCode 20
+      build from 2027-01-01 was not uploaded). Uploaded to Play Console public release and sent
+      for Google review on 2027-01-02; approval pending.
 - [x] AAB manifest shows `compileSdkVersion 37`, `targetSdkVersion 36`, `minSdkVersion 24`,
       `allowBackup=false`; no `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
       `SYSTEM_ALERT_WINDOW`, `USE_EXACT_ALARM` or `SCHEDULE_EXACT_ALARM`; includes
       `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` from `expo-notifications`, plus its
       normal dependency permissions (`ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `READ_APP_BADGE`,
       launcher badge permissions, `c2dm RECEIVE`, install-referrer bind) (verified with
-      bundletool on the 1.0.14 release AAB, versionCode 20).
+      bundletool on the 1.0.14 release AAB, versionCode 21).
 - [x] Native libraries are 16 KB page-size aligned (verified on the 1.0.14 release AAB,
-      versionCode 20: all 25 `arm64-v8a` and 25 `x86_64` `.so` files have ELF `PT_LOAD`
+      versionCode 21: all 25 `arm64-v8a` and 25 `x86_64` `.so` files have ELF `PT_LOAD`
       `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
       32-bit ABIs stay 4 KB and are not subject to the 16 KB requirement).
 - [ ] Play pre-launch report has no manifest or page-size warnings.
 - [x] `bun run check`, `bun run test:e2e`, `bunx expo-doctor` (20/20), `bun audit --audit-level=high`
-      pass on the release tree. Local status on 2027-01-01: `bun run check` passes (87 unit
-      tests), `bun run test:e2e` passes (49 tests), `bunx expo-doctor` passes 20/20 and
+      pass on the release tree. Local status on 2027-01-02: `bun run check` passes (88 unit
+      tests), `bun run test:e2e` passes (50 tests), `bunx expo-doctor` passes 20/20 and
       `bun audit --audit-level=high` is clean.
 
 ## Device smoke test (Android 15/16)
@@ -69,8 +71,8 @@ Not run yet — device was in use for another app during this check.
   238/2026/NĐ-CP) are official-source checked; reminders use local-only `expo-notifications`
   with `enableRemoteNotifications: false`, no push token/server and no web scheduling.
 - Release AAB `android/app/build/outputs/bundle/release/app-release.aab` (built locally on
-  2027-01-01 from the `feature/release-1.0.14` working tree bump): `versionName=1.0.14`,
-  `versionCode=20`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
+  2027-01-02 from commit `409822e` on `feature/release-1.0.14`): `versionName=1.0.14`,
+  `versionCode=21`, `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`,
   `allowBackup=false`; permissions are `INTERNET`, `VIBRATE`, `RECEIVE_BOOT_COMPLETED`,
   `POST_NOTIFICATIONS`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`,
   `com.phatnguoi247.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, plus expo-notifications
@@ -78,8 +80,12 @@ Not run yet — device was in use for another app during this check.
   install-referrer bind); signer SHA-256 unchanged from previous builds
   (`2D:D3:E0:...:91:51`); 25 `arm64-v8a` and 25 `x86_64` `.so` files have ELF `PT_LOAD`
   `p_align=0x4000`; `zipalign -c -P 16 4` passes on the universal APK built from the AAB;
-  SHA-256 `c876f4b0f954d5dc1d4562399d4c3127144d4d0b68d7f856bb369e84bd838a59`.
-  Includes the TODO-020 lookup timeout budget/retry fix (merged from `a2d40fd`).
+  SHA-256 `40e15d722083d4a232bef1c870c7a085e39230c7e1db586f34bc3df61011e0cc`.
+  Includes the saved-lookup stale-reason fix (`e5c108b`) and the TODO-020 lookup timeout
+  budget/retry fix (merged from `a2d40fd`). Submitted to Play Console public release for review
+  on 2027-01-02. Previous 1.0.14/versionCode 20 AAB (2027-01-01, SHA-256
+  `c876f4b0f954d5dc1d4562399d4c3127144d4d0b68d7f856bb369e84bd838a59`) was superseded before
+  upload because it predated `e5c108b`.
 - Previous 1.0.12 release AAB (built locally on 2026-12-31 from `feature/release-1.0.12` at
   `a1e5b83`): `versionName=1.0.12`, `versionCode=18`, `compileSdkVersion=37`,
   `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`; permissions are `INTERNET`,
@@ -128,16 +134,17 @@ Not run yet — device was in use for another app during this check.
   `compileSdkVersion=37`, `targetSdkVersion=36`, `minSdkVersion=24`, `allowBackup=false`;
   signer SHA-256 unchanged (`2D:D3:E0:...:91:51`); SHA-256
   `38b12e0b88213057749b01d8a96ee50929ed4c5dc65b2e84b005d5a8c7d347fb`.
-- EAS remote Android versionCode is 20 (1.0.14; remote set to 19 before the local production
-  build, then incremented 19 → 20); local builds: 1.0.2/8, 1.0.3/9, 1.0.4/10, 1.0.5/11,
-  1.0.6/12, 1.0.7/13, 1.0.8/14, 1.0.9/15, 1.0.10/16, 1.0.11/17, 1.0.12/18 and 1.0.14/20.
-- `bun run check` passes (87 unit tests), `bun run test:e2e` passes (49 tests),
-  `bunx expo-doctor` passes 20/20 and `bun audit --audit-level=high` is clean (run 2027-01-01).
+- EAS remote Android versionCode is 21 (1.0.14; remote incremented 20 → 21); local builds:
+  1.0.2/8, 1.0.3/9, 1.0.4/10, 1.0.5/11, 1.0.6/12, 1.0.7/13, 1.0.8/14, 1.0.9/15, 1.0.10/16,
+  1.0.11/17, 1.0.12/18, 1.0.14/20 and 1.0.14/21.
+- `bun run check` passes (88 unit tests), `bun run test:e2e` passes (50 tests),
+  `bunx expo-doctor` passes 20/20 and `bun audit --audit-level=high` is clean (run 2027-01-02).
 - Live privacy policy URL returns HTTP 200 and contains developer Viley, contact email, updated
   date 20/12/2026 and the "Tóm tắt nhanh" summary (checked 2026-12-30; unchanged in 1.0.14).
 - Play Console checked via user screenshots 2027-01-01: closed testing has completed the
   14-day requirement and public release registration is unlocked; Alpha track shows 18
-  (1.0.12). 1.0.14/versionCode 20 is ready to upload to the public release.
+  (1.0.12). Public release 1.0.14/versionCode 21 submitted for review on 2027-01-02 (user
+  screenshot: 3 changes sent, quick check running, then Google review); approval pending.
 
 ## Commands
 
