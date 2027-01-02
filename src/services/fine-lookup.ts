@@ -113,7 +113,10 @@ export async function lookupFines(
       if (error instanceof LookupRequestError && error.code !== 'invalid_plate') {
         const stored = await loadLastLookup(plate, vehicleType);
         if (stored) {
-          return { ...stored, stale: true, staleReason: 'offline' as const };
+          // Chỉ báo mất mạng khi request lỗi thật; timeout/nguồn lỗi phải báo nguồn bận.
+          const staleReason: LookupResult['staleReason'] =
+            error.code === 'network' ? 'offline' : 'upstream';
+          return { ...stored, stale: true, staleReason };
         }
       }
       throw error;

@@ -178,7 +178,7 @@ describe('lookupFines', () => {
     }
   });
 
-  it('dùng bản lưu gần nhất khi máy chủ treo quá lâu', async () => {
+  it('dùng bản lưu gần nhất và báo nguồn bận khi máy chủ treo quá lâu', async () => {
     fetchMock.mockResolvedValue(jsonResponse(result));
     await lookupFines('49A89074', 'car');
     clearLookupCache();
@@ -190,10 +190,24 @@ describe('lookupFines', () => {
       await jest.advanceTimersByTimeAsync(40_000);
 
       const stale = await pending;
-      expect(stale).toMatchObject({ plate: '49A89074', stale: true, staleReason: 'offline' });
+      expect(stale).toMatchObject({ plate: '49A89074', stale: true, staleReason: 'upstream' });
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  it('dùng bản lưu gần nhất và báo nguồn bận khi nguồn dữ liệu trả lỗi', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(result));
+    await lookupFines('49A89074', 'car');
+    clearLookupCache();
+
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: 'upstream_unavailable', message: 'Nguồn đang bận' }, false, 502),
+    );
+    const stale = await lookupFines('49A89074', 'car');
+
+    expect(stale).toMatchObject({ plate: '49A89074', stale: true, staleReason: 'upstream' });
+    expect(stale.violations).toHaveLength(1);
   });
 
   it('dùng bản lưu gần nhất khi mất mạng', async () => {
